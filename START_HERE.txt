@@ -1,0 +1,101 @@
+================================================================================
+🇪🇹 ETHIOPIAN HERITAGE HOTEL - START HERE
+================================================================================
+
+YOU'RE SEEING 404 ERROR? HERE'S WHY:
+
+The URL you tried is MISSING "/pages/" in the path!
+
+❌ WRONG: http://localhost:8080/HotelBookingSystem/admin-dashboard.xhtml
+✅ CORRECT: http://localhost:8080/HotelBookingSystem/pages/admin-dashboard.xhtml
+
+================================================================================
+QUICK FIX - ACCESS ADMIN NOW:
+================================================================================
+
+If application is already running, just use the correct URL:
+
+1. Open browser
+2. Go to: http://localhost:8080/HotelBookingSystem/pages/admin-login.xhtml
+3. Login: admin / admin123
+4. Done!
+
+================================================================================
+ALL CORRECT URLS:
+================================================================================
+
+Homepage:
+http://localhost:8080/HotelBookingSystem/
+
+Admin Login:
+http://localhost:8080/HotelBookingSystem/pages/admin-login.xhtml
+
+Admin Dashboard:
+http://localhost:8080/HotelBookingSystem/pages/admin-dashboard.xhtml
+
+EASY ACCESS: Open QUICK_LINKS.html in your browser for clickable links!
+
+================================================================================
+REBUILD PROJECT (If needed):
+================================================================================
+
+1. Open NetBeans
+   - Open "Hotel Website" project
+
+2. Clean and Build
+   - Right-click project → Clean
+   - Right-click project → Build
+   - Wait for "BUILD SUCCESSFUL"
+
+3. Run
+   - Right-click project → Run
+   - Browser opens automatically
+
+DONE! Application should load at:
+http://localhost:8080/HotelBookingSystem/
+
+================================================================================
+WHAT WAS FIXED:
+================================================================================
+
+✅ Created redirect index.xhtml in web root
+✅ Updated welcome-file-list in web.xml
+✅ Context root confirmed as /HotelBookingSystem
+
+The 404 error was because:
+- index.xhtml was in pages/ folder
+- web.xml was looking for it in root
+- Now we have both redirect and proper welcome file config
+
+================================================================================
+ALTERNATIVE: USE BATCH FILE
+================================================================================
+
+Run: DEPLOY_NOW.bat
+(Step-by-step guided deployment)
+
+================================================================================
+IF STILL 404 AFTER DEPLOYMENT:
+================================================================================
+
+Check in NetBeans:
+1. Press Ctrl+5 (Services tab)
+2. Expand: Servers → GlassFish Server → Applications
+3. Look for "HotelBookingSystem"
+4. If not there, application didn't deploy
+5. Check Output window for errors
+
+Try these URLs:
+1. http://localhost:8080/HotelBookingSystem/
+2. http://localhost:8080/HotelBookingSystem/pages/index.xhtml
+3. http://localhost:8080/HotelBookingSystem/index.xhtml
+
+================================================================================
+NEED HELP?
+================================================================================
+
+See: PROJECT_DOCUMENTATION.md (complete guide)
+Run: FIX_404_ERROR.bat (detailed troubleshooting)
+Run: DEPLOY_NOW.bat (guided deployment)
+
+================================================================================

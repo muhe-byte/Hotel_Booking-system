@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+    
+<h:head>
+    <title>Session Test - Hotel Booking System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+</h:head>
+
+<h:body>
+    <h:form id="testForm">
+        <h1>Session Data Test</h1>
+        
+        <p:panel header="Session Contents">
+            <p><strong>Selected Room:</strong> 
+                <h:outputText value="#{sessionScope.selectedRoom != null ? sessionScope.selectedRoom.roomNumber : 'null'}"/>
+                <h:panelGroup rendered="#{sessionScope.selectedRoom != null}">
+                    <h:outputText value=" (ID: #{sessionScope.selectedRoom.id})"/>
+                </h:panelGroup>
+            </p>
+            <p><strong>Room Type:</strong> 
+                <h:outputText value="#{sessionScope.selectedRoom != null ? sessionScope.selectedRoom.roomType : 'N/A'}"/>
+            </p>
+            <p><strong>Check-in Date:</strong> 
+                <h:outputText value="#{sessionScope.checkInDate}">
+                    <f:convertDateTime pattern="MMM dd, yyyy"/>
+                </h:outputText>
+            </p>
+            <p><strong>Check-out Date:</strong> 
+                <h:outputText value="#{sessionScope.checkOutDate}">
+                    <f:convertDateTime pattern="MMM dd, yyyy"/>
+                </h:outputText>
+            </p>
+            <p><strong>Number of Guests:</strong> 
+                <h:outputText value="#{sessionScope.numberOfGuests}"/>
+            </p>
+        </p:panel>
+        
+        <p:panel header="BookingBean Data">
+            <p><strong>BookingBean Selected Room:</strong> 
+                <h:outputText value="#{bookingBean.selectedRoom != null ? bookingBean.selectedRoom.roomNumber : 'null'}"/>
+            </p>
+            <p><strong>BookingBean Check-in:</strong> 
+                <h:outputText value="#{bookingBean.checkInDate}">
+                    <f:convertDateTime pattern="MMM dd, yyyy"/>
+                </h:outputText>
+            </p>
+            <p><strong>BookingBean Check-out:</strong> 
+                <h:outputText value="#{bookingBean.checkOutDate}">
+                    <f:convertDateTime pattern="MMM dd, yyyy"/>
+                </h:outputText>
+            </p>
+        </p:panel>
+        
+        <div style="margin-top: 20px;">
+            <p:commandButton value="Initialize BookingBean" 
+                            action="#{bookingBean.init}"
+                            update="testForm"
+                            styleClass="ui-button-primary"/>
+            <p:commandButton value="Back to Search" 
+                            action="search-results"
+                            styleClass="ui-button-secondary"/>
+        </div>
+    </h:form>
+</h:body>
+</html>

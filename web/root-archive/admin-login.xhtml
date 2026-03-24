@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+    
+<h:head>
+    <title>Admin Login - Hotel Booking System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <h:outputStylesheet library="css" name="hotel-booking.css"/>
+    <h:outputStylesheet library="css" name="primefaces-styles.css"/>
+    <style>
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .login-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+            margin: 20px;
+        }
+        
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .login-header h1 {
+            color: #333;
+            margin: 0 0 10px 0;
+            font-size: 28px;
+            font-weight: 600;
+        }
+        
+        .login-header p {
+            color: #666;
+            margin: 0;
+            font-size: 16px;
+        }
+        
+        .login-icon {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px auto;
+            font-size: 36px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        
+        .login-input {
+            width: 100% !important;
+            padding: 12px 16px !important;
+            border: 2px solid #e1e5e9 !important;
+            border-radius: 8px !important;
+            font-size: 16px !important;
+            transition: all 0.3s ease !important;
+            box-sizing: border-box !important;
+        }
+        
+        .login-input:focus {
+            border-color: #667eea !important;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1) !important;
+            outline: none !important;
+        }
+        
+        .login-button {
+            width: 100% !important;
+            padding: 14px !important;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+            border: none !important;
+            border-radius: 8px !important;
+            color: white !important;
+            font-size: 16px !important;
+            font-weight: 600 !important;
+            cursor: pointer !important;
+            transition: all 0.3s ease !important;
+            margin-top: 10px !important;
+        }
+        
+        .login-button:hover {
+            transform: translateY(-2px) !important;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3) !important;
+        }
+        
+        .login-button:active {
+            transform: translateY(0) !important;
+        }
+        
+        .remember-me {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 20px 0;
+        }
+        
+        .checkbox-wrapper {
+            display: flex;
+            align-items: center;
+        }
+        
+        .checkbox-wrapper label {
+            margin-left: 8px;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .forgot-password {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+        
+        .forgot-password:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+        
+        .login-footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e1e5e9;
+        }
+        
+        .login-footer p {
+            color: #666;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        .error-message {
+            background: #fee;
+            border: 1px solid #fcc;
+            color: #c33;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        
+        .success-message {
+            background: #efe;
+            border: 1px solid #cfc;
+            color: #3c3;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        
+        .input-icon {
+            position: relative;
+        }
+        
+        .input-icon i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+            z-index: 10;
+        }
+        
+        .input-icon .login-input {
+            padding-left: 48px !important;
+        }
+        
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+        
+        .loading-spinner {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .spinner-icon {
+            display: inline-block;
+        }
+        
+        .pi-spin {
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</h:head>
+
+<h:body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="login-icon">
+                    <i class="pi pi-shield"></i>
+                </div>
+                <h1>Admin Login</h1>
+                <p>Hotel Booking System Administration</p>
+            </div>
+            
+            <h:form id="loginForm">
+                <!-- Messages -->
+                <p:messages id="loginMessages" showDetail="false" closable="true" 
+                           styleClass="login-messages" autoUpdate="true"/>
+                
+                <!-- Username Field -->
+                <div class="form-group">
+                    <h:outputLabel for="username" value="Username:" styleClass="form-label"/>
+                    <div class="input-icon">
+                        <i class="pi pi-user"></i>
+                        <p:inputText id="username" 
+                                    value="#{adminBean.username}"
+                                    required="true"
+                                    requiredMessage="Username is required"
+                                    styleClass="login-input"
+                                    placeholder="Enter your username"
+                                    autocomplete="username"/>
+                    </div>
+                    <p:message for="username" display="text"/>
+                </div>
+                
+                <!-- Password Field -->
+                <div class="form-group">
+                    <h:outputLabel for="password" value="Password:" styleClass="form-label"/>
+                    <div class="input-icon">
+                        <i class="pi pi-lock"></i>
+                        <p:password id="password" 
+                                   value="#{adminBean.password}"
+                                   required="true"
+                                   requiredMessage="Password is required"
+                                   styleClass="login-input"
+                                   placeholder="Enter your password"
+                                   feedback="false"
+                                   autocomplete="current-password"/>
+                    </div>
+                    <p:message for="password" display="text"/>
+                </div>
+                
+                <!-- Remember Me and Forgot Password -->
+                <div class="remember-me">
+                    <div class="checkbox-wrapper">
+                        <p:selectBooleanCheckbox id="rememberMe" 
+                                               value="#{adminBean.rememberMe}"/>
+                        <h:outputLabel for="rememberMe" value="Remember me"/>
+                    </div>
+                    <h:link outcome="forgot-password" value="Forgot Password?" 
+                           styleClass="forgot-password"/>
+                </div>
+                
+                <!-- Login Button -->
+                <p:commandButton id="loginButton"
+                                value="Sign In"
+                                action="#{adminBean.login}"
+                                update="loginMessages"
+                                styleClass="login-button"
+                                icon="pi pi-sign-in"
+                                onclick="showLoading()"
+                                oncomplete="hideLoading()"/>
+                
+                <!-- Alternative Login Methods -->
+                <div class="login-footer">
+                    <p>Secure admin access to hotel management system</p>
+                </div>
+            </h:form>
+        </div>
+    </div>
+    
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-spinner">
+            <div class="spinner-icon">
+                <i class="pi pi-spin pi-spinner" style="font-size: 2em; color: #667eea;"></i>
+            </div>
+            <p style="margin-top: 10px; color: #666;">Authenticating...</p>
+        </div>
+    </div>
+    
+    <script>
+        function showLoading() {
+            document.getElementById('loadingOverlay').style.display = 'flex';
+        }
+        
+        function hideLoading() {
+            document.getElementById('loadingOverlay').style.display = 'none';
+        }
+        
+        // Auto-hide messages after 5 seconds
+        setTimeout(function() {
+            var messages = document.querySelector('.ui-messages');
+            if (messages) {
+                messages.style.opacity = '0';
+                setTimeout(function() {
+                    messages.style.display = 'none';
+                }, 300);
+            }
+        }, 5000);
+        
+        // Enter key support
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                var loginButton = document.getElementById('loginForm:loginButton');
+                if (loginButton) {
+                    loginButton.click();
+                }
+            }
+        });
+    </script>
+</h:body>
+</html>

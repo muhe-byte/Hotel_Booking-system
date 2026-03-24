@@ -1,0 +1,152 @@
+================================================================================
+⚡ 5-MINUTE LIGHTNING DEMO SCRIPT
+================================================================================
+
+**PRACTICE THIS EXACT SEQUENCE:**
+
+================================================================================
+🎬 MINUTE 1: OPENING HOOK (Member 1)
+================================================================================
+
+[Browser already open to homepage]
+
+"Good afternoon! We built Ethiopia's first culturally-integrated hotel booking 
+system. This isn't just another booking website - it celebrates Ethiopian 
+heritage through modern technology."
+
+[Point to screen]
+"Notice the Ethiopian flag colors, authentic room names like Lalibela and Axum, 
+and prices in Ethiopian Birr. We have 6 heritage room categories and complete 
+admin management."
+
+[Hand off to Member 2]
+
+================================================================================
+🎬 MINUTE 2: CUSTOMER DEMO (Member 2)
+================================================================================
+
+"Let me show you the customer experience:"
+
+[Click "Search Available Rooms" - 3 seconds]
+[Select tomorrow's date for check-in - 3 seconds]
+[Select day after for check-out - 3 seconds]
+[Click "Search Available Rooms" - 2 seconds]
+
+"Here are our Ethiopian heritage rooms with ETB pricing."
+
+[Click "Select Room" on any available room - 3 seconds]
+[Show booking form briefly]
+
+"The booking process creates Ethiopian reference numbers like ETH-HB-12345."
+
+[Navigate to admin tab or type /pages/admin-login.xhtml - 5 seconds]
+
+[Hand off to Member 3]
+
+================================================================================
+🎬 MINUTE 3: ADMIN DEMO (Member 3)
+================================================================================
+
+"Now the admin system:"
+
+[Type admin credentials quickly: admin / admin123 - 5 seconds]
+[Click Login - 2 seconds]
+
+"Secure dashboard manages all hotel operations. Here are our 29 Ethiopian-themed 
+rooms with cultural descriptions and ETB pricing."
+
+[Scroll through room management table - 10 seconds]
+
+"Built with JSF, PrimeFaces, and MySQL. Features role-based security and 
+session management."
+
+[Hand back to Member 1]
+
+================================================================================
+🎬 MINUTE 4: VALUE PROPOSITION (Member 1)
+================================================================================
+
+"Why this matters for Ethiopia:
+
+First hotel system celebrating Ethiopian culture. Room names honor heritage sites - 
+Habesha culture, Queen of Sheba, Lalibela churches, Axum kingdom.
+
+This promotes Ethiopian tourism while providing real business value. Any Ethiopian 
+hotel could deploy this system today."
+
+[Hand off to all members for conclusion]
+
+================================================================================
+🎬 MINUTE 5: TECHNICAL WRAP-UP (All Members)
+================================================================================
+
+**Member 2:** "Technical achievements: Full MVC architecture, secure authentication, 
+complete database integration."
+
+**Member 3:** "We overcame PrimeFaces compatibility issues, implemented Ethiopian 
+currency localization, and ensured cultural authenticity."
+
+**Member 1:** "The result: A production-ready system that Ethiopian hotels could 
+actually use to showcase their heritage while managing operations efficiently."
+
+**ALL TOGETHER:** "Thank you! Any questions?"
+
+================================================================================
+⚡ EMERGENCY SHORTCUTS (If Running Over Time):
+================================================================================
+
+**Skip These If Needed:**
+- Detailed room name explanations
+- Technical architecture details
+- Cultural research background
+
+**Keep These Always:**
+- Live demo of booking process
+- Admin login demonstration
+- "First Ethiopian culturally-integrated system" message
+- "Production-ready" conclusion
+
+================================================================================
+🎯 BACKUP PHRASES (If Demo Breaks):
+================================================================================
+
+"Let me show you screenshots of our working system..."
+"This demonstrates our error handling..."
+"In production, this would redirect to..."
+"The system includes comprehensive logging..."
+
+================================================================================
+⏰ TIME CHECKPOINTS:
+================================================================================
+
+1:00 → Should be showing homepage
+2:00 → Should be in booking process
+3:00 → Should be logging into admin
+4:00 → Should be explaining business value
+5:00 → Should be concluding
+
+**If behind schedule at any checkpoint, skip to next section immediately!**
+
+================================================================================
+🔧 PRE-DEMO SETUP (30 seconds before):
+================================================================================
+
+1. Open browser to: http://localhost:8080/HotelBookingSystem/
+2. Open second tab to: /pages/admin-login.xhtml
+3. Have admin/admin123 ready to type
+4. Test both pages load correctly
+5. Clear any error messages
+6. Position browser for easy viewing
+
+================================================================================
+📱 PHONE BACKUP READY:
+================================================================================
+
+Have these screenshots on your phone:
+1. Homepage with Ethiopian branding
+2. Room search results
+3. Booking form
+4. Admin dashboard
+5. Room management table
+
+================================================================================

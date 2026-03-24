@@ -1,0 +1,118 @@
+================================================================================
+🇪🇹 ETHIOPIAN HERITAGE HOTEL - ETB CURRENCY UPDATE
+================================================================================
+
+Date: January 14, 2026
+Status: ✅ CURRENCY CHANGED FROM $ TO ETB
+
+================================================================================
+WHAT WAS CHANGED:
+================================================================================
+
+FILE 1: web/pages/booking-confirmation.xhtml
+---------------------------------------------
+✅ Price per night: Changed from currencySymbol="$" to currencySymbol="ETB "
+✅ Total amount: Changed from currencySymbol="$" to currencySymbol="ETB "
+✅ Booking history table: Changed from currencySymbol="$" to currencySymbol="ETB "
+
+FILE 2: web/pages/search-results.xhtml
+---------------------------------------
+✅ Sample data prices: Changed from $89.99, $129.99, $159.99, $199.99
+                       to ETB 1,500, ETB 2,200, ETB 3,500, ETB 4,200
+
+ALREADY CORRECT (No changes needed):
+-------------------------------------
+✅ web/pages/booking-form.xhtml - Already using ETB
+✅ web/pages/admin-dashboard.xhtml - Already using ETB
+✅ web/pages/search-results.xhtml (dynamic data) - Already using ETB
+
+================================================================================
+BEFORE AND AFTER:
+================================================================================
+
+BEFORE:
+-------
+Price per night: $5,250.00
+Total Amount: $10,500.00
+
+AFTER:
+------
+Price per night: ETB 5,250.00
+Total Amount: ETB 10,500.00
+
+================================================================================
+HOW TO APPLY THE CHANGES:
+================================================================================
+
+STEP 1: Rebuild Project in NetBeans
+------------------------------------
+1. Open NetBeans
+2. Right-click "Hotel Website" project
+3. Click "Clean"
+4. Wait for "BUILD SUCCESSFUL"
+5. Right-click project again
+6. Click "Build"
+7. Wait for "BUILD SUCCESSFUL"
+
+STEP 2: Refresh Browser
+------------------------
+1. Go to your booking confirmation page
+2. Press Ctrl+F5 (hard refresh)
+3. Prices should now show ETB instead of $
+
+OR
+
+Simply close and reopen the browser after rebuild
+
+================================================================================
+VERIFICATION:
+================================================================================
+
+To verify the changes worked:
+
+1. Make a test booking:
+   - Go to: http://localhost:8080/HotelBookingSystem/
+   - Search for rooms
+   - Select a room
+   - Fill booking form
+   - Submit booking
+
+2. Check confirmation page:
+   - Price per night should show: ETB X,XXX.XX
+   - Total amount should show: ETB XX,XXX.XX
+   - No dollar signs ($) should appear
+
+3. Check admin dashboard:
+   - Go to: http://localhost:8080/HotelBookingSystem/pages/admin-dashboard.xhtml
+   - Login: admin / admin123
+   - All prices should show ETB
+
+================================================================================
+ETHIOPIAN BIRR (ETB) ROOM PRICES:
+================================================================================
+
+Habesha Standard (101-103):        ETB 1,500/night
+Sheba Deluxe (201-203):            ETB 2,200/night
+Lalibela Suite (301-303):          ETB 3,500/night
+Axum Executive (401-403):          ETB 4,200/night
+King's Presidential (501-502):     ETB 7,800-8,500/night
+Simien Mountain View (601-602):    ETB 3,200-3,800/night
+
+================================================================================
+NOTES:
+================================================================================
+
+✅ All currency formatting now uses Ethiopian Birr (ETB)
+✅ Prices are displayed with proper formatting (e.g., ETB 5,250.00)
+✅ Database already contains ETB prices
+✅ No database changes needed - only display format changed
+✅ All pages consistently use ETB currency symbol
+
+================================================================================
+QUICK REBUILD:
+================================================================================
+
+Run: REBUILD_FOR_ETB.bat
+(Step-by-step rebuild instructions)
+
+================================================================================

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+    
+<h:head>
+    <title>Number Format Error Test - Ethiopian Heritage Hotel</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+</h:head>
+
+<h:body>
+    <h:form id="testForm">
+        <h1>Number Format Error Diagnosis</h1>
+        
+        <p:messages id="messages" showDetail="true" closable="true"/>
+        
+        <p:panel header="Room Data Type Testing">
+            <h3>SearchBean Room Data:</h3>
+            <p:dataTable value="#{searchBean.availableRooms}" var="room" 
+                        emptyMessage="No rooms loaded" 
+                        paginator="true" rows="3">
+                <p:column headerText="Room Number">
+                    <h:outputText value="#{room.roomNumber}"/>
+                    <br/>
+                    <small>Type: #{room.roomNumber.class.simpleName}</small>
+                </p:column>
+                <p:column headerText="Price Per Night">
+                    <h:outputText value="#{room.pricePerNight}"/>
+                    <br/>
+                    <small>Type: #{room.pricePerNight.class.simpleName}</small>
+                </p:column>
+                <p:column headerText="Room ID">
+                    <h:outputText value="#{room.id}"/>
+                    <br/>
+                    <small>Type: #{room.id.class.simpleName}</small>
+                </p:column>
+                <p:column headerText="Safe Math Test">
+                    <h:panelGroup>
+                        <h:outputText value="Price: #{room.pricePerNight}"/>
+                        <br/>
+                        <h:outputText value="Nights: 2"/>
+                        <br/>
+                        <h:outputText value="Math Test: " rendered="#{room.pricePerNight != null}"/>
+                        <h:outputText value="#{room.pricePerNight.class.simpleName}" rendered="#{room.pricePerNight != null}"/>
+                    </h:panelGroup>
+                </p:column>
+            </p:dataTable>
+            
+            <h3>Session Data Testing:</h3>
+            <p><strong>Selected Room Number:</strong> 
+                <h:outputText value="#{sessionScope.selectedRoom != null ? sessionScope.selectedRoom.roomNumber : 'null'}"/>
+            </p>
+            <p><strong>Selected Room Price:</strong> 
+                <h:outputText value="#{sessionScope.selectedRoom != null ? sessionScope.selectedRoom.pricePerNight : 'null'}"/>
+            </p>
+            <p><strong>Selected Room ID:</strong> 
+                <h:outputText value="#{sessionScope.selectedRoom != null ? sessionScope.selectedRoom.id : 'null'}"/>
+            </p>
+            
+            <h3>BookingBean Data Testing:</h3>
+            <p><strong>BookingBean Room:</strong> 
+                <h:outputText value="#{bookingBean.selectedRoom != null ? bookingBean.selectedRoom.roomNumber : 'null'}"/>
+            </p>
+            <p><strong>BookingBean Price:</strong> 
+                <h:outputText value="#{bookingBean.selectedRoom != null ? bookingBean.selectedRoom.pricePerNight : 'null'}"/>
+            </p>
+        </p:panel>
+        
+        <div style="margin-top: 20px;">
+            <p:commandButton value="Initialize SearchBean" 
+                            action="#{searchBean.loadRoomsFromDatabase}"
+                            update="testForm"
+                            styleClass="ui-button-primary"/>
+            <p:commandButton value="Initialize BookingBean" 
+                            action="#{bookingBean.init}"
+                            update="testForm"
+                            styleClass="ui-button-success"/>
+            <p:commandButton value="Back to Home" 
+                            action="index"
+                            styleClass="ui-button-secondary"/>
+        </div>
+    </h:form>
+</h:body>
+</html>

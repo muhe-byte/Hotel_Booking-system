@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+    
+<h:head>
+    <title>Admin Data Test - Ethiopian Heritage Hotel</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+</h:head>
+
+<h:body>
+    <h:form id="testForm">
+        <h1>Admin Data Test - Ethiopian Heritage Hotel</h1>
+        
+        <p:messages id="messages" showDetail="true" closable="true"/>
+        
+        <p:panel header="Admin Bean Room Data Test">
+            <div style="margin-bottom: 20px;">
+                <p:commandButton value="Initialize AdminBean" 
+                                action="#{adminBean.init}"
+                                update="messages roomData"
+                                styleClass="ui-button-primary"/>
+                                
+                <p:commandButton value="Refresh Room Data" 
+                                action="#{adminBean.refreshRoomData}"
+                                update="messages roomData"
+                                styleClass="ui-button-success"/>
+                                
+                <p:commandButton value="Load All Data" 
+                                action="#{adminBean.loadAllData}"
+                                update="messages roomData"
+                                styleClass="ui-button-info"/>
+            </div>
+            
+            <p:outputPanel id="roomData">
+                <h3>Current Rooms in AdminBean:</h3>
+                <p><strong>Total Rooms:</strong> #{adminBean.allRooms != null ? adminBean.allRooms.size() : 0}</p>
+                
+                <p:dataTable value="#{adminBean.allRooms}" var="room" 
+                            emptyMessage="No rooms loaded in AdminBean" 
+                            paginator="true" rows="10">
+                    <p:column headerText="Room Number">
+                        <h:outputText value="#{room.roomNumber}"/>
+                    </p:column>
+                    <p:column headerText="Room Type">
+                        <h:outputText value="#{room.roomType}"/>
+                    </p:column>
+                    <p:column headerText="Capacity">
+                        <h:outputText value="#{room.capacity}"/>
+                    </p:column>
+                    <p:column headerText="Price (ETB)">
+                        <h:outputText value="#{room.pricePerNight}">
+                            <f:convertNumber type="currency" currencySymbol="ETB "/>
+                        </h:outputText>
+                    </p:column>
+                    <p:column headerText="Description">
+                        <h:outputText value="#{room.description}"/>
+                    </p:column>
+                    <p:column headerText="Status">
+                        <h:outputText value="#{room.active ? 'Active' : 'Inactive'}"/>
+                    </p:column>
+                </p:dataTable>
+            </p:outputPanel>
+        </p:panel>
+        
+        <p:panel header="Quick Actions">
+            <div style="margin-top: 20px;">
+                <p:commandButton value="Go to Admin Dashboard" 
+                                action="admin-dashboard"
+                                styleClass="ui-button-primary"/>
+                <p:commandButton value="Test Database Connection" 
+                                action="/test-database?faces-redirect=true"
+                                styleClass="ui-button-secondary"/>
+                <p:commandButton value="Back to Home" 
+                                action="index"
+                                styleClass="ui-button-secondary"/>
+            </div>
+        </p:panel>
+    </h:form>
+</h:body>
+</html>

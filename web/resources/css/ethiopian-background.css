@@ -1,0 +1,442 @@
+/* Ethiopian Heritage Hotel - Background Image Styles */
+
+/* Main background with Ethiopian hotel imagery */
+body {
+    background: linear-gradient(
+        rgba(0, 0, 0, 0.2), 
+        rgba(0, 0, 0, 0.4)
+    ), url('../images/background.png');
+    background-size: cover;
+    background-position: center center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+}
+
+/* Fallback background if image doesn't load */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, 
+        #009639 0%, 
+        #FEDD00 33%, 
+        #FEDD00 66%, 
+        #DA020E 100%
+    );
+    z-index: -2;
+}
+
+/* Ensure background image is on top of fallback */
+body {
+    position: relative;
+    z-index: -1;
+}
+
+/* Alternative backgrounds for different sections */
+.hero-section {
+    background: linear-gradient(
+        rgba(44, 85, 48, 0.6), 
+        rgba(44, 85, 48, 0.7)
+    ), url('../images/background.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: local;
+    color: white;
+    padding: 60px 0;
+    text-align: center;
+    margin-bottom: 30px;
+    border-radius: 10px;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Header with Ethiopian flag colors gradient */
+.header {
+    background: linear-gradient(135deg, 
+        #009639 0%, 
+        #FEDD00 33%, 
+        #FEDD00 66%, 
+        #DA020E 100%
+    );
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+    padding: 30px 20px;
+    text-align: center;
+    border-radius: 10px 10px 0 0;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+/* Enhanced main container with glass effect */
+.main-container {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    margin: 20px auto;
+    max-width: 1200px;
+    overflow: hidden;
+}
+
+/* Panel enhancements with Ethiopian colors */
+.ui-panel .ui-panel-titlebar {
+    background: linear-gradient(135deg, #2c5530, #1a3d1f);
+    color: white;
+    border: none;
+    font-weight: bold;
+}
+
+.ui-panel .ui-panel-content {
+    background: rgba(255, 255, 255, 0.98);
+    border: 1px solid rgba(44, 85, 48, 0.2);
+}
+
+/* Card enhancements with subtle Ethiopian styling */
+.card {
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(44, 85, 48, 0.2);
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+.card-header {
+    background: linear-gradient(135deg, #2c5530, #1a3d1f);
+    color: white;
+    padding: 15px;
+    border-radius: 10px 10px 0 0;
+    font-weight: bold;
+}
+
+/* Navigation menu with Ethiopian styling */
+.nav-menu {
+    background: rgba(44, 85, 48, 0.9);
+    backdrop-filter: blur(5px);
+}
+
+.nav-menu ul li a {
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    transition: all 0.3s ease;
+}
+
+.nav-menu ul li a:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+/* Button enhancements with Ethiopian colors */
+.ui-button-success {
+    background: linear-gradient(135deg, #2c5530, #1a3d1f) !important;
+    border: none !important;
+    box-shadow: 0 4px 12px rgba(44, 85, 48, 0.4) !important;
+    transition: all 0.3s ease !important;
+}
+
+.ui-button-success:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px rgba(44, 85, 48, 0.6) !important;
+}
+
+.ui-button-primary {
+    background: linear-gradient(135deg, #DA020E, #b8011a) !important;
+    border: none !important;
+    box-shadow: 0 4px 12px rgba(218, 2, 14, 0.4) !important;
+}
+
+/* Ethiopian cultural elements */
+.ethiopian-pattern {
+    background-image: 
+        radial-gradient(circle at 25% 25%, rgba(44, 85, 48, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 75% 75%, rgba(218, 2, 14, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 75% 25%, rgba(254, 221, 0, 0.1) 0%, transparent 50%);
+}
+
+/* Footer with Ethiopian styling */
+.footer {
+    background: linear-gradient(135deg, 
+        rgba(44, 85, 48, 0.9), 
+        rgba(26, 61, 31, 0.9)
+    );
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    padding: 30px;
+    text-align: center;
+    border-radius: 0 0 15px 15px;
+}
+
+/* Responsive background adjustments */
+@media (max-width: 768px) {
+    body {
+        background-attachment: scroll;
+    }
+    
+    .main-container {
+        margin: 10px;
+        border-radius: 10px;
+    }
+    
+    .hero-section {
+        padding: 40px 20px;
+    }
+}
+
+/* Animation for Ethiopian elements */
+@keyframes ethiopianGlow {
+    0% { box-shadow: 0 0 5px rgba(44, 85, 48, 0.5); }
+    50% { box-shadow: 0 0 20px rgba(44, 85, 48, 0.8); }
+    100% { box-shadow: 0 0 5px rgba(44, 85, 48, 0.5); }
+}
+
+.ethiopian-glow {
+    animation: ethiopianGlow 3s ease-in-out infinite;
+}
+
+/* Special styling for Ethiopian text */
+.amharic-text {
+    font-family: 'Nyala', 'Ebrima', 'Segoe UI', sans-serif;
+    font-size: 1.1em;
+    color: #2c5530;
+    font-weight: bold;
+}
+
+/* Background overlay patterns */
+.pattern-overlay {
+    position: relative;
+}
+
+.pattern-overlay::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        repeating-linear-gradient(
+            45deg,
+            transparent,
+            transparent 10px,
+            rgba(44, 85, 48, 0.05) 10px,
+            rgba(44, 85, 48, 0.05) 20px
+        );
+    pointer-events: none;
+}
+
+/* Image placeholder styles for when actual images are added */
+.image-placeholder {
+    background: linear-gradient(135deg, 
+        rgba(44, 85, 48, 0.8), 
+        rgba(218, 2, 14, 0.8), 
+        rgba(254, 221, 0, 0.8)
+    );
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+    border-radius: 10px;
+    font-size: 1.2em;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+}
+
+/* Logo styling - positioned in upper left corner */
+.hotel-logo {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    z-index: 1000;
+    width: 200px;
+    height: 120px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+    transition: transform 0.3s ease;
+    border: 3px solid #2c5530;
+}
+
+.hotel-logo:hover {
+    transform: scale(1.05);
+}
+
+/* Header with logo space */
+.header-with-logo {
+    position: relative;
+    padding-left: 230px; /* Make more space for larger logo */
+    min-height: 140px;
+    display: flex;
+    align-items: center;
+}
+
+/* Ethiopian coffee culture section */
+.coffee-culture {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    padding: 30px;
+    margin: 20px 0;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.coffee-image {
+    flex-shrink: 0;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #2c5530;
+    box-shadow: 0 6px 20px rgba(44, 85, 48, 0.3);
+}
+
+.coffee-content {
+    flex: 1;
+}
+
+.coffee-content h3 {
+    color: #2c5530;
+    margin-bottom: 15px;
+    font-size: 1.5em;
+}
+
+.coffee-content p {
+    color: #333;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+/* Responsive adjustments for logo and coffee section */
+@media (max-width: 768px) {
+    .hotel-logo {
+        width: 150px;
+        height: 90px;
+        top: 10px;
+        left: 10px;
+    }
+    
+    .header-with-logo {
+        padding-left: 170px;
+        min-height: 100px;
+    }
+    
+    .coffee-culture {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+    
+    .coffee-image {
+        width: 120px;
+        height: 120px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hotel-logo {
+        width: 120px;
+        height: 72px;
+        top: 8px;
+        left: 8px;
+    }
+    
+    .header-with-logo {
+        padding-left: 140px;
+        min-height: 80px;
+    }
+}
+
+/* Enhanced image placeholder replacement */
+.image-placeholder.with-background {
+    background: linear-gradient(135deg, 
+        rgba(44, 85, 48, 0.8), 
+        rgba(218, 2, 14, 0.8), 
+        rgba(254, 221, 0, 0.8)
+    ), url('../images/background.png');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+    border-radius: 10px;
+    font-size: 1.2em;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+}
+/* Force background image loading and display */
+.main-container {
+    position: relative;
+    z-index: 1;
+}
+
+/* Alternative background image approach */
+.background-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('../images/background.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    z-index: -1;
+    opacity: 0.8;
+}
+
+/* Ensure logo is always visible */
+.hotel-logo {
+    object-fit: contain;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(2px);
+}
+
+/* Enhanced main container styling */
+.main-container {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    margin: 20px auto;
+    max-width: 1200px;
+    overflow: hidden;
+    position: relative;
+}
+/* Additional background image loading approaches */
+html {
+    background: url('../images/background.png') no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* Ensure body inherits background */
+body {
+    background: inherit;
+}
+
+/* Force image preload */
+.preload-background {
+    position: absolute;
+    top: -9999px;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    background-image: url('../images/background.png');
+}
+
+/* Logo enhancement for better visibility */
+.hotel-logo {
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5));
+}

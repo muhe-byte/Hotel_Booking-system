@@ -1,0 +1,280 @@
+================================================================================
+🏗️ ENTITY CLASSES (MODEL) - IMPORTANCE & PURPOSE
+================================================================================
+
+Your Ethiopian Heritage Hotel has 3 main entity classes that serve as the MODEL in the MVC pattern:
+
+================================================================================
+🏨 1. ROOM.JAVA - HOTEL ROOM ENTITY
+================================================================================
+
+**PURPOSE:** Represents a hotel room with all its Ethiopian cultural attributes
+**LOCATION:** src/java/com/hotel/entity/Room.java
+**IMPLEMENTS:** Serializable (for JSF compatibility)
+
+**KEY IMPORTANCE:**
+✅ **Ethiopian Room Representation** - Models culturally-themed rooms
+✅ **Business Data Container** - Holds all room-related information
+✅ **Pricing Logic** - Manages Ethiopian Birr (ETB) calculations
+✅ **Validation Rules** - Ensures data integrity and business rules
+✅ **Database Mapping** - Represents rooms table structure
+
+**MAIN ATTRIBUTES:**
+- `id` - Unique room identifier (Long)
+- `roomNumber` - Room identifier (e.g., "101", "201", "501")
+- `roomType` - Ethiopian category (e.g., "Habesha Standard", "Lalibela Suite")
+- `capacity` - Number of guests (int)
+- `pricePerNight` - Cost in Ethiopian Birr (BigDecimal)
+- `description` - Cultural room description (String)
+- `amenities` - Room features and facilities (String)
+- `isActive` - Availability status (boolean)
+- `createdAt` - Creation timestamp (Date)
+
+**KEY BUSINESS METHODS:**
+- `calculateTotalPrice(numberOfNights)` - Computes total ETB cost
+- `isValid()` - Validates room data completeness
+- `getDisplayName()` - Returns formatted room name
+- Constructors for different initialization scenarios
+- Proper equals(), hashCode(), toString() implementations
+
+**ETHIOPIAN CULTURAL INTEGRATION:**
+- Supports Ethiopian room types (Habesha, Sheba, Lalibela, Axum, King's, Simien)
+- Handles Ethiopian Birr pricing with BigDecimal precision
+- Stores cultural descriptions and historical references
+- Maintains authentic Ethiopian hospitality information
+
+**TECHNICAL FEATURES:**
+- Implements Serializable for JSF managed bean compatibility
+- BigDecimal for precise currency calculations
+- Date handling with proper cloning for security
+- Comprehensive validation methods
+- Business logic encapsulation
+
+================================================================================
+👤 2. GUEST.JAVA - HOTEL GUEST ENTITY
+================================================================================
+
+**PURPOSE:** Represents a hotel guest/customer with complete information
+**LOCATION:** src/java/com/hotel/entity/Guest.java
+**IMPLEMENTS:** Serializable (for JSF compatibility)
+
+**KEY IMPORTANCE:**
+✅ **Customer Data Model** - Complete guest information container
+✅ **Contact Management** - Handles customer communication details
+✅ **Validation Engine** - Ensures data quality and format compliance
+✅ **CRM Foundation** - Supports customer relationship management
+✅ **Database Mapping** - Represents guests table structure
+
+**MAIN ATTRIBUTES:**
+- `id` - Unique guest identifier (Long)
+- `firstName` - Guest's first name (String)
+- `lastName` - Guest's last name (String)
+- `email` - Contact email address (String)
+- `phone` - Phone number (String)
+- `address` - Street address (String)
+- `city` - City name (String)
+- `country` - Country (String)
+- `postalCode` - Postal/ZIP code (String)
+- `createdAt` - Registration timestamp (Date)
+
+**KEY BUSINESS METHODS:**
+- `getFullName()` - Returns "FirstName LastName" format
+- `isValid()` - Validates required guest information
+- `isValidEmail(email)` - Email format validation with regex
+- `isValidPhone(phone)` - Phone number format validation
+- Constructors for different initialization scenarios
+
+**VALIDATION FEATURES:**
+- Email format validation using regex patterns
+- Phone number validation (supports international formats)
+- Required field validation (firstName, lastName, email)
+- Optional field handling (phone, address details)
+- Data integrity enforcement
+
+**TECHNICAL FEATURES:**
+- Implements Serializable for JSF compatibility
+- Comprehensive validation methods
+- Flexible constructor options
+- Proper data encapsulation
+- Business logic for customer data
+
+================================================================================
+📅 3. BOOKING.JAVA - RESERVATION ENTITY
+================================================================================
+
+**PURPOSE:** Represents a hotel room reservation with complete booking details
+**LOCATION:** src/java/com/hotel/entity/Booking.java
+**IMPLEMENTS:** Serializable (for JSF compatibility)
+
+**KEY IMPORTANCE:**
+✅ **Reservation Data Model** - Complete booking information container
+✅ **Ethiopian Integration** - Supports ETH-HB-xxxxx reference format
+✅ **Business Logic Engine** - Complex booking rules and calculations
+✅ **Workflow Management** - Booking status and lifecycle control
+✅ **Revenue Tracking** - Ethiopian Birr financial calculations
+
+**MAIN ATTRIBUTES:**
+- `id` - Unique booking identifier (Long)
+- `bookingReference` - Ethiopian format reference (ETH-HB-xxxxx)
+- `room` - Associated Room entity object
+- `guest` - Associated Guest entity object
+- `checkInDate` - Arrival date (Date)
+- `checkOutDate` - Departure date (Date)
+- `numberOfNights` - Calculated stay duration (int)
+- `totalPrice` - Total cost in Ethiopian Birr (BigDecimal)
+- `status` - Booking status enum (CONFIRMED/CANCELLED/COMPLETED)
+- `bookingDate` - Reservation creation date (Date)
+- `specialRequests` - Guest special requests (String)
+
+**BOOKING STATUS ENUM:**
+```java
+public enum BookingStatus {
+    CONFIRMED("Confirmed"),
+    CANCELLED("Cancelled"), 
+    COMPLETED("Completed")
+}
+```
+
+**KEY BUSINESS METHODS:**
+- `calculateNumberOfNights()` - Auto-calculates stay duration
+- `calculateTotalPrice()` - Auto-calculates total ETB cost
+- `isValid()` - Validates complete booking data
+- `hasValidDates()` - Validates date logic and future dates
+- `canBeCancelled()` - Business rule for cancellation eligibility
+- `canBeModified()` - Business rule for modification eligibility
+- `cancel()` - Cancels booking with validation
+- `complete()` - Marks booking as completed
+- `isStatusTransitionValid()` - Validates status changes
+
+**ETHIOPIAN CULTURAL INTEGRATION:**
+- Supports Ethiopian booking reference format (ETH-HB-xxxxx)
+- Handles Ethiopian Birr pricing calculations
+- Integrates with Ethiopian room types
+- Maintains cultural authenticity in booking process
+
+**ADVANCED BUSINESS LOGIC:**
+- Automatic date calculations using TimeUnit
+- Status transition validation and business rules
+- Cancellation and modification restriction logic
+- Revenue calculation and financial tracking
+- Booking lifecycle management
+
+**TECHNICAL FEATURES:**
+- Complex business logic encapsulation
+- Automatic calculations with data consistency
+- Comprehensive validation methods
+- Status workflow management
+- Date handling with security considerations
+- BigDecimal for precise financial calculations
+
+================================================================================
+🔗 HOW ENTITIES WORK TOGETHER (RELATIONSHIPS):
+================================================================================
+
+**ENTITY RELATIONSHIPS:**
+```
+Guest ←→ Booking ←→ Room
+(One guest can have multiple bookings)
+(One room can have multiple bookings)
+(Each booking links one guest to one room)
+```
+
+**DATA FLOW:**
+1. **Room** - Contains Ethiopian room information and pricing
+2. **Guest** - Stores customer information and contact details
+3. **Booking** - Links Guest to Room with dates and Ethiopian reference
+
+**BUSINESS WORKFLOW:**
+1. Customer selects a **Room** (Ethiopian themed)
+2. Customer provides **Guest** information
+3. System creates **Booking** with Ethiopian reference (ETH-HB-xxxxx)
+4. **Booking** calculates pricing in Ethiopian Birr
+5. **Booking** manages reservation lifecycle
+
+================================================================================
+🎯 PRESENTATION TALKING POINTS:
+================================================================================
+
+**For Your 5-Minute Presentation:**
+
+"Our entity classes represent the core business data model:
+
+1. **Room Entity** - Models 29 Ethiopian-themed rooms with cultural descriptions and ETB pricing
+2. **Guest Entity** - Manages customer information with comprehensive validation
+3. **Booking Entity** - Links guests to rooms with Ethiopian booking references and complex business logic
+
+Each entity encapsulates business rules, validation logic, and Ethiopian cultural integration. They demonstrate proper object-oriented design with data integrity, business logic encapsulation, and cultural authenticity."
+
+================================================================================
+💡 TECHNICAL ARCHITECTURE HIGHLIGHTS:
+================================================================================
+
+**Object-Oriented Design:**
+- **Encapsulation** - Private fields with public getters/setters
+- **Data Integrity** - Validation methods and business rules
+- **Immutability** - Proper date cloning and defensive copying
+- **Serialization** - JSF compatibility with Serializable interface
+
+**Business Logic Implementation:**
+- **Automatic Calculations** - Price and date calculations
+- **Validation Rules** - Data quality and format enforcement
+- **Status Management** - Booking lifecycle and workflow control
+- **Ethiopian Integration** - Cultural authenticity throughout
+
+**Database Design Support:**
+- **Primary Keys** - Long id fields for database mapping
+- **Relationships** - Object references for entity associations
+- **Data Types** - Appropriate types (BigDecimal for currency, Date for timestamps)
+- **Constraints** - Validation methods support database constraints
+
+================================================================================
+🔥 KEY STRENGTHS TO HIGHLIGHT:
+================================================================================
+
+1. **Complete Data Model** - Comprehensive business entity representation
+2. **Ethiopian Cultural Integration** - Authentic cultural elements in data model
+3. **Business Logic Encapsulation** - Complex rules handled within entities
+4. **Data Validation** - Comprehensive validation and integrity enforcement
+5. **Financial Accuracy** - BigDecimal for precise Ethiopian Birr calculations
+6. **Object-Oriented Excellence** - Proper OOP principles and design patterns
+7. **Workflow Support** - Booking lifecycle and status management
+8. **Database Ready** - Designed for persistence layer integration
+
+================================================================================
+🎤 ENTITY EXPLANATION FOR PRESENTATION:
+================================================================================
+
+"Our entity classes demonstrate professional Java enterprise development:
+
+- **Room Entity** models Ethiopian-themed rooms with cultural authenticity
+- **Guest Entity** manages customer data with comprehensive validation  
+- **Booking Entity** provides complex business logic for reservation management
+
+They showcase proper object-oriented design, Ethiopian cultural integration, and enterprise-level features like data validation, business rule enforcement, and financial calculations. Each entity encapsulates specific business domain knowledge while maintaining authentic Ethiopian hotel experience."
+
+================================================================================
+📊 ENTITY STATISTICS:
+================================================================================
+
+**Room Entity:**
+- 9 main attributes + business methods
+- Ethiopian room type support (6 categories)
+- ETB pricing with BigDecimal precision
+- Cultural description and amenities management
+
+**Guest Entity:**
+- 10 main attributes + validation methods
+- Email and phone format validation
+- International address support
+- Customer relationship management ready
+
+**Booking Entity:**
+- 11 main attributes + complex business logic
+- Ethiopian booking reference generation
+- 3-status workflow management (Confirmed/Cancelled/Completed)
+- Automatic calculations and date handling
+- Advanced business rule enforcement
+
+**Total:** 30+ attributes, 50+ methods, complete Ethiopian hotel domain model
+
+================================================================================

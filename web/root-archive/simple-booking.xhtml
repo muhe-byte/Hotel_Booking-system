@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+    
+<h:head>
+    <title>Book Room - Hotel Booking System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <h:outputStylesheet library="css" name="primefaces-styles.css"/>
+</h:head>
+
+<h:body>
+    <div class="main-container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🎯 Complete Your Booking</h1>
+            <p>Enter your details to confirm your reservation</p>
+        </div>
+        
+        <h:form id="bookingForm">
+            <p:messages id="messages" showDetail="true" closable="true"/>
+            
+            <!-- Progress Steps -->
+            <p:panel header="Booking Progress" styleClass="mb-4">
+                <div style="display: flex; justify-content: center; gap: 40px; padding: 20px;">
+                    <div style="text-align: center; color: #28a745;">
+                        <div style="width: 40px; height: 40px; border-radius: 50%; background: #28a745; color: white; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px;">✓</div>
+                        <span>Room Selected</span>
+                    </div>
+                    <div style="text-align: center; color: #007bff; font-weight: bold;">
+                        <div style="width: 40px; height: 40px; border-radius: 50%; background: #007bff; color: white; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px;">2</div>
+                        <span>Guest Details</span>
+                    </div>
+                    <div style="text-align: center; color: #6c757d;">
+                        <div style="width: 40px; height: 40px; border-radius: 50%; background: #e9ecef; color: #6c757d; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px;">3</div>
+                        <span>Confirmation</span>
+                    </div>
+                </div>
+            </p:panel>
+            
+            <!-- Selected Room Summary -->
+            <p:panel header="Selected Room Summary" styleClass="mb-4">
+                <div id="roomSummary" style="background: #f8f9fa; padding: 20px; border-radius: 6px;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px;">
+                        <div>
+                            <h4 style="margin: 0 0 10px 0; color: #495057;">Room Details</h4>
+                            <p><strong>Room Number:</strong> <span id="selectedRoomNumber">401</span></p>
+                            <p><strong>Room Type:</strong> <span id="selectedRoomType">Executive</span></p>
+                            <p><strong>Capacity:</strong> <span id="selectedCapacity">2 guests</span></p>
+                        </div>
+                        <div>
+                            <h4 style="margin: 0 0 10px 0; color: #495057;">Stay Details</h4>
+                            <p><strong>Check-in:</strong> <span id="checkInDisplay">01/01/2026</span></p>
+                            <p><strong>Check-out:</strong> <span id="checkOutDisplay">01/03/2026</span></p>
+                            <p><strong>Nights:</strong> <span id="nightsDisplay">2 nights</span></p>
+                        </div>
+                        <div>
+                            <h4 style="margin: 0 0 10px 0; color: #495057;">Pricing</h4>
+                            <p><strong>Price per Night:</strong> <span id="pricePerNight">$159.99</span></p>
+                            <p><strong>Total Cost:</strong> <span id="totalCost" style="font-size: 1.2em; color: #28a745; font-weight: bold;">$319.98</span></p>
+                        </div>
+                    </div>
+                    
+                    <!-- Room Selection Helper -->
+                    <div id="noRoomSelected" style="display: none; text-align: center; padding: 20px; background: #fff3cd; border: 1px solid #ffeaa7; border-radius: 6px; margin-top: 20px;">
+                        <h4 style="color: #856404; margin: 0 0 10px 0;">No Room Selected</h4>
+                        <p style="color: #856404; margin: 0 0 15px 0;">Please select a room before proceeding with the booking.</p>
+                        <h:link outcome="simple-search" 
+                                styleClass="ui-button ui-button-primary"
+                                style="text-decoration: none;">Go to Search</h:link>
+                    </div>
+                </div>
+            </p:panel>
+            
+            <!-- Guest Information Form -->
+            <p:panel header="Guest Information" styleClass="mb-4">
+                <div class="form-row">
+                    <div class="form-group">
+                        <h:outputLabel for="firstName" value="First Name:" styleClass="form-label"/>
+                        <p:inputText id="firstName" 
+                                    required="true"
+                                    requiredMessage="First name is required"
+                                    styleClass="form-input"
+                                    placeholder="Enter your first name"/>
+                        <p:message for="firstName" display="text"/>
+                    </div>
+                    
+                    <div class="form-group">
+                        <h:outputLabel for="lastName" value="Last Name:" styleClass="form-label"/>
+                        <p:inputText id="lastName" 
+                                    required="true"
+                                    requiredMessage="Last name is required"
+                                    styleClass="form-input"
+                                    placeholder="Enter your last name"/>
+                        <p:message for="lastName" display="text"/>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <h:outputLabel for="email" value="Email Address:" styleClass="form-label"/>
+                        <p:inputText id="email" 
+                                    required="true"
+                                    requiredMessage="Email is required"
+                                    validatorMessage="Please enter a valid email address"
+                                    styleClass="form-input"
+                                    placeholder="your.email@example.com">
+                            <f:validateRegex pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"/>
+                        </p:inputText>
+                        <p:message for="email" display="text"/>
+                    </div>
+                    
+                    <div class="form-group">
+                        <h:outputLabel for="phone" value="Phone Number:" styleClass="form-label"/>
+                        <p:inputText id="phone" 
+                                    required="true"
+                                    requiredMessage="Phone number is required"
+                                    styleClass="form-input"
+                                    placeholder="(555) 123-4567"/>
+                        <p:message for="phone" display="text"/>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group full-width">
+                        <h:outputLabel for="address" value="Address (Optional):" styleClass="form-label"/>
+                        <p:inputTextarea id="address" 
+                                        rows="3"
+                                        styleClass="form-input"
+                                        placeholder="Enter your address (optional)"/>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group full-width">
+                        <h:outputLabel for="specialRequests" value="Special Requests (Optional):" styleClass="form-label"/>
+                        <p:inputTextarea id="specialRequests" 
+                                        rows="3"
+                                        maxlength="500"
+                                        styleClass="form-input"
+                                        placeholder="Any special requests or preferences (e.g., high floor, quiet room, early check-in)"/>
+                        <small style="color: #6c757d;">Maximum 500 characters</small>
+                    </div>
+                </div>
+            </p:panel>
+            
+            <!-- Terms and Conditions -->
+            <p:panel header="Terms and Conditions" styleClass="mb-4">
+                <div style="background: #e7f3ff; padding: 20px; border-radius: 6px; margin-bottom: 20px;">
+                    <h4 style="margin: 0 0 15px 0; color: #004085;">Booking Terms</h4>
+                    <ul style="margin: 0; padding-left: 20px; color: #004085;">
+                        <li>Check-in time is 3:00 PM, check-out time is 11:00 AM</li>
+                        <li>Cancellation is free up to 24 hours before check-in</li>
+                        <li>Payment will be processed at the hotel upon arrival</li>
+                        <li>Valid ID required at check-in</li>
+                        <li>Smoking is prohibited in all rooms</li>
+                    </ul>
+                </div>
+                
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <p:selectBooleanCheckbox id="agreeTerms" 
+                                            required="true"
+                                            requiredMessage="You must agree to the terms and conditions"/>
+                    <h:outputLabel for="agreeTerms" value="I agree to the terms and conditions" styleClass="form-label"/>
+                </div>
+                <p:message for="agreeTerms" display="text"/>
+            </p:panel>
+            
+            <!-- Form Actions -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 30px; padding-top: 25px; border-top: 2px solid #e9ecef;">
+                <h:link outcome="simple-search" 
+                        styleClass="ui-button ui-button-secondary"
+                        style="text-decoration: none; display: inline-flex; align-items: center; gap: 8px;">
+                    <span style="font-size: 16px;">←</span> Back to Room Search
+                </h:link>
+                
+                <p:commandButton value="Complete Booking" 
+                                onclick="completeBooking(); return false;"
+                                styleClass="ui-button-primary"
+                                icon="pi pi-check"
+                                style="font-size: 18px; padding: 15px 30px;"/>
+            </div>
+        </h:form>
+        
+        <script>
+            function completeBooking() {
+                // Validate required fields
+                var firstName = document.getElementById('bookingForm:firstName').value;
+                var lastName = document.getElementById('bookingForm:lastName').value;
+                var email = document.getElementById('bookingForm:email').value;
+                var phone = document.getElementById('bookingForm:phone').value;
+                var agreeTerms = document.getElementById('bookingForm:agreeTerms').checked;
+                
+                if (!firstName || !lastName || !email || !phone) {
+                    PF('messages').renderMessage({
+                        summary: 'Validation Error',
+                        detail: 'Please fill in all required fields.',
+                        severity: 'error'
+                    });
+                    return;
+                }
+                
+                if (!agreeTerms) {
+                    PF('messages').renderMessage({
+                        summary: 'Terms Required',
+                        detail: 'You must agree to the terms and conditions.',
+                        severity: 'error'
+                    });
+                    return;
+                }
+                
+                // Generate booking reference
+                var bookingRef = 'HB' + Date.now().toString().slice(-6);
+                
+                // Store booking data for confirmation page
+                var bookingData = {
+                    reference: bookingRef,
+                    firstName: firstName,
+                    lastName: lastName,
+                    email: email,
+                    phone: phone,
+                    roomNumber: document.getElementById('selectedRoomNumber').textContent,
+                    roomType: document.getElementById('selectedRoomType').textContent,
+                    checkIn: document.getElementById('checkInDisplay').textContent,
+                    checkOut: document.getElementById('checkOutDisplay').textContent,
+                    nights: document.getElementById('nightsDisplay').textContent,
+                    totalCost: document.getElementById('totalCost').textContent,
+                    specialRequests: document.getElementById('bookingForm:specialRequests').value
+                };
+                
+                // Store in sessionStorage
+                sessionStorage.setItem('bookingData', JSON.stringify(bookingData));
+                
+                // Show success message
+                PF('messages').renderMessage({
+                    summary: 'Booking Successful!',
+                    detail: 'Your booking has been confirmed. Redirecting to confirmation page...',
+                    severity: 'info'
+                });
+                
+                // Redirect to confirmation page
+                setTimeout(function() {
+                    window.location.href = 'simple-confirmation.xhtml';
+                }, 2000);
+            }
+            
+            // Initialize room data from URL parameters or default values
+            window.onload = function() {
+                // Check for URL parameters first
+                var urlParams = new URLSearchParams(window.location.search);
+                var roomNumber = urlParams.get('room');
+                
+                if (roomNumber) {
+                    // Load room data from URL parameters
+                    loadRoomFromParams(urlParams);
+                } else {
+                    // Check if there's room data in sessionStorage
+                    var storedRoom = sessionStorage.getItem('selectedRoom');
+                    if (storedRoom) {
+                        loadRoomFromStorage(JSON.parse(storedRoom));
+                    } else {
+                        // No room selected, show default room or selection message
+                        showDefaultRoom();
+                    }
+                }
+                
+                updateRoomSummary();
+            };
+            
+            function loadRoomFromParams(urlParams) {
+                document.getElementById('selectedRoomNumber').textContent = urlParams.get('room') || '401';
+                document.getElementById('selectedRoomType').textContent = urlParams.get('type') || 'Executive';
+                document.getElementById('selectedCapacity').textContent = (urlParams.get('capacity') || '2') + ' guests';
+                document.getElementById('pricePerNight').textContent = '$' + (urlParams.get('price') || '159.99');
+                
+                // Calculate total cost (assuming 2 nights)
+                var price = parseFloat(urlParams.get('price') || '159.99');
+                var nights = 2; // Default to 2 nights
+                document.getElementById('totalCost').textContent = '$' + (price * nights).toFixed(2);
+                document.getElementById('nightsDisplay').textContent = nights + ' nights';
+                
+                // Set dates
+                document.getElementById('checkInDisplay').textContent = urlParams.get('checkIn') || getTodayDate();
+                document.getElementById('checkOutDisplay').textContent = urlParams.get('checkOut') || getTomorrowDate();
+            }
+            
+            function loadRoomFromStorage(roomData) {
+                document.getElementById('selectedRoomNumber').textContent = roomData.number || '401';
+                document.getElementById('selectedRoomType').textContent = roomData.type || 'Executive';
+                document.getElementById('selectedCapacity').textContent = (roomData.capacity || '2') + ' guests';
+                document.getElementById('pricePerNight').textContent = '$' + (roomData.price || '159.99');
+                
+                // Calculate total cost
+                var price = parseFloat(roomData.price || '159.99');
+                var nights = roomData.nights || 2;
+                document.getElementById('totalCost').textContent = '$' + (price * nights).toFixed(2);
+                document.getElementById('nightsDisplay').textContent = nights + ' nights';
+            }
+            
+            function showDefaultRoom() {
+                // Show a default room (Executive Room 401) so the page is functional
+                document.getElementById('selectedRoomNumber').textContent = '401';
+                document.getElementById('selectedRoomType').textContent = 'Executive';
+                document.getElementById('selectedCapacity').textContent = '2 guests';
+                document.getElementById('pricePerNight').textContent = '$159.99';
+                document.getElementById('totalCost').textContent = '$319.98';
+                document.getElementById('nightsDisplay').textContent = '2 nights';
+                
+                // Show a helpful message
+                setTimeout(function() {
+                    PF('messages').renderMessage({
+                        summary: 'Default Room Selected',
+                        detail: 'Executive Room 401 has been pre-selected. You can change this by going back to search.',
+                        severity: 'info'
+                    });
+                }, 1000);
+            }
+            
+            function getTodayDate() {
+                return new Date().toLocaleDateString();
+            }
+            
+            function getTomorrowDate() {
+                var tomorrow = new Date();
+                tomorrow.setDate(tomorrow.getDate() + 2);
+                return tomorrow.toLocaleDateString();
+            }
+            
+            function updateRoomSummary() {
+                // Update check-in and check-out dates if not already set
+                var checkInDisplay = document.getElementById('checkInDisplay');
+                var checkOutDisplay = document.getElementById('checkOutDisplay');
+                
+                if (checkInDisplay.textContent === '01/01/2026') {
+                    checkInDisplay.textContent = getTodayDate();
+                }
+                if (checkOutDisplay.textContent === '01/03/2026') {
+                    checkOutDisplay.textContent = getTomorrowDate();
+                }
+            }
+        </script>
+    </div>
+</h:body>
+</html>

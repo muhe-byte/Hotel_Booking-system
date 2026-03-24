@@ -1,0 +1,145 @@
+================================================================================
+🇪🇹 UNDERSTANDING THE 404 ERROR
+================================================================================
+
+YOU TRIED TO ACCESS:
+http://localhost:8080/HotelBookingSystem/admin-dashboard.xhtml
+
+ERROR: 404 Not Found
+
+================================================================================
+WHY THIS HAPPENED:
+================================================================================
+
+Your pages are in the "pages" folder:
+  web/pages/admin-dashboard.xhtml
+  web/pages/index.xhtml
+  web/pages/booking-form.xhtml
+  etc.
+
+But you tried to access:
+  /admin-dashboard.xhtml (missing "pages/")
+
+================================================================================
+CORRECT URLS:
+================================================================================
+
+❌ WRONG:
+http://localhost:8080/HotelBookingSystem/admin-dashboard.xhtml
+
+✅ CORRECT:
+http://localhost:8080/HotelBookingSystem/pages/admin-dashboard.xhtml
+
+================================================================================
+ALL CORRECT URLS FOR YOUR APPLICATION:
+================================================================================
+
+Homepage:
+✅ http://localhost:8080/HotelBookingSystem/
+✅ http://localhost:8080/HotelBookingSystem/pages/index.xhtml
+
+Admin Login:
+✅ http://localhost:8080/HotelBookingSystem/pages/admin-login.xhtml
+
+Admin Dashboard:
+✅ http://localhost:8080/HotelBookingSystem/pages/admin-dashboard.xhtml
+
+Search Results:
+✅ http://localhost:8080/HotelBookingSystem/pages/search-results.xhtml
+
+Booking Form:
+✅ http://localhost:8080/HotelBookingSystem/pages/booking-form.xhtml
+
+Booking Confirmation:
+✅ http://localhost:8080/HotelBookingSystem/pages/booking-confirmation.xhtml
+
+Forgot Password:
+✅ http://localhost:8080/HotelBookingSystem/pages/forgot-password.xhtml
+
+================================================================================
+WHAT I FIXED:
+================================================================================
+
+1. ✅ Updated nbproject/project.properties
+   - Set client.urlPart=pages/index.xhtml
+   - Now NetBeans will open correct URL when you click "Run"
+
+2. ✅ Created web/index.xhtml redirect
+   - Automatically redirects to pages/index.xhtml
+   - So http://localhost:8080/HotelBookingSystem/ works
+
+3. ✅ Updated web/WEB-INF/web.xml
+   - Added pages/index.xhtml to welcome files
+   - Root URL now works correctly
+
+================================================================================
+WHAT YOU NEED TO DO NOW:
+================================================================================
+
+STEP 1: Rebuild the Project
+----------------------------
+In NetBeans:
+1. Right-click "Hotel Website" project
+2. Click "Clean"
+3. Wait for "BUILD SUCCESSFUL"
+4. Right-click project again
+5. Click "Build"
+6. Wait for "BUILD SUCCESSFUL"
+
+STEP 2: Run the Project
+------------------------
+1. Right-click "Hotel Website" project
+2. Click "Run"
+3. NetBeans will now open the CORRECT URL automatically
+
+STEP 3: Bookmark These URLs
+----------------------------
+Save these in your browser:
+
+Main Site:
+http://localhost:8080/HotelBookingSystem/
+
+Admin Login:
+http://localhost:8080/HotelBookingSystem/pages/admin-login.xhtml
+
+Admin Dashboard (after login):
+http://localhost:8080/HotelBookingSystem/pages/admin-dashboard.xhtml
+
+================================================================================
+QUICK ACCESS GUIDE:
+================================================================================
+
+To access Admin Dashboard:
+1. Go to: http://localhost:8080/HotelBookingSystem/
+2. Click "Admin Login" link (or manually go to admin-login.xhtml)
+3. Login with: admin / admin123
+4. You'll be redirected to admin-dashboard.xhtml
+
+OR directly:
+1. Go to: http://localhost:8080/HotelBookingSystem/pages/admin-login.xhtml
+2. Login with: admin / admin123
+3. Dashboard loads automatically
+
+================================================================================
+REMEMBER:
+================================================================================
+
+✅ All pages are in /pages/ folder
+✅ Always include /pages/ in the URL
+✅ Root URL (/) automatically redirects to pages/index.xhtml
+✅ After rebuild, NetBeans will open correct URL
+
+================================================================================
+NEED TO ACCESS ADMIN NOW?
+================================================================================
+
+If application is already deployed and running:
+
+1. Open browser
+2. Go to: http://localhost:8080/HotelBookingSystem/pages/admin-login.xhtml
+3. Login: admin / admin123
+4. Done!
+
+No need to rebuild if you just want to access it right now!
+
+================================================================================

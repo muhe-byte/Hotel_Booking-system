@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+    
+<h:head>
+    <title>Admin - Ethiopian Heritage Hotel</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; background: #f5f5f5; }
+        .header { background: #2c5530; color: white; padding: 20px; text-align: center; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 20px 0; }
+        .stat-card { background: white; padding: 20px; text-align: center; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .stat-number { font-size: 2em; font-weight: bold; color: #2c5530; }
+        .section { background: white; padding: 20px; margin: 20px 0; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .btn { padding: 10px 20px; margin: 5px; border: none; border-radius: 3px; cursor: pointer; text-decoration: none; display: inline-block; }
+        .btn-primary { background: #007bff; color: white; }
+        .btn-success { background: #28a745; color: white; }
+        .btn-danger { background: #dc3545; color: white; }
+        .btn-secondary { background: #6c757d; color: white; }
+        .ethiopian-flag { background: linear-gradient(to bottom, #009639 33%, #FEDD00 33%, #FEDD00 66%, #DA020E 66%); width: 30px; height: 20px; display: inline-block; margin-right: 10px; }
+        .room-type { padding: 3px 8px; border-radius: 10px; font-size: 0.9em; }
+        .habesha { background: #e8f5e8; color: #2c5530; }
+        .sheba { background: #e3f2fd; color: #1565c0; }
+        .lalibela { background: #f3e5f5; color: #7b1fa2; }
+        .axum { background: #fff3e0; color: #ef6c00; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { padding: 10px; border: 1px solid #ddd; text-align: left; }
+        th { background: #f8f9fa; }
+        .form-group { margin: 15px 0; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 3px; box-sizing: border-box; }
+        .messages { background: #d4edda; border: 1px solid #c3e6cb; color: #155724; padding: 10px; margin: 10px 0; border-radius: 3px; }
+        .error { background: #f8d7da; border: 1px solid #f5c6cb; color: #721c24; }
+        .add-form { background: #f8f9fa; padding: 20px; border-radius: 5px; margin: 20px 0; }
+    </style>
+</h:head>
+
+<h:body>
+    <div class="header">
+        <h1><span class="ethiopian-flag"></span>Ethiopian Heritage Hotel - Admin</h1>
+        <p>ኢትዮጵያዊ ባህላዊ ሆቴል - Room Management System</p>
+    </div>
+    
+    <div class="container">
+        <!-- Messages (No PrimeFaces) -->
+        <h:messages styleClass="messages" errorClass="messages error" showDetail="true"/>
+        
+        <!-- Statistics -->
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number">#{simpleAdminBean.totalRooms}</div>
+                <div>Total Rooms</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">#{simpleAdminBean.availableRooms}</div>
+                <div>Available</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">#{simpleAdminBean.dataLoaded ? 'Ready' : 'Loading'}</div>
+                <div>Status</div>
+            </div>
+        </div>
+        
+        <!-- Actions (No AJAX) -->
+        <div class="section">
+            <h2>Actions</h2>
+            <h:form>
+                <h:commandButton value="Load Ethiopian Rooms" 
+                                action="#{simpleAdminBean.loadRooms}"
+                                styleClass="btn btn-primary"/>
+                <h:commandButton value="Refresh Data" 
+                                action="#{simpleAdminBean.refreshRooms}"
+                                styleClass="btn btn-secondary"/>
+            </h:form>
+        </div>
+        
+        <!-- Add Room Form (Always Visible, No Dialog) -->
+        <div class="section">
+            <h2>Add New Ethiopian Room</h2>
+            <h:form styleClass="add-form">
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px;">
+                    <div class="form-group">
+                        <label>Room Number:</label>
+                        <h:inputText value="#{simpleAdminBean.newRoom.roomNumber}" 
+                                    placeholder="e.g., 501"
+                                    required="true"/>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Room Type:</label>
+                        <h:selectOneMenu value="#{simpleAdminBean.newRoom.roomType}" required="true">
+                            <f:selectItem itemLabel="Select Type" itemValue=""/>
+                            <f:selectItem itemLabel="Habesha Standard" itemValue="Habesha Standard"/>
+                            <f:selectItem itemLabel="Sheba Deluxe" itemValue="Sheba Deluxe"/>
+                            <f:selectItem itemLabel="Lalibela Suite" itemValue="Lalibela Suite"/>
+                            <f:selectItem itemLabel="Axum Executive" itemValue="Axum Executive"/>
+                        </h:selectOneMenu>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Capacity:</label>
+                        <h:inputText value="#{simpleAdminBean.newRoom.capacity}" 
+                                    placeholder="2"
+                                    required="true"/>
+                    </div>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 15px;">
+                    <div class="form-group">
+                        <label>Price per Night (ETB):</label>
+                        <h:inputText value="#{simpleAdminBean.newRoom.pricePerNight}" 
+                                    placeholder="2500.00"
+                                    required="true"/>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Description:</label>
+                        <h:inputTextarea value="#{simpleAdminBean.newRoom.description}" 
+                                        rows="2"
+                                        placeholder="Ethiopian cultural description..."/>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <h:commandButton value="Add Ethiopian Room" 
+                                    action="#{simpleAdminBean.addRoom}"
+                                    styleClass="btn btn-success"/>
+                </div>
+            </h:form>
+        </div>
+        
+        <!-- Rooms Table (No PrimeFaces DataTable) -->
+        <div class="section">
+            <h2>Ethiopian Rooms</h2>
+            <h:panelGroup rendered="#{not empty simpleAdminBean.rooms}">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Room</th>
+                            <th>Type</th>
+                            <th>Capacity</th>
+                            <th>Price (ETB)</th>
+                            <th>Status</th>
+                            <th>Description</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <ui:repeat value="#{simpleAdminBean.rooms}" var="room">
+                            <tr>
+                                <td><strong>#{room.roomNumber}</strong></td>
+                                <td>
+                                    <span class="room-type #{room.roomType == 'Habesha Standard' ? 'habesha' : 
+                                                              room.roomType == 'Sheba Deluxe' ? 'sheba' : 
+                                                              room.roomType == 'Lalibela Suite' ? 'lalibela' : 'axum'}">
+                                        #{room.roomType}
+                                    </span>
+                                </td>
+                                <td>#{room.capacity}</td>
+                                <td>
+                                    <h:outputText value="#{room.pricePerNight}">
+                                        <f:convertNumber type="currency" currencySymbol="ETB "/>
+                                    </h:outputText>
+                                </td>
+                                <td style="color: #{room.active ? 'green' : 'red'};">
+                                    #{room.active ? 'Active' : 'Inactive'}
+                                </td>
+                                <td style="max-width: 200px; overflow: hidden;">
+                                    #{room.description}
+                                </td>
+                                <td>
+                                    <h:form style="display: inline;">
+                                        <h:commandButton value="Delete" 
+                                                        action="#{simpleAdminBean.deleteRoom(room)}"
+                                                        styleClass="btn btn-danger"
+                                                        onclick="return confirm('Delete room #{room.roomNumber}?');"/>
+                                    </h:form>
+                                </td>
+                            </tr>
+                        </ui:repeat>
+                    </tbody>
+                </table>
+            </h:panelGroup>
+            
+            <h:panelGroup rendered="#{empty simpleAdminBean.rooms}">
+                <div style="text-align: center; padding: 40px; color: #666;">
+                    <h3>No Rooms Found</h3>
+                    <p>Click "Load Ethiopian Rooms" to initialize the system with sample data.</p>
+                </div>
+            </h:panelGroup>
+        </div>
+        
+        <!-- Navigation -->
+        <div class="section" style="text-align: center;">
+            <h:form>
+                <h:commandButton value="Hotel Website" 
+                                action="index?faces-redirect=true" 
+                                styleClass="btn btn-primary"/>
+                <h:commandButton value="Search Rooms" 
+                                action="pages/search-results?faces-redirect=true" 
+                                styleClass="btn btn-secondary"/>
+            </h:form>
+        </div>
+        
+        <!-- Footer -->
+        <div style="text-align: center; margin: 30px 0; color: #666;">
+            <p><span class="ethiopian-flag"></span> Ethiopian Heritage Hotel - Admin System</p>
+        </div>
+    </div>
+</h:body>
+</html>

@@ -1,0 +1,132 @@
+================================================================================
+🇪🇹 ETHIOPIAN HERITAGE HOTEL - NAVIGATION FIX
+================================================================================
+
+Date: January 14, 2026
+Issue: Navigation links not working from admin dashboard
+Status: ✅ FIXED
+
+================================================================================
+PROBLEM:
+================================================================================
+
+Navigation links in admin-dashboard.xhtml and booking-confirmation.xhtml
+were missing the /pages/ prefix, causing 404 errors when clicking:
+- Home
+- Search Rooms
+- Confirmations
+
+================================================================================
+WHAT WAS FIXED:
+================================================================================
+
+FILE 1: web/pages/admin-dashboard.xhtml
+----------------------------------------
+BEFORE:
+  <li><h:link outcome="index" value="Home"/></li>
+  <li><h:link outcome="search-results" value="Search Rooms"/></li>
+  <li><h:link outcome="booking-confirmation" value="Confirmations"/></li>
+
+AFTER:
+  <li><h:link outcome="/pages/index" value="Home"/></li>
+  <li><h:link outcome="/pages/search-results" value="Search Rooms"/></li>
+  <li><h:link outcome="/pages/booking-confirmation" value="Confirmations"/></li>
+
+FILE 2: web/pages/booking-confirmation.xhtml
+---------------------------------------------
+BEFORE:
+  <li><h:link outcome="index" value="Home"/></li>
+  <li><h:link outcome="search-results" value="Search Rooms"/></li>
+  <li><h:link outcome="booking-confirmation" value="Confirmations"/></li>
+
+AFTER:
+  <li><h:link outcome="/pages/index" value="Home"/></li>
+  <li><h:link outcome="/pages/search-results" value="Search Rooms"/></li>
+  <li><h:link outcome="/pages/booking-confirmation" value="Confirmations"/></li>
+
+================================================================================
+ALREADY CORRECT (No changes needed):
+================================================================================
+
+✅ web/pages/search-results.xhtml - Already using /pages/ prefix
+✅ web/pages/index.xhtml - Already using /pages/ prefix
+✅ web/pages/booking-form.xhtml - No navigation menu (form page)
+
+================================================================================
+HOW TO APPLY THE CHANGES:
+================================================================================
+
+STEP 1: Rebuild Project in NetBeans
+------------------------------------
+1. Open NetBeans
+2. Right-click "Hotel Website" project
+3. Click "Clean"
+4. Wait for "BUILD SUCCESSFUL"
+5. Right-click project again
+6. Click "Build"
+7. Wait for "BUILD SUCCESSFUL"
+
+STEP 2: Test Navigation
+------------------------
+1. Go to admin dashboard:
+   http://localhost:8080/HotelBookingSystem/pages/admin-dashboard.xhtml
+
+2. Click each navigation link:
+   - Home → Should go to homepage
+   - Search Rooms → Should go to search page
+   - Book Room → Should go to booking form
+   - Confirmations → Should go to confirmations page
+   - Admin Dashboard → Should stay on admin dashboard
+
+3. All links should now work correctly!
+
+================================================================================
+WHY THIS HAPPENED:
+================================================================================
+
+All pages are located in the /pages/ folder:
+  web/pages/index.xhtml
+  web/pages/search-results.xhtml
+  web/pages/booking-confirmation.xhtml
+  web/pages/admin-dashboard.xhtml
+
+JSF navigation requires the full path from the web root.
+Without /pages/ prefix, JSF looks for files in the wrong location.
+
+================================================================================
+NAVIGATION STRUCTURE:
+================================================================================
+
+Correct Navigation Format:
+  outcome="/pages/page-name"
+
+Examples:
+  ✅ outcome="/pages/index"
+  ✅ outcome="/pages/search-results"
+  ✅ outcome="/pages/booking-confirmation"
+  ✅ outcome="/pages/admin-dashboard"
+
+Wrong Format (causes 404):
+  ❌ outcome="index"
+  ❌ outcome="search-results"
+  ❌ outcome="booking-confirmation"
+
+================================================================================
+VERIFICATION:
+================================================================================
+
+After rebuild, test these navigation paths:
+
+FROM ADMIN DASHBOARD:
+  Home → /pages/index.xhtml ✅
+  Search Rooms → /pages/search-results.xhtml ✅
+  Book Room → /pages/booking-form.xhtml ✅
+  Confirmations → /pages/booking-confirmation.xhtml ✅
+
+FROM BOOKING CONFIRMATION:
+  Home → /pages/index.xhtml ✅
+  Search Rooms → /pages/search-results.xhtml ✅
+  Book Room → /pages/booking-form.xhtml ✅
+  Admin Dashboard → /pages/admin-dashboard.xhtml ✅
+
+================================================================================

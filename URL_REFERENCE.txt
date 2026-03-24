@@ -1,0 +1,149 @@
+================================================================================
+🇪🇹 ETHIOPIAN HERITAGE HOTEL - URL REFERENCE GUIDE
+================================================================================
+
+IMPORTANT: All pages are in the /pages/ folder!
+Always include /pages/ in your URLs (except root URL which redirects automatically)
+
+================================================================================
+✅ CORRECT URLS - USE THESE:
+================================================================================
+
+HOMEPAGE:
+---------
+http://localhost:8080/HotelBookingSystem/
+http://localhost:8080/HotelBookingSystem/pages/index.xhtml
+
+ADMIN SECTION:
+--------------
+Login:     http://localhost:8080/HotelBookingSystem/pages/admin-login.xhtml
+Dashboard: http://localhost:8080/HotelBookingSystem/pages/admin-dashboard.xhtml
+Forgot PW: http://localhost:8080/HotelBookingSystem/pages/forgot-password.xhtml
+
+BOOKING PAGES:
+--------------
+Search:    http://localhost:8080/HotelBookingSystem/pages/search-results.xhtml
+Booking:   http://localhost:8080/HotelBookingSystem/pages/booking-form.xhtml
+Confirm:   http://localhost:8080/HotelBookingSystem/pages/booking-confirmation.xhtml
+
+TEST PAGES:
+-----------
+Test Booking: http://localhost:8080/HotelBookingSystem/test-booking-fix.xhtml
+Test DB:      http://localhost:8080/HotelBookingSystem/test-database.xhtml
+
+================================================================================
+❌ WRONG URLS - DON'T USE THESE:
+================================================================================
+
+❌ http://localhost:8080/HotelBookingSystem/admin-dashboard.xhtml
+   (Missing /pages/)
+
+❌ http://localhost:8080/hotel-booking/
+   (Wrong context root)
+
+❌ http://localhost:8080/HotelBookingSystem/admin-login.xhtml
+   (Missing /pages/)
+
+================================================================================
+🔑 ADMIN CREDENTIALS:
+================================================================================
+
+Admin Account:
+  Username: admin
+  Password: admin123
+  Access: Full administrative access
+
+Manager Account:
+  Username: manager
+  Password: manager123
+  Access: Limited management access
+
+================================================================================
+🚀 QUICK ACCESS TOOLS:
+================================================================================
+
+BATCH FILES (Double-click to run):
+-----------------------------------
+OPEN_HOMEPAGE.bat    - Opens homepage in browser
+OPEN_ADMIN.bat       - Opens admin login in browser
+DEPLOY_NOW.bat       - Step-by-step deployment guide
+FIX_404_ERROR.bat    - Troubleshooting guide
+
+HTML FILE (Open in browser):
+-----------------------------
+QUICK_LINKS.html     - Clickable links to all pages
+
+TEXT FILES (Read for help):
+---------------------------
+START_HERE.txt              - Quick start instructions
+UNDERSTAND_THE_ISSUE.txt    - Detailed explanation
+PROJECT_DOCUMENTATION.md    - Complete documentation
+
+================================================================================
+📋 HOW TO ACCESS ADMIN DASHBOARD:
+================================================================================
+
+METHOD 1: Direct URL (if already deployed)
+-------------------------------------------
+1. Open browser
+2. Go to: http://localhost:8080/HotelBookingSystem/pages/admin-login.xhtml
+3. Enter: admin / admin123
+4. Click Login
+5. Dashboard loads automatically
+
+METHOD 2: From Homepage
+-----------------------
+1. Go to: http://localhost:8080/HotelBookingSystem/
+2. Click "Admin Login" link
+3. Enter: admin / admin123
+4. Click Login
+
+METHOD 3: Use Batch File
+------------------------
+1. Double-click: OPEN_ADMIN.bat
+2. Browser opens to login page
+3. Enter: admin / admin123
+4. Click Login
+
+================================================================================
+🔧 IF YOU GET 404 ERROR:
+================================================================================
+
+CHECK 1: Is application deployed?
+----------------------------------
+- Open NetBeans
+- Press Ctrl+5 (Services tab)
+- Expand: Servers → GlassFish Server → Applications
+- Look for "HotelBookingSystem"
+- If not there, right-click project → Run
+
+CHECK 2: Is URL correct?
+------------------------
+- Make sure URL includes /pages/ for page files
+- Example: /pages/admin-login.xhtml NOT /admin-login.xhtml
+
+CHECK 3: Is GlassFish running?
+-------------------------------
+- In NetBeans Services tab
+- GlassFish Server should have green arrow
+- If not, right-click → Start
+
+================================================================================
+💡 REMEMBER:
+================================================================================
+
+✅ Context root is: /HotelBookingSystem
+✅ Pages are in: /pages/ folder
+✅ Root URL (/) redirects to pages/index.xhtml automatically
+✅ Always include /pages/ when accessing page files directly
+✅ Test pages are in root (no /pages/ needed)
+
+================================================================================
+📞 NEED MORE HELP?
+================================================================================
+
+See: PROJECT_DOCUMENTATION.md (complete guide)
+Run: DEPLOY_NOW.bat (deployment help)
+Open: QUICK_LINKS.html (easy access to all pages)
+
+================================================================================

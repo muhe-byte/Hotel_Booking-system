@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+    
+<h:head>
+    <title>Search Bean Test - Hotel Booking System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <h:outputStylesheet library="css" name="primefaces-styles.css"/>
+</h:head>
+
+<h:body>
+    <div style="padding: 20px;">
+        <h1>SimpleSearchBean Test Page</h1>
+        
+        <h:form id="testForm">
+            <p:messages id="messages" showDetail="true" closable="true"/>
+            
+            <p:panel header="Search Bean Testing">
+                <div style="margin-bottom: 20px;">
+                    <p:commandButton value="Test Search Functionality" 
+                                    action="#{searchBean.testSearchFunctionality}"
+                                    update="messages roomInfo"
+                                    styleClass="ui-button-primary"/>
+                    
+                    <p:commandButton value="Debug Room State" 
+                                    action="#{searchBean.debugRoomState}"
+                                    update="messages roomInfo"
+                                    styleClass="ui-button-secondary"
+                                    style="margin-left: 10px;"/>
+                    
+                    <p:commandButton value="Clear Search" 
+                                    action="#{searchBean.clearSearch}"
+                                    update="messages roomInfo"
+                                    styleClass="ui-button-warning"
+                                    style="margin-left: 10px;"/>
+                </div>
+                
+                <h:panelGroup id="roomInfo">
+                    <h3>Current Room Information:</h3>
+                    <p><strong>Available Rooms Count:</strong> #{searchBean.availableRooms.size()}</p>
+                    <p><strong>Check-in Date:</strong> #{searchBean.checkInDate}</p>
+                    <p><strong>Check-out Date:</strong> #{searchBean.checkOutDate}</p>
+                    <p><strong>Room Type Filter:</strong> #{searchBean.roomType}</p>
+                    <p><strong>Number of Nights:</strong> #{searchBean.numberOfNights}</p>
+                    
+                    <h4>Available Rooms List:</h4>
+                    <p:dataTable value="#{searchBean.availableRooms}" 
+                                var="room"
+                                emptyMessage="No rooms in list"
+                                rendered="#{not empty searchBean.availableRooms}"
+                                styleClass="ui-datatable">
+                        
+                        <p:column headerText="Room #">
+                            <h:outputText value="#{room.roomNumber}"/>
+                        </p:column>
+                        
+                        <p:column headerText="Type">
+                            <h:outputText value="#{room.roomType}"/>
+                        </p:column>
+                        
+                        <p:column headerText="Capacity">
+                            <h:outputText value="#{room.capacity}"/>
+                        </p:column>
+                        
+                        <p:column headerText="Price">
+                            <h:outputText value="#{room.pricePerNight}">
+                                <f:convertNumber type="currency" currencySymbol="ETB "/>
+                            </h:outputText>
+                        </p:column>
+                        
+                        <p:column headerText="Description">
+                            <h:outputText value="#{room.description}"/>
+                        </p:column>
+                        
+                        <p:column headerText="Active">
+                            <h:outputText value="#{room.active ? 'Yes' : 'No'}"/>
+                        </p:column>
+                    </p:dataTable>
+                    
+                    <h:outputText value="No rooms available" 
+                                 rendered="#{empty searchBean.availableRooms}"
+                                 style="color: red; font-weight: bold; font-size: 16px;"/>
+                </h:panelGroup>
+            </p:panel>
+            
+            <div style="margin-top: 20px;">
+                <h:link outcome="search-results" value="← Back to Search Results" styleClass="ui-button ui-button-secondary"/>
+                <h:link outcome="index" value="← Back to Home" styleClass="ui-button ui-button-secondary" style="margin-left: 10px;"/>
+            </div>
+        </h:form>
+    </div>
+</h:body>
+</html>

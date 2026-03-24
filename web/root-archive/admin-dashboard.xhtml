@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+    
+<h:head>
+    <title>Admin Dashboard - Ethiopian Heritage Hotel</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <h:outputStylesheet library="css" name="hotel-booking.css"/>
+    <h:outputStylesheet library="css" name="primefaces-styles.css"/>
+    <h:outputScript library="js" name="hotel-booking.js"/>
+    <h:outputScript library="js" name="admin-dashboard.js"/>
+</h:head>
+
+<h:body>
+    <!-- Authentication Check -->
+    <f:event type="preRenderView" listener="#{adminBean.checkAuthentication}"/>
+    
+    <div class="main-container">
+        <!-- Header -->
+        <div class="header">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h1>🇪🇹 Ethiopian Heritage Hotel - Admin Dashboard</h1>
+                    <p>Hotel management and cultural hospitality administration</p>
+                </div>
+                <div style="text-align: right;">
+                    <p style="margin: 0; color: #666; font-size: 14px;">
+                        Welcome, <strong>#{adminBean.currentUser}</strong><br/>
+                        Logged in: #{adminBean.formattedLoginTime}
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Navigation Menu -->
+        <div class="nav-menu">
+            <ul>
+                <li><h:link outcome="index" value="Home"/></li>
+                <li><h:link outcome="search-results" value="Search Rooms"/></li>
+                <li><h:link outcome="pages/booking-form" value="Book Room"/></li>
+                <li><h:link outcome="booking-confirmation" value="Confirmations"/></li>
+                <li><h:link outcome="admin-dashboard" value="Admin Dashboard" styleClass="active"/></li>
+            </ul>
+        </div>
+        
+        <!-- Main Form with proper component hierarchy -->
+        <h:form id="mainForm">
+            <!-- Global Messages - MUST be inside the form and properly named -->
+            <p:messages id="globalMessages" showDetail="true" closable="true" autoUpdate="true"/>
+            
+            <!-- Logout Button -->
+            <div style="text-align: right; margin-bottom: 10px;">
+                <p:commandButton value="Logout" 
+                                action="#{adminBean.logout}"
+                                styleClass="ui-button-secondary"
+                                icon="pi pi-sign-out"
+                                onclick="return confirm('Are you sure you want to logout?');"/>
+            </div>
+            
+            <!-- Loading Overlay for smooth transitions -->
+            <p:blockUI block="mainForm" widgetVar="loadingOverlay">
+                <div style="text-align: center; padding: 20px;">
+                    <i class="pi pi-spin pi-spinner" style="font-size: 2em; color: #007bff;"></i>
+                    <p style="margin-top: 10px; color: #007bff;">Loading...</p>
+                </div>
+            </p:blockUI>
+            
+            <!-- Dashboard Stats -->
+            <p:outputPanel id="roomStats">
+                <div class="form-row mb-4">
+                    <div class="form-group">
+                        <div class="card">
+                            <div class="card-header">
+                                <i class="pi pi-home"></i> Total Ethiopian Rooms
+                            </div>
+                            <div class="card-body text-center">
+                                <h2 style="color: #007bff; margin: 0;">#{adminBean.initialized.totalRooms}</h2>
+                                <p>Rooms in System</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="card">
+                            <div class="card-header">
+                                <i class="pi pi-check-circle"></i> Available Rooms
+                            </div>
+                            <div class="card-body text-center">
+                                <h2 style="color: #28a745; margin: 0;">#{adminBean.initialized.availableRooms}</h2>
+                                <p>Ready for Booking</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="card">
+                            <div class="card-header">
+                                <i class="pi pi-calendar"></i> Active Bookings
+                            </div>
+                            <div class="card-body text-center">
+                                <h2 style="color: #ffc107; margin: 0;">#{adminBean.initialized.activeBookings}</h2>
+                                <p>Current Reservations</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="card">
+                            <div class="card-header">
+                                <i class="pi pi-user"></i> Total Guests
+                            </div>
+                            <div class="card-body text-center">
+                                <h2 style="color: #dc3545; margin: 0;">#{adminBean.initialized.totalGuests}</h2>
+                                <p>Registered Guests</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </p:outputPanel>
+            
+            <!-- Room Management Panel -->
+            <p:panel header="Ethiopian Room Management" styleClass="mb-4">
+                <div class="admin-section">
+                    <div class="section-actions">
+                        <p:commandButton value="Add New Ethiopian Room" 
+                                        onclick="PF('addRoomDialog').show();"
+                                        styleClass="ui-button-success"
+                                        icon="pi pi-plus"
+                                        type="button"/>
+                        <p:commandButton value="Refresh Ethiopian Data" 
+                                        action="#{adminBean.refreshRoomData}"
+                                        update=":mainForm:globalMessages :mainForm:roomsTable :mainForm:roomStats"
+                                        styleClass="ui-button-secondary"
+                                        icon="pi pi-refresh"
+                                        onstart="PF('loadingOverlay').show()"
+                                        oncomplete="PF('loadingOverlay').hide()"/>
+                        <p:commandButton value="Force Initialize" 
+                                        action="#{adminBean.forceInitialization}"
+                                        update=":mainForm:globalMessages :mainForm:roomsTable :mainForm:roomStats"
+                                        styleClass="ui-button-warning"
+                                        icon="pi pi-cog"
+                                        onstart="PF('loadingOverlay').show()"
+                                        oncomplete="PF('loadingOverlay').hide()"
+                                        title="Force initialize AdminBean with Ethiopian data"/>
+                    </div>
+                    
+                    <p:dataTable id="roomsTable"
+                                value="#{adminBean.initialized.allRooms}" 
+                                var="room"
+                                widgetVar="roomsTableWidget"
+                                styleClass="admin-table"
+                                emptyMessage="No Ethiopian rooms found. Click 'Force Initialize' to load sample data."
+                                paginator="true"
+                                rows="10"
+                                paginatorPosition="bottom"
+                                filteredValue="#{adminBean.filteredRooms}"
+                                globalFilter="#{adminBean.roomFilter}">
+                        
+                        <f:facet name="header">
+                            <div class="table-header">
+                                <span>All Ethiopian Rooms</span>
+                                <p:inputText id="roomGlobalFilter" 
+                                            onkeyup="PF('roomsTableWidget').filter()" 
+                                            placeholder="Search Ethiopian rooms..."
+                                            styleClass="table-filter"/>
+                            </div>
+                        </f:facet>
+                        
+                        <p:column headerText="Room #" sortBy="#{room.roomNumber}" filterBy="#{room.roomNumber}">
+                            <h:outputText value="#{room.roomNumber}"/>
+                        </p:column>
+                        
+                        <p:column headerText="Ethiopian Type" sortBy="#{room.roomType}" filterBy="#{room.roomType}">
+                            <h:outputText value="#{room.roomType}" 
+                                         style="font-weight: bold; color: #{room.roomType == 'Habesha Standard' ? '#2c5530' : 
+                                                                            room.roomType == 'Sheba Deluxe' ? '#1565c0' : 
+                                                                            room.roomType == 'Lalibela Suite' ? '#7b1fa2' : '#ef6c00'};"/>
+                        </p:column>
+                        
+                        <p:column headerText="Capacity" sortBy="#{room.capacity}">
+                            <h:outputText value="#{room.capacity} guests"/>
+                        </p:column>
+                        
+                        <p:column headerText="Price/Night (ETB)" sortBy="#{room.pricePerNight}">
+                            <h:outputText value="#{room.pricePerNight}">
+                                <f:convertNumber type="currency" currencySymbol="ETB "/>
+                            </h:outputText>
+                        </p:column>
+                        
+                        <p:column headerText="Status" sortBy="#{room.active}">
+                            <span class="room-status #{room.active ? 'active' : 'inactive'}">
+                                #{room.active ? 'Available' : 'Inactive'}
+                            </span>
+                        </p:column>
+                        
+                        <p:column headerText="Ethiopian Description">
+                            <h:outputText value="#{room.description}" 
+                                         title="#{room.description}"
+                                         style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;"/>
+                        </p:column>
+                        
+                        <p:column headerText="Actions">
+                            <p:commandButton value="Edit" 
+                                            action="#{adminBean.editRoom(room)}"
+                                            update=":mainForm:globalMessages"
+                                            styleClass="ui-button-warning"
+                                            icon="pi pi-edit"
+                                            title="Edit room details"
+                                            onclick="PF('addRoomDialog').show();"/>
+                            <p:commandButton value="Delete" 
+                                            action="#{adminBean.deleteRoom(room)}"
+                                            update=":mainForm:globalMessages :mainForm:roomsTable :mainForm:roomStats"
+                                            styleClass="ui-button-danger"
+                                            icon="pi pi-trash"
+                                            title="Delete room"
+                                            onstart="PF('loadingOverlay').show()"
+                                            oncomplete="PF('loadingOverlay').hide()"
+                                            onclick="return confirm('Are you sure you want to delete room #{room.roomNumber}?');"/>
+                        </p:column>
+                    </p:dataTable>
+                </div>
+            </p:panel>
+            
+            <!-- Booking Management Panel -->
+            <p:panel header="Ethiopian Booking Management" styleClass="mb-4">
+                <div class="admin-section">
+                    <div class="section-actions">
+                        <p:commandButton value="Export Bookings" 
+                                        action="#{adminBean.exportBookings}"
+                                        update=":mainForm:globalMessages"
+                                        styleClass="ui-button-secondary"
+                                        icon="pi pi-download"/>
+                        <p:commandButton value="Refresh Booking Data" 
+                                        action="#{adminBean.refreshBookingData}"
+                                        update=":mainForm:globalMessages :mainForm:bookingsTable :mainForm:roomStats"
+                                        styleClass="ui-button-secondary"
+                                        icon="pi pi-refresh"
+                                        onstart="PF('loadingOverlay').show()"
+                                        oncomplete="PF('loadingOverlay').hide()"/>
+                    </div>
+                    
+                    <p:dataTable id="bookingsTable"
+                                value="#{adminBean.initialized.allBookings}" 
+                                var="booking"
+                                styleClass="admin-table"
+                                emptyMessage="No bookings found."
+                                paginator="true"
+                                rows="10"
+                                paginatorPosition="bottom">
+                        
+                        <p:column headerText="Confirmation #" sortBy="#{booking.bookingReference}">
+                            <h:outputText value="#{booking.bookingReference}"/>
+                        </p:column>
+                        
+                        <p:column headerText="Ethiopian Guest Name" sortBy="#{booking.guest.lastName}">
+                            <h:outputText value="#{booking.guest.firstName} #{booking.guest.lastName}"/>
+                        </p:column>
+                        
+                        <p:column headerText="Room" sortBy="#{booking.room.roomNumber}">
+                            <h:outputText value="Room #{booking.room.roomNumber}"/>
+                        </p:column>
+                        
+                        <p:column headerText="Check-in" sortBy="#{booking.checkInDate}">
+                            <h:outputText value="#{booking.checkInDate}">
+                                <f:convertDateTime pattern="MMM dd, yyyy"/>
+                            </h:outputText>
+                        </p:column>
+                        
+                        <p:column headerText="Check-out" sortBy="#{booking.checkOutDate}">
+                            <h:outputText value="#{booking.checkOutDate}">
+                                <f:convertDateTime pattern="MMM dd, yyyy"/>
+                            </h:outputText>
+                        </p:column>
+                        
+                        <p:column headerText="Total (ETB)" sortBy="#{booking.totalPrice}">
+                            <h:outputText value="#{booking.totalPrice}">
+                                <f:convertNumber type="currency" currencySymbol="ETB "/>
+                            </h:outputText>
+                        </p:column>
+                        
+                        <p:column headerText="Status" sortBy="#{booking.status}">
+                            <span class="booking-status #{booking.status.name().toLowerCase()}">
+                                #{booking.status.displayName}
+                            </span>
+                        </p:column>
+                        
+                        <p:column headerText="Actions">
+                            <p:commandButton value="View" 
+                                            action="#{adminBean.viewBooking(booking)}"
+                                            update=":mainForm:globalMessages"
+                                            styleClass="ui-button-secondary"
+                                            icon="pi pi-eye"
+                                            title="View booking details"/>
+                            <p:commandButton value="Cancel" 
+                                            action="#{adminBean.cancelBooking(booking)}"
+                                            update=":mainForm:globalMessages :mainForm:bookingsTable"
+                                            styleClass="ui-button-danger"
+                                            icon="pi pi-times"
+                                            title="Cancel booking"
+                                            rendered="#{booking.status.name() eq 'CONFIRMED'}"
+                                            onclick="return confirm('Are you sure you want to cancel this booking?');"/>
+                        </p:column>
+                    </p:dataTable>
+                </div>
+            </p:panel>
+            
+            <!-- System Settings Panel -->
+            <p:panel header="Ethiopian Hotel System Settings" styleClass="mb-4">
+                <div class="admin-section">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h4><i class="pi pi-cog"></i> Database Management</h4>
+                                    <p>Manage Ethiopian hotel database connections and data integrity.</p>
+                                    <p:commandButton value="Test Database Connection" 
+                                                    action="#{adminBean.testDatabaseConnection}"
+                                                    update=":mainForm:globalMessages"
+                                                    styleClass="ui-button-primary"
+                                                    icon="pi pi-check"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h4><i class="pi pi-refresh"></i> System Maintenance</h4>
+                                    <p>Perform Ethiopian hotel system maintenance and cleanup tasks.</p>
+                                    <p:commandButton value="Clear Cache" 
+                                                    action="#{adminBean.clearSystemCache}"
+                                                    update=":mainForm:globalMessages"
+                                                    styleClass="ui-button-warning"
+                                                    icon="pi pi-trash"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h4><i class="pi pi-download"></i> Data Export</h4>
+                                    <p>Export Ethiopian hotel system data for backup and reporting.</p>
+                                    <p:commandButton value="Export All Data" 
+                                                    action="#{adminBean.exportAllData}"
+                                                    update=":mainForm:globalMessages"
+                                                    styleClass="ui-button-success"
+                                                    icon="pi pi-download"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </p:panel>
+        </h:form>
+        
+        <!-- Add/Edit Ethiopian Room Dialog -->
+        <p:dialog header="#{adminBean.selectedRoom != null ? 'Edit Ethiopian Room' : 'Add New Ethiopian Room'}" 
+                  widgetVar="addRoomDialog" 
+                  modal="true" 
+                  resizable="true"
+                  width="600"
+                  height="500">
+            <h:form id="addRoomForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <h:outputLabel for="newRoomNumber" value="Room Number:" styleClass="form-label"/>
+                        <p:inputText id="newRoomNumber" 
+                                    value="#{adminBean.newRoom.roomNumber}"
+                                    required="true"
+                                    requiredMessage="Room number is required"
+                                    styleClass="form-input"
+                                    placeholder="e.g., 501"/>
+                        <p:message for="newRoomNumber" display="text"/>
+                    </div>
+                    
+                    <div class="form-group">
+                        <h:outputLabel for="newRoomType" value="Ethiopian Room Type:" styleClass="form-label"/>
+                        <p:selectOneMenu id="newRoomType" 
+                                        value="#{adminBean.newRoom.roomType}"
+                                        required="true"
+                                        requiredMessage="Room type is required"
+                                        styleClass="form-input">
+                            <f:selectItem itemLabel="Select Ethiopian Room Type" itemValue="" noSelectionOption="true"/>
+                            <f:selectItem itemLabel="Habesha Standard" itemValue="Habesha Standard"/>
+                            <f:selectItem itemLabel="Sheba Deluxe" itemValue="Sheba Deluxe"/>
+                            <f:selectItem itemLabel="Lalibela Suite" itemValue="Lalibela Suite"/>
+                            <f:selectItem itemLabel="Axum Executive" itemValue="Axum Executive"/>
+                        </p:selectOneMenu>
+                        <p:message for="newRoomType" display="text"/>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <h:outputLabel for="newRoomCapacity" value="Capacity:" styleClass="form-label"/>
+                        <p:inputText id="newRoomCapacity" 
+                                      value="#{adminBean.newRoom.capacity}"
+                                      required="true"
+                                      requiredMessage="Capacity is required"
+                                      styleClass="form-input"
+                                      placeholder="Enter room capacity (1-10)">
+                            <f:validateLongRange minimum="1" maximum="10"/>
+                        </p:inputText>
+                        <p:message for="newRoomCapacity" display="text"/>
+                    </div>
+                    
+                    <div class="form-group">
+                        <h:outputLabel for="newRoomPrice" value="Price per Night (ETB):" styleClass="form-label"/>
+                        <p:inputText id="newRoomPrice" 
+                                      value="#{adminBean.newRoom.pricePerNight}"
+                                      required="true"
+                                      requiredMessage="Price is required"
+                                      styleClass="form-input"
+                                      placeholder="Enter price per night (e.g., 2500.00)">
+                            <f:validateDoubleRange minimum="0"/>
+                        </p:inputText>
+                        <p:message for="newRoomPrice" display="text"/>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group full-width">
+                        <h:outputLabel for="newRoomDescription" value="Ethiopian Description:" styleClass="form-label"/>
+                        <p:inputTextarea id="newRoomDescription" 
+                                        value="#{adminBean.newRoom.description}"
+                                        rows="3"
+                                        maxlength="500"
+                                        styleClass="form-input"
+                                        placeholder="Describe the Ethiopian cultural elements and amenities..."
+                                        autoResize="false"/>
+                    </div>
+                </div>
+                
+                <!-- Dialog Footer Buttons -->
+                <div style="text-align: center; margin-top: 20px;">
+                    <p:commandButton value="Cancel" 
+                                    onclick="PF('addRoomDialog').hide();"
+                                    styleClass="ui-button-secondary"
+                                    type="button"/>
+                    <p:commandButton value="Add Ethiopian Room" 
+                                    action="#{adminBean.addNewRoom}"
+                                    update=":mainForm:globalMessages :mainForm:roomsTable :mainForm:roomStats"
+                                    onstart="PF('loadingOverlay').show()"
+                                    oncomplete="PF('loadingOverlay').hide(); if (!args.validationFailed) PF('addRoomDialog').hide();"
+                                    styleClass="ui-button-primary"
+                                    icon="pi pi-plus"/>
+                </div>
+            </h:form>
+        </p:dialog>
+        
+        <!-- Footer -->
+        <div style="text-align: center; margin-top: 50px; padding: 20px; color: #666; border-top: 1px solid #dee2e6;">
+            <p>🇪🇹 Ethiopian Heritage Hotel - Admin Dashboard</p>
+            <p>NetBeans 8.2 | JDK 1.8 | GlassFish 4.1.1 | JSF 2.2 | PrimeFaces 5.3</p>
+        </div>
+    </div>
+</h:body>
+</html>

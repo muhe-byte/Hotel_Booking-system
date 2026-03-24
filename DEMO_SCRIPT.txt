@@ -1,0 +1,162 @@
+================================================================================
+🇪🇹 ETHIOPIAN HERITAGE HOTEL - LIVE DEMO SCRIPT
+================================================================================
+
+Use this script during your live demonstration to ensure smooth presentation.
+
+================================================================================
+DEMO PREPARATION (Before Presentation):
+================================================================================
+
+1. Start WAMP Server (MySQL)
+2. Start GlassFish in NetBeans
+3. Deploy application (Right-click project → Run)
+4. Open browser to: http://localhost:8080/HotelBookingSystem/
+5. Have admin credentials ready: admin / admin123
+6. Clear browser cache for fresh demo
+
+================================================================================
+DEMO SCRIPT (8-10 minutes):
+================================================================================
+
+**STEP 1: Homepage Introduction (1-2 minutes)**
+---------------------------------------------------
+"Let me show you our Ethiopian Heritage Hotel booking system. As you can see, 
+we've integrated authentic Ethiopian cultural elements throughout the application."
+
+[Show homepage]
+- Point out Ethiopian flag colors (green, yellow, red)
+- Highlight "Ethiopian Heritage Hotel" branding
+- Show Amharic text
+- Mention coffee culture section
+
+**STEP 2: Room Categories (1-2 minutes)**
+-----------------------------------------
+"Our hotel features 6 unique room categories, all named after Ethiopian 
+historical and cultural sites:"
+
+[Scroll down to room types]
+- Habesha Standard - Traditional Ethiopian culture
+- Sheba Deluxe - Queen of Sheba heritage
+- Lalibela Suite - Famous rock churches
+- Axum Executive - Ancient kingdom
+- King's Presidential - Royal heritage (mention we changed from religious reference)
+- Simien Mountain View - Natural heritage
+
+"Notice all prices are in Ethiopian Birr (ETB), the local currency."
+
+**STEP 3: Room Search Demo (2 minutes)**
+----------------------------------------
+"Let me demonstrate the booking process:"
+
+[Click "Search Available Rooms"]
+- Select check-in date (tomorrow)
+- Select check-out date (day after tomorrow)
+- Click "Search Available Rooms"
+
+"The system shows available rooms with Ethiopian pricing in ETB."
+
+**STEP 4: Booking Process (2 minutes)**
+---------------------------------------
+[On search results page]
+- Click "Select Room" for any available room
+- Fill guest information:
+  * Name: "Abebe Kebede" (Ethiopian name)
+  * Email: "abebe@email.com"
+  * Phone: "0911234567"
+- Click "Submit Booking"
+
+"Notice the booking reference uses Ethiopian format: ETH-HB-xxxxx"
+
+**STEP 5: Admin Dashboard (2-3 minutes)**
+-----------------------------------------
+"Now let me show the administrative features:"
+
+[Navigate to admin login]
+- Go to Admin Portal button or type: /pages/admin-login.xhtml
+- Login: admin / admin123
+
+[Show admin dashboard]
+- "Here administrators can manage all hotel operations"
+- Show room management table with Ethiopian room names
+- Show booking management with ETB currency
+- Point out Ethiopian branding in admin area
+
+"The system supports role-based access with admin and manager roles."
+
+**STEP 6: Technical Highlights (1 minute)**
+--------------------------------------------
+"From a technical perspective:"
+- Built with JSF 2.3 and PrimeFaces 5.3
+- MySQL database with 29 Ethiopian-themed rooms
+- Secure session management
+- Complete MVC architecture
+- Responsive design for mobile compatibility
+
+================================================================================
+BACKUP DEMO (If Technical Issues):
+================================================================================
+
+If live demo fails, have these screenshots ready:
+1. Homepage with Ethiopian branding
+2. Room search results
+3. Booking form filled out
+4. Booking confirmation page
+5. Admin dashboard
+6. Room management table
+
+================================================================================
+DEMO TALKING POINTS:
+================================================================================
+
+**Cultural Integration:**
+- "We researched Ethiopian history to ensure authenticity"
+- "Room names reflect real Ethiopian heritage sites"
+- "Coffee culture is central to Ethiopian identity"
+- "Ethiopian Birr currency shows local market focus"
+
+**Technical Excellence:**
+- "Full-stack web application with modern architecture"
+- "Secure admin system with role-based access"
+- "Database-driven with 29 pre-configured rooms"
+- "Responsive design works on all devices"
+
+**Business Value:**
+- "Real-world application for Ethiopian hospitality industry"
+- "Promotes cultural tourism"
+- "Modern technology preserving traditional heritage"
+- "Scalable for multiple hotel properties"
+
+================================================================================
+HANDLING DEMO PROBLEMS:
+================================================================================
+
+**If Application Won't Load:**
+- "Let me show you screenshots of the working system"
+- Continue with backup slides
+- Explain what would happen in each step
+
+**If Database Connection Fails:**
+- "The system has graceful degradation with test data"
+- Show how error handling works
+- Explain production deployment considerations
+
+**If Admin Login Fails:**
+- "This demonstrates our security features working"
+- Explain session management and timeout
+- Show the login process again
+
+================================================================================
+DEMO CONCLUSION:
+================================================================================
+
+"This project demonstrates how modern web technology can preserve and promote 
+cultural heritage while providing real business value. We've successfully 
+combined Ethiopian cultural authenticity with professional hotel management 
+functionality."
+
+"The system is production-ready and could be deployed for actual Ethiopian 
+hotels wanting to showcase their cultural identity while managing their 
+operations efficiently."
+
+================================================================================

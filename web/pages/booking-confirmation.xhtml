@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+    
+<h:head>
+    <title>Booking Confirmation - Hotel Booking System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <h:outputStylesheet library="css" name="hotel-booking.css"/>
+    <h:outputStylesheet library="css" name="primefaces-styles.css"/>
+    <h:outputScript library="js" name="hotel-booking.js"/>
+</h:head>
+
+<h:body>
+    <div class="main-container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Booking Confirmations</h1>
+            <p>View and manage your hotel reservations</p>
+        </div>
+        
+        <!-- Navigation Menu -->
+        <div class="nav-menu">
+            <ul>
+                <li><h:link outcome="/pages/index" value="Home"/></li>
+                <li><h:link outcome="/pages/search-results" value="Search Rooms"/></li>
+                <li><h:link outcome="/pages/booking-form" value="Book Room"/></li>
+                <li><h:link outcome="/pages/booking-confirmation" value="Confirmations" styleClass="active"/></li>
+                <li><h:link outcome="/pages/admin-dashboard" value="Admin Dashboard"/></li>
+            </ul>
+        </div>
+        
+        <!-- Main Form -->
+        <h:form id="mainForm">
+            <!-- Messages -->
+            <p:messages id="globalMessages" showDetail="true" closable="true"/>
+            
+            <!-- Booking Success Panel -->
+            <h:panelGroup rendered="#{not empty bookingBean.confirmationNumber}">
+                <p:panel header="Booking Confirmed!" styleClass="mb-4">
+                    <div class="confirmation-success">
+                        <div class="success-icon">
+                            <i class="pi pi-check-circle" style="font-size: 4em; color: #28a745;"></i>
+                        </div>
+                        <h2>Congratulations! Your booking has been confirmed.</h2>
+                        <div class="confirmation-details">
+                            <p><strong>Confirmation Number:</strong> 
+                                <span class="confirmation-number">#{bookingBean.confirmationNumber}</span>
+                            </p>
+                            <p><strong>Booking Date:</strong> 
+                                <h:outputText value="#{bookingBean.bookingDate}">
+                                    <f:convertDateTime pattern="MMM dd, yyyy 'at' HH:mm"/>
+                                </h:outputText>
+                            </p>
+                        </div>
+                        
+                        <!-- Booking Details -->
+                        <div class="booking-details-grid">
+                            <div class="detail-section">
+                                <h4><i class="pi pi-home"></i> Room Information</h4>
+                                <p><strong>Room Number:</strong> #{bookingBean.selectedRoom.roomNumber}</p>
+                                <p><strong>Room Type:</strong> #{bookingBean.selectedRoom.roomType}</p>
+                                <p><strong>Capacity:</strong> #{bookingBean.selectedRoom.capacity} guests</p>
+                            </div>
+                            
+                            <div class="detail-section">
+                                <h4><i class="pi pi-calendar"></i> Stay Details</h4>
+                                <p><strong>Check-in:</strong> 
+                                    <h:outputText value="#{bookingBean.checkInDate}">
+                                        <f:convertDateTime pattern="MMM dd, yyyy"/>
+                                    </h:outputText>
+                                </p>
+                                <p><strong>Check-out:</strong> 
+                                    <h:outputText value="#{bookingBean.checkOutDate}">
+                                        <f:convertDateTime pattern="MMM dd, yyyy"/>
+                                    </h:outputText>
+                                </p>
+                                <p><strong>Duration:</strong> #{bookingBean.numberOfNights} 
+                                    #{bookingBean.numberOfNights > 1 ? 'nights' : 'night'}
+                                </p>
+                            </div>
+                            
+                            <div class="detail-section">
+                                <h4><i class="pi pi-user"></i> Guest Information</h4>
+                                <p><strong>Name:</strong> #{bookingBean.guestDetails.firstName} #{bookingBean.guestDetails.lastName}</p>
+                                <p><strong>Email:</strong> #{bookingBean.guestDetails.email}</p>
+                                <p><strong>Phone:</strong> #{bookingBean.guestDetails.phone}</p>
+                            </div>
+                            
+                            <div class="detail-section">
+                                <h4><i class="pi pi-calculator"></i> Payment Summary</h4>
+                                <div class="pricing-breakdown">
+                                    <div class="pricing-row">
+                                        <span>Price per night:</span>
+                                        <span>
+                                            <h:outputText value="#{bookingBean.selectedRoom.pricePerNight}">
+                                                <f:convertNumber type="currency" currencySymbol="ETB "/>
+                                            </h:outputText>
+                                        </span>
+                                    </div>
+                                    <div class="pricing-row">
+                                        <span>Number of nights:</span>
+                                        <span>#{bookingBean.numberOfNights}</span>
+                                    </div>
+                                    <div class="pricing-row total-row">
+                                        <span><strong>Total Amount:</strong></span>
+                                        <span class="total-price">
+                                            <h:outputText value="#{bookingBean.totalPrice}">
+                                                <f:convertNumber type="currency" currencySymbol="ETB "/>
+                                            </h:outputText>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Special Requests -->
+                        <h:panelGroup rendered="#{not empty bookingBean.specialRequests}">
+                            <div class="special-requests">
+                                <h4><i class="pi pi-comment"></i> Special Requests</h4>
+                                <p>#{bookingBean.specialRequests}</p>
+                            </div>
+                        </h:panelGroup>
+                        
+                        <!-- Important Information -->
+                        <div class="important-info">
+                            <h4><i class="pi pi-info-circle"></i> Important Information</h4>
+                            <ul>
+                                <li><strong>Check-in Time:</strong> 3:00 PM</li>
+                                <li><strong>Check-out Time:</strong> 11:00 AM</li>
+                                <li><strong>Cancellation:</strong> Free cancellation up to 24 hours before check-in</li>
+                                <li><strong>ID Required:</strong> Valid government-issued photo ID required at check-in</li>
+                                <li><strong>Contact:</strong> For any changes or questions, please contact us at (555) 123-4567</li>
+                            </ul>
+                        </div>
+                        
+                        <!-- Action Buttons -->
+                        <div class="confirmation-actions">
+                            <p:commandButton value="Print Confirmation" 
+                                            onclick="window.print();"
+                                            styleClass="ui-button-secondary"
+                                            icon="pi pi-print"
+                                            type="button"/>
+                            <p:commandButton value="Email Confirmation" 
+                                            action="#{bookingBean.emailConfirmation}"
+                                            update="globalMessages"
+                                            styleClass="ui-button-primary"
+                                            icon="pi pi-envelope"/>
+                            <p:commandButton value="Make Another Booking" 
+                                            action="index?faces-redirect=true"
+                                            styleClass="ui-button-success"
+                                            icon="pi pi-plus"/>
+                        </div>
+                    </div>
+                </p:panel>
+            </h:panelGroup>
+            
+            <!-- No Booking Panel -->
+            <h:panelGroup rendered="#{empty bookingBean.confirmationNumber}">
+                <p:panel header="Booking Confirmations" styleClass="mb-4">
+                    <div class="no-booking">
+                        <div class="no-booking-icon">
+                            <i class="pi pi-info-circle" style="font-size: 3em; color: #007bff;"></i>
+                        </div>
+                        <h3>No Recent Bookings</h3>
+                        <p>You don't have any recent booking confirmations to display.</p>
+                        <p>Would you like to make a new reservation?</p>
+                        
+                        <div class="no-booking-actions">
+                            <p:commandButton value="Search Available Rooms" 
+                                            action="search-results?faces-redirect=true"
+                                            styleClass="ui-button-primary"
+                                            icon="pi pi-search"/>
+                            <p:commandButton value="Go to Home" 
+                                            action="index?faces-redirect=true"
+                                            styleClass="ui-button-secondary"
+                                            icon="pi pi-home"/>
+                        </div>
+                    </div>
+                </p:panel>
+            </h:panelGroup>
+            
+            <!-- Booking History Panel -->
+            <p:panel header="Recent Bookings" styleClass="mb-4">
+                <h:panelGroup rendered="#{not empty bookingBean.recentBookings}">
+                    <p:dataTable value="#{bookingBean.recentBookings}" 
+                                var="booking"
+                                styleClass="booking-history-table"
+                                emptyMessage="No booking history available."
+                                paginator="true"
+                                rows="5"
+                                paginatorPosition="bottom">
+                        
+                        <p:column headerText="Confirmation #" sortBy="#{booking.bookingReference}">
+                            <h:outputText value="#{booking.bookingReference}"/>
+                        </p:column>
+                        
+                        <p:column headerText="Room" sortBy="#{booking.room.roomNumber}">
+                            <h:outputText value="Room #{booking.room.roomNumber} (#{booking.room.roomType})"/>
+                        </p:column>
+                        
+                        <p:column headerText="Check-in" sortBy="#{booking.checkInDate}">
+                            <h:outputText value="#{booking.checkInDate}">
+                                <f:convertDateTime pattern="MMM dd, yyyy"/>
+                            </h:outputText>
+                        </p:column>
+                        
+                        <p:column headerText="Check-out" sortBy="#{booking.checkOutDate}">
+                            <h:outputText value="#{booking.checkOutDate}">
+                                <f:convertDateTime pattern="MMM dd, yyyy"/>
+                            </h:outputText>
+                        </p:column>
+                        
+                        <p:column headerText="Total" sortBy="#{booking.totalPrice}">
+                            <h:outputText value="#{booking.totalPrice}">
+                                <f:convertNumber type="currency" currencySymbol="ETB "/>
+                            </h:outputText>
+                        </p:column>
+                        
+                        <p:column headerText="Status" sortBy="#{booking.status}">
+                            <span class="booking-status #{booking.status.toLowerCase()}">
+                                #{booking.status}
+                            </span>
+                        </p:column>
+                        
+                        <p:column headerText="Actions">
+                            <p:commandButton value="View Details" 
+                                            action="#{bookingBean.viewBookingDetails(booking)}"
+                                            update="globalMessages"
+                                            styleClass="ui-button-secondary"
+                                            icon="pi pi-eye"
+                                            title="View booking details"/>
+                        </p:column>
+                    </p:dataTable>
+                </h:panelGroup>
+                
+                <h:panelGroup rendered="#{empty bookingBean.recentBookings}">
+                    <div class="no-history">
+                        <p><i class="pi pi-info-circle"></i> No booking history available.</p>
+                    </div>
+                </h:panelGroup>
+            </p:panel>
+        </h:form>
+        
+        <!-- Footer -->
+        <div style="text-align: center; margin-top: 50px; padding: 20px; color: #666; border-top: 1px solid #dee2e6;">
+            <p>Hotel Room Booking System - Booking Confirmations</p>
+            <p>NetBeans 8.2 | JDK 1.8 | GlassFish 4.1.1 | JSF 2.2 | PrimeFaces 5.3</p>
+        </div>
+    </div>
+</h:body>
+</html>

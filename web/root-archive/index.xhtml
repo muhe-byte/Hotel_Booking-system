@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+    
+<h:head>
+    <title>Ethiopian Heritage Hotel - Professional Booking System</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <h:outputStylesheet library="css" name="hotel-booking.css"/>
+    <h:outputStylesheet library="css" name="primefaces-styles.css"/>
+    <h:outputStylesheet library="css" name="ethiopian-background.css"/>
+    <h:outputScript library="js" name="hotel-booking.js"/>
+    <h:outputScript library="js" name="session-security.js"/>
+</h:head>
+
+<h:body>
+    <!-- Preload background image -->
+    <div class="preload-background"></div>
+    
+    <!-- Background overlay div to ensure background image displays -->
+    <div class="background-overlay"></div>
+    
+    <div class="main-container">
+        <!-- Logo in upper left corner -->
+        <img src="#{request.contextPath}/resources/images/logo.png" 
+             alt="Ethiopian Heritage Hotel Logo" 
+             class="hotel-logo"/>
+        
+        <!-- Header with Ethiopian Heritage Styling -->
+        <div class="header ethiopian-glow header-with-logo">
+            <div>
+                <h1>🇪🇹 Ethiopian Heritage Hotel</h1>
+                <p>Experience Authentic Ethiopian Hospitality in the Heart of Culture</p>
+                <p class="amharic-text">ኢትዮጵያዊ ባህላዊ ሆቴል - የእውነተኛ ኢትዮጵያዊ እንግዳ ተቀባይነት ልምድ</p>
+            </div>
+        </div>
+        
+        <!-- Navigation Menu -->
+        <div class="nav-menu">
+            <ul>
+                <li><h:link outcome="index" value="Home" styleClass="active"/></li>
+                <li><h:link outcome="search-results" value="Search Rooms" style="color: #28a745; font-weight: bold;"/></li>
+                <li><h:link outcome="admin-login" value="Admin Login"/></li>
+                <li><h:link outcome="admin" value="Admin Panel" style="color: #dc3545; font-weight: bold;"/></li>
+            </ul>
+        </div>
+        
+        <!-- Main Form -->
+        <h:form id="mainForm">
+            <!-- Messages -->
+            <p:messages id="globalMessages" showDetail="true" closable="true"/>
+            
+            <!-- Hero Welcome Section -->
+            <div class="hero-section pattern-overlay">
+                <h2>🏛️ Discover Ethiopia's Cultural Heritage</h2>
+                <p style="font-size: 1.2em; margin: 20px 0;">From the ancient rock churches of Lalibela to the royal palaces of Axum, 
+                   experience Ethiopia's rich history through our culturally-inspired accommodations.</p>
+                <div style="margin-top: 30px;">
+                    <p:commandButton value="🔍 Search Available Rooms" 
+                                    action="search-results?faces-redirect=true"
+                                    styleClass="ui-button-success"
+                                    icon="pi pi-search"
+                                    style="font-size: 18px; padding: 18px 35px; margin: 10px;"/>
+                    <p:commandButton value="👑 Admin Portal" 
+                                    action="admin-login?faces-redirect=true"
+                                    styleClass="ui-button-primary"
+                                    icon="pi pi-user"
+                                    style="font-size: 18px; padding: 18px 35px; margin: 10px;"/>
+                </div>
+            </div>
+            
+            <!-- Ethiopian Coffee Culture Section -->
+            <div class="coffee-culture">
+                <img src="#{request.contextPath}/resources/images/coffee.png" 
+                     alt="Ethiopian Coffee Culture" 
+                     class="coffee-image"/>
+                <div class="coffee-content">
+                    <h3>☕ Ethiopian Coffee Culture</h3>
+                    <p>Experience the birthplace of coffee! Ethiopia is the origin of coffee, and our hotel celebrates this rich heritage with traditional coffee ceremonies in every room category.</p>
+                    <p><strong>Authentic Coffee Experience:</strong> Daily coffee ceremonies, traditional roasting demonstrations, and premium Ethiopian coffee beans from different regions including Sidamo, Yirgacheffe, and Harrar.</p>
+                    <p><em>"Coffee is our gift to the world, and we share it with love and tradition."</em></p>
+                </div>
+            </div>
+            
+            <!-- Welcome Panel -->
+            <p:panel header="🇪🇹 Welcome to Ethiopian Heritage Hotel" styleClass="mb-4 ethiopian-pattern">
+                <div class="card-body">
+                    <h3>Immerse Yourself in Ethiopian Culture</h3>
+                    <p>Our hotel offers an authentic Ethiopian experience with modern amenities. From traditional Habesha Standard rooms 
+                       to luxurious Tewahedo Presidential suites, each accommodation reflects Ethiopia's rich cultural heritage. 
+                       Experience the warmth of Ethiopian hospitality while enjoying world-class comfort and service.</p>
+                    
+                    <div class="form-row mt-3">
+                        <div class="form-group">
+                            <div class="image-placeholder with-background">
+                                🏨 Ethiopian Heritage Hotel Experience
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </p:panel>
+            
+            <!-- Quick Stats Panel -->
+            <div class="form-row">
+                <div class="form-group">
+                    <div class="card">
+                        <div class="card-header">
+                            <i class="pi pi-home"></i> Available Rooms
+                        </div>
+                        <div class="card-body text-center">
+                            <h2 style="color: #28a745; margin: 0;">#{searchBean.totalAvailableRooms}</h2>
+                            <p>Rooms Ready for Booking</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="card">
+                        <div class="card-header">
+                            <i class="pi pi-calendar"></i> Today's Date
+                        </div>
+                        <div class="card-body text-center">
+                            <h2 style="color: #007bff; margin: 0;">
+                                <h:outputText value="#{searchBean.today}">
+                                    <f:convertDateTime pattern="MMM dd, yyyy"/>
+                                </h:outputText>
+                            </h2>
+                            <p>Current Date</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="card">
+                        <div class="card-header">
+                            <i class="pi pi-star"></i> Room Categories
+                        </div>
+                        <div class="card-body text-center">
+                            <h2 style="color: #ffc107; margin: 0;">#{searchBean.availableRoomTypes.size()}</h2>
+                            <p>Heritage Room Types</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Room Types Panel -->
+            <p:panel header="🏛️ Our Ethiopian Heritage Room Collection" styleClass="mb-4">
+                <div class="form-row">
+                    <div class="form-group">
+                        <div class="card">
+                            <div class="card-header">
+                                <i class="pi pi-home"></i> Habesha Standard
+                            </div>
+                            <div class="card-body">
+                                <p>Traditional Ethiopian-style rooms featuring cultural decor, Ethiopian coffee service, and authentic furniture. Perfect for experiencing local heritage.</p>
+                                <p><strong>Starting from 2,500 ETB/night</strong></p>
+                                <div class="image-placeholder with-background" style="min-height: 120px; margin-top: 10px;">
+                                    🏠 Traditional Ethiopian Comfort
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="card">
+                            <div class="card-header">
+                                <i class="pi pi-star"></i> Sheba Deluxe
+                            </div>
+                            <div class="card-body">
+                                <p>Elegant rooms inspired by the Queen of Sheba, featuring premium Ethiopian amenities, traditional art, and modern comfort.</p>
+                                <p><strong>Starting from 3,800 ETB/night</strong></p>
+                                <div class="image-placeholder with-background" style="min-height: 120px; margin-top: 10px;">
+                                    👑 Queen of Sheba Luxury
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="card">
+                            <div class="card-header">
+                                <i class="pi pi-crown"></i> Lalibela Suite
+                            </div>
+                            <div class="card-body">
+                                <p>Luxury suites inspired by the historic rock churches of Lalibela, featuring Ethiopian coffee ceremony setup and premium amenities.</p>
+                                <p><strong>Starting from 5,500 ETB/night</strong></p>
+                                <div class="image-placeholder" style="min-height: 120px; margin-top: 10px;">
+                                    🏛️ Rock Church Inspiration
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- New Premium Categories -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <div class="card">
+                            <div class="card-header">
+                                <i class="pi pi-diamond"></i> Tewahedo Presidential
+                            </div>
+                            <div class="card-body">
+                                <p>Luxurious presidential suites celebrating Ethiopian Orthodox heritage with panoramic views, butler service, and cultural library.</p>
+                                <p><strong>Starting from 7,800 ETB/night</strong></p>
+                                <div class="image-placeholder" style="min-height: 120px; margin-top: 10px;">
+                                    ⛪ Orthodox Heritage Luxury
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="card">
+                            <div class="card-header">
+                                <i class="pi pi-image"></i> Simien Mountain View
+                            </div>
+                            <div class="card-body">
+                                <p>Eco-friendly rooms with stunning mountain views and traditional Ethiopian highland cultural experience.</p>
+                                <p><strong>Starting from 3,200 ETB/night</strong></p>
+                                <div class="image-placeholder" style="min-height: 120px; margin-top: 10px;">
+                                    🏔️ Highland Nature Experience
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="card">
+                            <div class="card-header">
+                                <i class="pi pi-briefcase"></i> Axum Executive
+                            </div>
+                            <div class="card-body">
+                                <p>Business-class rooms combining modern efficiency with Ethiopian heritage, featuring private offices and cultural consultation.</p>
+                                <p><strong>Starting from 4,200 ETB/night</strong></p>
+                                <div class="image-placeholder" style="min-height: 120px; margin-top: 10px;">
+                                    🏢 Business Meets Culture
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </p:panel>
+            
+            <!-- Features Panel -->
+            <p:panel header="Hotel Services &amp; Amenities" styleClass="mb-4">
+                <div class="form-row">
+                    <div class="form-group">
+                        <div class="card">
+                            <div class="card-body">
+                                <h4><i class="pi pi-search"></i> Easy Room Search</h4>
+                                <p>Advanced search system with date validation, room type filtering, and real-time availability in Ethiopian Birr (ETB).</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="card">
+                            <div class="card-body">
+                                <h4><i class="pi pi-coffee"></i> Ethiopian Coffee Service</h4>
+                                <p>Authentic Ethiopian coffee ceremony and traditional tea service available in all room categories.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="card">
+                            <div class="card-body">
+                                <h4><i class="pi pi-shield"></i> Secure Booking</h4>
+                                <p>Professional booking system with guest information protection and instant confirmation in Ethiopian Birr.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </p:panel>
+        </h:form>
+        
+        <!-- Footer -->
+        <div style="text-align: center; margin-top: 50px; padding: 20px; color: #666; border-top: 1px solid #dee2e6;">
+            <p>Ethiopian Heritage Hotel - Authentic Ethiopian Hospitality &amp; Culture</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">Developed by 3rd Year Data Science Students</p>
+        </div>
+    </div>
+</h:body>
+</html>

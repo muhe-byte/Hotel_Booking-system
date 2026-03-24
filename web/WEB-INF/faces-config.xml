@@ -1,0 +1,217 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<faces-config version="2.2"
+              xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee 
+              http://xmlns.jcp.org/xml/ns/javaee/web-facesconfig_2_2.xsd">
+    
+    <!-- Application Configuration -->
+    <application>
+        <locale-config>
+            <default-locale>en</default-locale>
+            <supported-locale>en</supported-locale>
+        </locale-config>
+        
+        <!-- Message Bundle - Commented out to avoid missing resource issues -->
+        <!-- <message-bundle>com.hotel.resources.messages</message-bundle> -->
+        
+        <!-- Navigation Handler - Removed problematic custom handler -->
+    </application>
+    
+    <!-- Lifecycle Configuration - Commented out to avoid listener issues -->
+    <!-- <lifecycle>
+        <phase-listener>com.hotel.listener.SecurityPhaseListener</phase-listener>
+    </lifecycle> -->
+    
+    <!-- Navigation Rules -->
+    <navigation-rule>
+        <from-view-id>/index.xhtml</from-view-id>
+        <navigation-case>
+            <from-outcome>search-results</from-outcome>
+            <to-view-id>/search-results.xhtml</to-view-id>
+            <redirect/>
+        </navigation-case>
+    </navigation-rule>
+    
+    <navigation-rule>
+        <from-view-id>/search-results.xhtml</from-view-id>
+        <navigation-case>
+            <from-outcome>booking-form</from-outcome>
+            <to-view-id>/booking-form.xhtml</to-view-id>
+            <redirect/>
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>back-to-search</from-outcome>
+            <to-view-id>/index.xhtml</to-view-id>
+            <redirect/>
+        </navigation-case>
+    </navigation-rule>
+    
+    <!-- Navigation rules for pages directory -->
+    <navigation-rule>
+        <from-view-id>/pages/search-results.xhtml</from-view-id>
+        <navigation-case>
+            <from-outcome>booking-form</from-outcome>
+            <to-view-id>/pages/booking-form.xhtml</to-view-id>
+            <redirect/>
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>back-to-search</from-outcome>
+            <to-view-id>/index.xhtml</to-view-id>
+            <redirect/>
+        </navigation-case>
+    </navigation-rule>
+    
+    <navigation-rule>
+        <from-view-id>/booking-form.xhtml</from-view-id>
+        <navigation-case>
+            <from-outcome>booking-confirmation</from-outcome>
+            <to-view-id>/booking-confirmation.xhtml</to-view-id>
+            <redirect/>
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>back-to-results</from-outcome>
+            <to-view-id>/search-results.xhtml</to-view-id>
+            <redirect/>
+        </navigation-case>
+    </navigation-rule>
+    
+    <!-- Navigation rules for pages directory booking form -->
+    <navigation-rule>
+        <from-view-id>/pages/booking-form.xhtml</from-view-id>
+        <navigation-case>
+            <from-outcome>booking-confirmation</from-outcome>
+            <to-view-id>/pages/booking-confirmation.xhtml</to-view-id>
+            <redirect/>
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>back-to-results</from-outcome>
+            <to-view-id>/pages/search-results.xhtml</to-view-id>
+            <redirect/>
+        </navigation-case>
+    </navigation-rule>
+    
+    <!-- Test navigation rules -->
+    <navigation-rule>
+        <from-view-id>/test-navigation.xhtml</from-view-id>
+        <navigation-case>
+            <from-outcome>pages/search-results</from-outcome>
+            <to-view-id>/pages/search-results.xhtml</to-view-id>
+            <redirect/>
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>pages/booking-form</from-outcome>
+            <to-view-id>/pages/booking-form.xhtml</to-view-id>
+            <redirect/>
+        </navigation-case>
+    </navigation-rule>
+    
+    <!-- Admin navigation rules -->
+    <navigation-rule>
+        <from-view-id>*</from-view-id>
+        <navigation-case>
+            <from-outcome>admin</from-outcome>
+            <to-view-id>/admin-dashboard.xhtml</to-view-id>
+            <redirect/>
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>admin-dashboard</from-outcome>
+            <to-view-id>/admin-dashboard.xhtml</to-view-id>
+            <redirect/>
+        </navigation-case>
+    </navigation-rule>
+    
+    <navigation-rule>
+        <from-view-id>/booking-confirmation.xhtml</from-view-id>
+        <navigation-case>
+            <from-outcome>new-search</from-outcome>
+            <to-view-id>/index.xhtml</to-view-id>
+            <redirect/>
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>index</from-outcome>
+            <to-view-id>/index.xhtml</to-view-id>
+            <redirect/>
+        </navigation-case>
+    </navigation-rule>
+    
+    <!-- Global Navigation Rules -->
+    <navigation-rule>
+        <from-view-id>*</from-view-id>
+        <navigation-case>
+            <from-outcome>index</from-outcome>
+            <to-view-id>/index.xhtml</to-view-id>
+            <redirect/>
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>search-results</from-outcome>
+            <to-view-id>/search-results.xhtml</to-view-id>
+            <redirect/>
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>booking-form</from-outcome>
+            <to-view-id>/booking-form.xhtml</to-view-id>
+            <redirect/>
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>pages/booking-form</from-outcome>
+            <to-view-id>/pages/booking-form.xhtml</to-view-id>
+            <redirect/>
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>booking-confirmation</from-outcome>
+            <to-view-id>/booking-confirmation.xhtml</to-view-id>
+            <redirect/>
+        </navigation-case>
+    </navigation-rule>
+    
+    <!-- Admin Navigation -->
+    <navigation-rule>
+        <from-view-id>*</from-view-id>
+        <navigation-case>
+            <from-outcome>admin-dashboard</from-outcome>
+            <to-view-id>/admin-dashboard.xhtml</to-view-id>
+            <redirect/>
+        </navigation-case>
+    </navigation-rule>
+    
+    <!-- Error Handling Navigation -->
+    <navigation-rule>
+        <from-view-id>*</from-view-id>
+        <navigation-case>
+            <from-outcome>session-timeout</from-outcome>
+            <to-view-id>/index.xhtml</to-view-id>
+            <redirect/>
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>error</from-outcome>
+            <to-view-id>/index.xhtml</to-view-id>
+            <redirect/>
+        </navigation-case>
+    </navigation-rule>
+    
+    <!-- Managed Bean Definitions for proper integration -->
+    <managed-bean>
+        <managed-bean-name>bookingBean</managed-bean-name>
+        <managed-bean-class>com.hotel.bean.BookingBean</managed-bean-class>
+        <managed-bean-scope>session</managed-bean-scope>
+    </managed-bean>
+    
+    <managed-bean>
+        <managed-bean-name>adminBean</managed-bean-name>
+        <managed-bean-class>com.hotel.bean.AdminBean</managed-bean-class>
+        <managed-bean-scope>session</managed-bean-scope>
+    </managed-bean>
+    
+    <!-- Validator Registrations -->
+    <validator>
+        <validator-id>com.hotel.validator.FutureDateValidator</validator-id>
+        <validator-class>com.hotel.validator.FutureDateValidator</validator-class>
+    </validator>
+    
+    <validator>
+        <validator-id>com.hotel.validator.CheckOutDateValidator</validator-id>
+        <validator-class>com.hotel.validator.CheckOutDateValidator</validator-class>
+    </validator>
+    
+</faces-config>

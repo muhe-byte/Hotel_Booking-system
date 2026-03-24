@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+    
+<h:head>
+    <title>Admin Dashboard - Hotel Room Booking System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <h:outputStylesheet library="css" name="hotel-booking.css"/>
+    <h:outputScript library="js" name="hotel-booking.js"/>
+</h:head>
+
+<h:body>
+    <div class="main-container">
+        <!-- Admin Header -->
+        <div class="admin-header">
+            <h1><i class="pi pi-cog"></i> Admin Dashboard</h1>
+            <p>Hotel Room Booking Management System</p>
+        </div>
+        
+        <!-- Messages -->
+        <p:messages id="messages" showDetail="true" closable="true"/>
+        
+        <!-- Statistics Panel -->
+        <div class="stats-panel">
+            <h:form id="statsForm">
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <div class="stat-number">#{adminController.totalBookings}</div>
+                        <div class="stat-label">Total Bookings</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">#{adminController.todayBookings}</div>
+                        <div class="stat-label">Today's Bookings</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">#{adminController.activeBookings}</div>
+                        <div class="stat-label">Active Bookings</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">
+                            <h:outputText value="#{adminController.totalRevenue}">
+                                <f:convertNumber type="currency" currencySymbol="$"/>
+                            </h:outputText>
+                        </div>
+                        <div class="stat-label">Total Revenue</div>
+                    </div>
+                </div>
+                
+                <div class="stats-actions">
+                    <p:commandButton value="Refresh Statistics" 
+                                    action="#{adminController.refreshStatistics}"
+                                    update="statsForm"
+                                    styleClass="ui-button-secondary"
+                                    icon="pi pi-refresh"/>
+                    <p:commandButton value="Export Report" 
+                                    action="#{adminController.exportBookingsReport}"
+                                    styleClass="ui-button-info"
+                                    icon="pi pi-download"
+                                    ajax="false"/>
+                </div>
+            </h:form>
+        </div>
+        
+        <!-- Filters Panel -->
+        <div class="filters-panel">
+            <h:form id="filtersForm">
+                <p:panel header="Filter Bookings" toggleable="true" styleClass="filter-panel">
+                    <div class="filter-grid">
+                        <div class="filter-group">
+                            <h:outputLabel for="filterStartDate" value="From Date:"/>
+                            <p:calendar id="filterStartDate" 
+                                       value="#{adminController.filterStartDate}"
+                                       pattern="MM/dd/yyyy"
+                                       showOn="button"
+                                       styleClass="filter-input">
+                            </p:calendar>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <h:outputLabel for="filterEndDate" value="To Date:"/>
+                            <p:calendar id="filterEndDate" 
+                                       value="#{adminController.filterEndDate}"
+                                       pattern="MM/dd/yyyy"
+                                       showOn="button"
+                                       styleClass="filter-input">
+                            </p:calendar>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <h:outputLabel for="filterRoomNumber" value="Room Number:"/>
+                            <p:inputText id="filterRoomNumber" 
+                                        value="#{adminController.filterRoomNumber}"
+                                        styleClass="filter-input"
+                                        placeholder="Enter room number">
+                            </p:inputText>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <h:outputLabel for="filterStatus" value="Booking Status:"/>
+                                <p:selectOneMenu id="filterStatus" 
+                                            value="#{adminController.filterStatus}"
+                                            styleClass="filter-input">
+                                <f:selectItem itemLabel="All Statuses" itemValue="" noSelectionOption="true"/>
+                                <f:selectItem itemLabel="Confirmed" itemValue="CONFIRMED"/>
+                                <f:selectItem itemLabel="Cancelled" itemValue="CANCELLED"/>
+                                <f:selectItem itemLabel="Completed" itemValue="COMPLETED"/>
+                            </p:selectOneMenu>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <h:outputLabel for="filterGuestName" value="Guest Name:"/>
+                            <p:inputText id="filterGuestName" 
+                                        value="#{adminController.filterGuestName}"
+                                        styleClass="filter-input"
+                                        placeholder="Enter guest name">
+                            </p:inputText>
+                        </div>
+                        
+                        <div class="filter-actions">
+                            <p:commandButton value="Clear Filters" 
+                                            action="#{adminController.clearFilters}"
+                                            update="filtersForm bookingsTable"
+                                            styleClass="ui-button-secondary"
+                                            icon="pi pi-times"/>
+                            <p:commandButton value="Apply Filters" 
+                                            action="#{adminController.applyAllFilters}"
+                                            update="bookingsTable"
+                                            styleClass="ui-button-primary"
+                                            icon="pi pi-filter"/>
+                        </div>
+                    </div>
+                </p:panel>
+            </h:form>
+        </div>
+        
+        <!-- Bookings Table -->
+        <div class="bookings-panel">
+            <h:form id="bookingsForm">
+                <p:panel header="All Bookings (#{adminController.filteredBookings.size()} records)" styleClass="bookings-panel-header">
+                    <p:dataTable id="bookingsTable"
+                                value="#{adminController.filteredBookings}" 
+                                var="booking"
+                                styleClass="admin-bookings-table"
+                                emptyMessage="No bookings found matching the filter criteria."
+                                paginator="true"
+                                rows="10"
+                                paginatorPosition="both"
+                                paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                rowsPerPageTemplate="10,25,50"
+                                currentPageReportTemplate="Showing {startRecord}-{endRecord} of {totalRecords} bookings"
+                                sortMode="multiple"
+                                allowUnsorting="true"
+                                resizableColumns="true"
+                                reflow="true">
+                        
+                        <p:column headerText="Booking Ref" sortBy="#{booking.bookingReference}" filterBy="#{booking.bookingReference}">
+                            <h:outputText value="#{booking.bookingReference}" styleClass="booking-reference" escape="true"/>
+                        </p:column>
+                        
+                        <p:column headerText="Guest Name" sortBy="#{booking.guest.lastName}" filterBy="#{booking.guest.firstName} #{booking.guest.lastName}">
+                            <div class="guest-info">
+                                <strong>
+                                    <h:outputText value="#{booking.guest.firstName}" escape="true"/>
+                                    <h:outputText value=" " escape="false"/>
+                                    <h:outputText value="#{booking.guest.lastName}" escape="true"/>
+                                </strong>
+                                <br/>
+                                <small>
+                                    <h:outputText value="#{booking.guest.email}" escape="true"/>
+                                </small>
+                            </div>
+                        </p:column>
+                        
+                        <p:column headerText="Room" sortBy="#{booking.room.roomNumber}">
+                            <div class="room-info">
+                                <strong>Room <h:outputText value="#{booking.room.roomNumber}" escape="true"/></strong>
+                                <br/>
+                                <span class="room-type">
+                                    <h:outputText value="#{booking.room.roomType}" escape="true"/>
+                                </span>
+                            </div>
+                        </p:column>
+                        
+                        <p:column headerText="Check-in" sortBy="#{booking.checkInDate}">
+                            <h:outputText value="#{booking.checkInDate}">
+                                <f:convertDateTime pattern="MMM dd, yyyy"/>
+                            </h:outputText>
+                        </p:column>
+                        
+                        <p:column headerText="Check-out" sortBy="#{booking.checkOutDate}">
+                            <h:outputText value="#{booking.checkOutDate}">
+                                <f:convertDateTime pattern="MMM dd, yyyy"/>
+                            </h:outputText>
+                        </p:column>
+                        
+                        <p:column headerText="Nights" sortBy="#{booking.numberOfNights}">
+                            <h:outputText value="#{booking.numberOfNights}"/>
+                        </p:column>
+                        
+                        <p:column headerText="Total Price" sortBy="#{booking.totalPrice}">
+                            <h:outputText value="#{booking.totalPrice}" styleClass="price-amount">
+                                <f:convertNumber type="currency" currencySymbol="$"/>
+                            </h:outputText>
+                        </p:column>
+                        
+                        <p:column headerText="Status" sortBy="#{booking.bookingStatus}">
+                            <span class="status-badge status-#{booking.bookingStatus.toString().toLowerCase()}">
+                                #{booking.bookingStatus}
+                            </span>
+                        </p:column>
+                        
+                        <p:column headerText="Booking Date" sortBy="#{booking.bookingDate}">
+                            <h:outputText value="#{booking.bookingDate}">
+                                <f:convertDateTime pattern="MMM dd, yyyy HH:mm"/>
+                            </h:outputText>
+                        </p:column>
+                        
+                        <p:column headerText="Actions" exportable="false">
+                            <div class="admin-actions">
+                                <p:commandButton icon="pi pi-eye" 
+                                                title="View Details"
+                                                styleClass="ui-button-info ui-button-sm"
+                                                onclick="PF('bookingDetailsDialog').show();"
+                                                update="bookingDetailsForm">
+                                    <f:setPropertyActionListener target="#{adminController.selectedBooking}" value="#{booking}"/>
+                                </p:commandButton>
+                                
+                                <p:commandButton icon="pi pi-pencil" 
+                                                title="Edit Booking"
+                                                styleClass="ui-button-warning ui-button-sm"
+                                                onclick="PF('editBookingDialog').show();"
+                                                update="editBookingForm"
+                                                rendered="#{booking.bookingStatus == 'CONFIRMED'}">
+                                    <f:setPropertyActionListener target="#{adminController.selectedBooking}" value="#{booking}"/>
+                                </p:commandButton>
+                                
+                                <p:commandButton icon="pi pi-times" 
+                                                title="Cancel Booking"
+                                                styleClass="ui-button-danger ui-button-sm"
+                                                onclick="PF('cancelConfirmDialog').show();"
+                                                update="cancelConfirmForm"
+                                                rendered="#{booking.bookingStatus == 'CONFIRMED'}">
+                                    <f:setPropertyActionListener target="#{adminController.selectedBooking}" value="#{booking}"/>
+                                </p:commandButton>
+                            </div>
+                        </p:column>
+                    </p:dataTable>
+                </p:panel>
+            </h:form>
+        </div>
+        
+        <!-- Navigation -->
+        <div class="admin-navigation">
+            <p:commandButton value="← Back to Main Site" 
+                            action="index"
+                            styleClass="ui-button-secondary"
+                            icon="pi pi-arrow-left"
+                            immediate="true"/>
+        </div>
+        
+        <!-- Footer -->
+        <div style="text-align: center; margin-top: 50px; padding: 20px; color: #666;">
+            <p>Hotel Room Booking System - Administrative Dashboard</p>
+        </div>
+    </div>
+</h:body>
+</html>

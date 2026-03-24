@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+    
+<h:head>
+    <title>Booking Confirmation - Hotel Room Booking System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <h:outputStylesheet library="css" name="hotel-booking.css"/>
+    <h:outputScript library="js" name="hotel-booking.js"/>
+</h:head>
+
+<h:body>
+    <div class="main-container">
+        <!-- Header -->
+        <div class="header confirmation-header">
+            <h1><i class="pi pi-check-circle"></i> Booking Confirmed!</h1>
+            <p>Your reservation has been successfully processed</p>
+        </div>
+        
+        <!-- Messages -->
+        <p:messages id="messages" showDetail="true" closable="true"/>
+        
+        <!-- Booking Progress -->
+        <div class="progress-panel">
+            <div class="progress-steps">
+                <div class="step completed">
+                    <i class="pi pi-search"></i>
+                    <span>Search</span>
+                </div>
+                <div class="step completed">
+                    <i class="pi pi-list"></i>
+                    <span>Select Room</span>
+                </div>
+                <div class="step completed">
+                    <i class="pi pi-user"></i>
+                    <span>Guest Details</span>
+                </div>
+                <div class="step completed active">
+                    <i class="pi pi-check"></i>
+                    <span>Confirmation</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Confirmation Success Panel -->
+        <h:panelGroup rendered="#{bookingBean.bookingConfirmed and not empty bookingBean.confirmedBooking}">
+            <div class="confirmation-success-panel">
+                <div class="success-icon">
+                    <i class="pi pi-check-circle"></i>
+                </div>
+                <h2>Booking Successfully Confirmed!</h2>
+                <p class="confirmation-message">
+                    Thank you for choosing our hotel. Your reservation has been confirmed and you will receive 
+                    a confirmation email shortly at <strong>#{bookingBean.confirmedBooking.guest.email}</strong>.
+                </p>
+            </div>
+            
+            <!-- Booking Reference Panel -->
+            <div class="booking-reference-panel">
+                <h:form id="referenceForm">
+                    <p:panel header="Booking Reference" styleClass="reference-panel">
+                        <div class="reference-content">
+                            <div class="reference-number">
+                                <h3>Your Booking Reference Number:</h3>
+                                <div class="reference-code">
+                                    <span class="reference-text">#{bookingBean.bookingReference}</span>
+                                    <p:commandButton icon="pi pi-copy" 
+                                                    title="Copy to clipboard"
+                                                    styleClass="ui-button-secondary copy-btn"
+                                                    onclick="copyToClipboard('#{bookingBean.bookingReference}'); return false;"
+                                                    type="button"/>
+                                </div>
+                                <p class="reference-note">
+                                    <i class="pi pi-info-circle"></i>
+                                    Please save this reference number for your records. You will need it for check-in and any future inquiries.
+                                </p>
+                            </div>
+                        </div>
+                    </p:panel>
+                </h:form>
+            </div>
+            
+            <!-- Booking Details Panel -->
+            <div class="booking-details-panel">
+                <h:form id="detailsForm">
+                    <p:panel header="Booking Details" styleClass="booking-details">
+                        <div class="details-grid">
+                            <!-- Guest Information Section -->
+                            <div class="details-section">
+                                <h4><i class="pi pi-user"></i> Guest Information</h4>
+                                <div class="detail-row">
+                                    <span class="detail-label">Name:</span>
+                                    <span class="detail-value">#{bookingBean.confirmedBooking.guest.firstName} #{bookingBean.confirmedBooking.guest.lastName}</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Email:</span>
+                                    <span class="detail-value">#{bookingBean.confirmedBooking.guest.email}</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Phone:</span>
+                                    <span class="detail-value">#{bookingBean.confirmedBooking.guest.phone}</span>
+                                </div>
+                                <h:panelGroup rendered="#{not empty bookingBean.confirmedBooking.guest.address}">
+                                    <div class="detail-row">
+                                        <span class="detail-label">Address:</span>
+                                        <span class="detail-value">#{bookingBean.confirmedBooking.guest.address}</span>
+                                    </div>
+                                </h:panelGroup>
+                            </div>
+                            
+                            <!-- Room Information Section -->
+                            <div class="details-section">
+                                <h4><i class="pi pi-home"></i> Room Information</h4>
+                                <div class="detail-row">
+                                    <span class="detail-label">Room Number:</span>
+                                    <span class="detail-value room-number">#{bookingBean.confirmedBooking.room.roomNumber}</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Room Type:</span>
+                                    <span class="detail-value">#{bookingBean.confirmedBooking.room.roomType}</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Capacity:</span>
+                                    <span class="detail-value">#{bookingBean.confirmedBooking.room.capacity} guests</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Description:</span>
+                                    <span class="detail-value">#{bookingBean.confirmedBooking.room.description}</span>
+                                </div>
+                                <h:panelGroup rendered="#{not empty bookingBean.confirmedBooking.room.amenities}">
+                                    <div class="detail-row">
+                                        <span class="detail-label">Amenities:</span>
+                                        <span class="detail-value">#{bookingBean.confirmedBooking.room.amenities}</span>
+                                    </div>
+                                </h:panelGroup>
+                            </div>
+                            
+                            <!-- Stay Information Section -->
+                            <div class="details-section">
+                                <h4><i class="pi pi-calendar"></i> Stay Information</h4>
+                                <div class="detail-row">
+                                    <span class="detail-label">Check-in Date:</span>
+                                    <span class="detail-value check-in-date">
+                                        <h:outputText value="#{bookingBean.confirmedBooking.checkInDate}">
+                                            <f:convertDateTime pattern="EEEE, MMMM dd, yyyy"/>
+                                        </h:outputText>
+                                    </span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Check-out Date:</span>
+                                    <span class="detail-value check-out-date">
+                                        <h:outputText value="#{bookingBean.confirmedBooking.checkOutDate}">
+                                            <f:convertDateTime pattern="EEEE, MMMM dd, yyyy"/>
+                                        </h:outputText>
+                                    </span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Duration:</span>
+                                    <span class="detail-value">#{bookingBean.confirmedBooking.numberOfNights} #{bookingBean.confirmedBooking.numberOfNights > 1 ? 'nights' : 'night'}</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Check-in Time:</span>
+                                    <span class="detail-value">3:00 PM</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Check-out Time:</span>
+                                    <span class="detail-value">11:00 AM</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Booking Status Section -->
+                            <div class="details-section">
+                                <h4><i class="pi pi-bookmark"></i> Booking Status</h4>
+                                <div class="detail-row">
+                                    <span class="detail-label">Status:</span>
+                                    <span class="detail-value">
+                                        <span class="status-badge status-confirmed">#{bookingBean.confirmedBooking.status.displayName}</span>
+                                    </span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Booking Date:</span>
+                                    <span class="detail-value">
+                                        <h:outputText value="#{bookingBean.confirmedBooking.bookingDate}">
+                                            <f:convertDateTime pattern="MMMM dd, yyyy 'at' HH:mm"/>
+                                        </h:outputText>
+                                    </span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Reference:</span>
+                                    <span class="detail-value reference-inline">#{bookingBean.bookingReference}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </p:panel>
+                </h:form>
+            </div>
+            
+            <!-- Pricing Summary Panel -->
+            <div class="pricing-summary-panel">
+                <h:form id="pricingForm">
+                    <p:panel header="Pricing Summary" styleClass="pricing-panel">
+                        <div class="pricing-breakdown">
+                            <div class="pricing-row">
+                                <span class="pricing-label">Room Rate (per night):</span>
+                                <span class="pricing-value">
+                                    <h:outputText value="#{bookingBean.confirmedBooking.room.pricePerNight}">
+                                        <f:convertNumber type="currency" currencySymbol="ETB "/>
+                                    </h:outputText>
+                                </span>
+                            </div>
+                            <div class="pricing-row">
+                                <span class="pricing-label">Number of Nights:</span>
+                                <span class="pricing-value">#{bookingBean.confirmedBooking.numberOfNights}</span>
+                            </div>
+                            <div class="pricing-row subtotal-row">
+                                <span class="pricing-label">Subtotal:</span>
+                                <span class="pricing-value">
+                                    <h:outputText value="#{bookingBean.confirmedBooking.totalPrice}">
+                                        <f:convertNumber type="currency" currencySymbol="ETB "/>
+                                    </h:outputText>
+                                </span>
+                            </div>
+                            <div class="pricing-row total-row">
+                                <span class="pricing-label"><strong>Total Amount:</strong></span>
+                                <span class="pricing-value total-amount">
+                                    <h:outputText value="#{bookingBean.confirmedBooking.totalPrice}">
+                                        <f:convertNumber type="currency" currencySymbol="ETB "/>
+                                    </h:outputText>
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <div class="payment-info">
+                            <p class="payment-note">
+                                <i class="pi pi-info-circle"></i>
+                                Payment will be collected at check-in. Please bring a valid credit card and government-issued photo ID.
+                            </p>
+                        </div>
+                    </p:panel>
+                </h:form>
+            </div>
+            
+            <!-- Important Information Panel -->
+            <div class="important-info-panel">
+                <h:form id="infoForm">
+                    <p:panel header="Important Information" styleClass="info-panel">
+                        <div class="info-grid">
+                            <div class="info-section">
+                                <h4><i class="pi pi-clock"></i> Check-in / Check-out</h4>
+                                <ul>
+                                    <li>Check-in time: 3:00 PM</li>
+                                    <li>Check-out time: 11:00 AM</li>
+                                    <li>Early check-in and late check-out may be available upon request</li>
+                                    <li>Please bring a valid government-issued photo ID</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="info-section">
+                                <h4><i class="pi pi-times-circle"></i> Cancellation Policy</h4>
+                                <ul>
+                                    <li>Free cancellation up to 24 hours before check-in</li>
+                                    <li>Cancellations within 24 hours will incur a one-night charge</li>
+                                    <li>No-show will result in full booking charges</li>
+                                    <li>To cancel, contact us with your booking reference</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="info-section">
+                                <h4><i class="pi pi-phone"></i> Contact Information</h4>
+                                <ul>
+                                    <li>Hotel Phone: (555) 123-4567</li>
+                                    <li>Email: reservations@hotel.com</li>
+                                    <li>Front Desk: Available 24/7</li>
+                                    <li>Address: 123 Hotel Street, City, State 12345</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="info-section">
+                                <h4><i class="pi pi-shield"></i> Health &amp; Safety</h4>
+                                <ul>
+                                    <li>Enhanced cleaning protocols in place</li>
+                                    <li>Contactless check-in available</li>
+                                    <li>Hand sanitizer stations throughout the hotel</li>
+                                    <li>Please follow current health guidelines</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </p:panel>
+                </h:form>
+            </div>
+            
+            <!-- Action Buttons Panel -->
+            <div class="confirmation-actions-panel">
+                <h:form id="actionsForm">
+                    <div class="action-buttons">
+                        <p:commandButton value="Print Confirmation" 
+                                        onclick="window.print(); return false;"
+                                        styleClass="ui-button-info print-btn"
+                                        icon="pi pi-print"
+                                        type="button"/>
+                        
+                        <p:commandButton value="Email Confirmation" 
+                                        action="#{bookingBean.emailConfirmation}"
+                                        styleClass="ui-button-secondary email-btn"
+                                        icon="pi pi-envelope"
+                                        update=":messages"
+                                        onclick="PF('emailDialog').show();"
+                                        oncomplete="PF('emailDialog').hide();"/>
+                        
+                        <p:commandButton value="Make Another Booking" 
+                                        action="#{bookingBean.startNewBooking}"
+                                        styleClass="ui-button-primary new-booking-btn"
+                                        icon="pi pi-plus"/>
+                        
+                        <p:commandButton value="← Back to Home" 
+                                        action="index"
+                                        styleClass="ui-button-secondary home-btn"
+                                        icon="pi pi-home"
+                                        immediate="true"/>
+                    </div>
+                </h:form>
+            </div>
+        </h:panelGroup>
+        
+        <!-- No Booking Found Panel -->
+        <h:panelGroup rendered="#{not bookingBean.bookingConfirmed or empty bookingBean.confirmedBooking}">
+            <div class="no-booking-panel">
+                <div class="no-booking-content">
+                    <i class="pi pi-exclamation-triangle" style="font-size: 3em; color: #ffc107; margin-bottom: 20px;"></i>
+                    <h3>No Booking Found</h3>
+                    <p>We couldn't find a confirmed booking in your session.</p>
+                    <p>This may happen if:</p>
+                    <ul>
+                        <li>Your session has expired</li>
+                        <li>You accessed this page directly without completing a booking</li>
+                        <li>There was an error during the booking process</li>
+                    </ul>
+                    <p>Please start a new booking or contact us if you believe this is an error.</p>
+                    
+                    <div class="no-booking-actions">
+                        <p:commandButton value="Start New Booking" 
+                                        action="index"
+                                        styleClass="ui-button-primary"
+                                        icon="pi pi-search"/>
+                        <p:commandButton value="Contact Support" 
+                                        onclick="window.location='mailto:support@hotel.com?subject=Booking Confirmation Issue'; return false;"
+                                        styleClass="ui-button-secondary"
+                                        icon="pi pi-envelope"
+                                        type="button"/>
+                    </div>
+                </div>
+            </div>
+        </h:panelGroup>
+        
+        <!-- Email Confirmation Dialog -->
+        <p:dialog header="Email Confirmation" 
+                  widgetVar="emailDialog"
+                  modal="true" 
+                  resizable="false"
+                  width="400"
+                  height="200">
+            <div style="text-align: center; padding: 20px;">
+                <i class="pi pi-spin pi-spinner" style="font-size: 2em; color: #667eea; margin-bottom: 15px;"></i>
+                <h3>Sending Confirmation Email...</h3>
+                <p>Please wait while we send your booking confirmation.</p>
+            </div>
+        </p:dialog>
+        
+        <!-- Footer -->
+        <div style="text-align: center; margin-top: 50px; padding: 20px; color: #666;">
+            <p>Hotel Room Booking System - Booking Confirmation</p>
+            <p><small>Thank you for choosing our hotel. We look forward to welcoming you!</small></p>
+        </div>
+    </div>
+    
+    <!-- JavaScript for copy functionality -->
+    <script type="text/javascript">
+    //<![CDATA[
+        function copyToClipboard(text) {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(function() {
+                    showCopySuccess();
+                }, function(err) {
+                    console.error('Could not copy text: ', err);
+                    fallbackCopyTextToClipboard(text);
+                });
+            } else {
+                fallbackCopyTextToClipboard(text);
+            }
+        }
+        
+        function fallbackCopyTextToClipboard(text) {
+            var textArea = document.createElement("textarea");
+            textArea.value = text;
+            textArea.style.top = "0";
+            textArea.style.left = "0";
+            textArea.style.position = "fixed";
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            
+            try {
+                var successful = document.execCommand('copy');
+                if (successful) {
+                    showCopySuccess();
+                }
+            } catch (err) {
+                console.error('Fallback: Oops, unable to copy', err);
+            }
+            
+            document.body.removeChild(textArea);
+        }
+        
+        function showCopySuccess() {
+            // Show a temporary success message
+            var button = document.querySelector('.copy-btn');
+            if (button) {
+                var originalTitle = button.title;
+                button.title = 'Copied!';
+                button.style.backgroundColor = '#28a745';
+                setTimeout(function() {
+                    button.title = originalTitle;
+                    button.style.backgroundColor = '';
+                }, 2000);
+            }
+        }
+    //]]>
+    </script>
+</h:body>
+</html>

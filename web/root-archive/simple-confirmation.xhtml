@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+    
+<h:head>
+    <title>Booking Confirmation - Hotel Booking System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <h:outputStylesheet library="css" name="primefaces-styles.css"/>
+</h:head>
+
+<h:body>
+    <div class="main-container">
+        <!-- Header -->
+        <div class="header" style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%);">
+            <h1>🎉 Booking Confirmed!</h1>
+            <p>Your reservation has been successfully processed</p>
+        </div>
+        
+        <h:form id="confirmationForm">
+            <!-- Progress Steps -->
+            <p:panel header="Booking Complete" styleClass="mb-4">
+                <div style="display: flex; justify-content: center; gap: 40px; padding: 20px;">
+                    <div style="text-align: center; color: #28a745;">
+                        <div style="width: 40px; height: 40px; border-radius: 50%; background: #28a745; color: white; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px;">✓</div>
+                        <span>Room Selected</span>
+                    </div>
+                    <div style="text-align: center; color: #28a745;">
+                        <div style="width: 40px; height: 40px; border-radius: 50%; background: #28a745; color: white; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px;">✓</div>
+                        <span>Guest Details</span>
+                    </div>
+                    <div style="text-align: center; color: #28a745; font-weight: bold;">
+                        <div style="width: 40px; height: 40px; border-radius: 50%; background: #28a745; color: white; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px;">✓</div>
+                        <span>Confirmed</span>
+                    </div>
+                </div>
+            </p:panel>
+            
+            <!-- Success Message -->
+            <div style="background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%); border: 1px solid #c3e6cb; border-radius: 8px; padding: 40px; margin-bottom: 30px; text-align: center;">
+                <div style="font-size: 4em; color: #28a745; margin-bottom: 20px;">✅</div>
+                <h2 style="color: #155724; margin: 0 0 15px 0; font-size: 2.2em;">Booking Confirmed!</h2>
+                <p style="color: #155724; font-size: 1.1em; margin: 0;">Your reservation has been successfully processed and confirmed.</p>
+            </div>
+            
+            <!-- Booking Reference -->
+            <p:panel header="Booking Reference" styleClass="mb-4">
+                <div style="text-align: center; padding: 20px;">
+                    <h3 style="margin: 0 0 20px 0; color: #495057;">Your Confirmation Number</h3>
+                    <div style="display: flex; align-items: center; justify-content: center; gap: 15px; margin-bottom: 20px;">
+                        <div id="bookingReference" style="font-size: 2.5em; font-weight: 700; color: #007bff; font-family: 'Courier New', monospace; background: #f8f9fa; padding: 15px 25px; border: 2px solid #e9ecef; border-radius: 8px; letter-spacing: 2px;">
+                            HB123456
+                        </div>
+                        <button onclick="copyReference()" class="ui-button ui-button-secondary" title="Copy to clipboard">
+                            📋 Copy
+                        </button>
+                    </div>
+                    <p style="color: #6c757d; margin: 0; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                        <span style="color: #17a2b8;">ℹ️</span>
+                        Please save this confirmation number for your records
+                    </p>
+                </div>
+            </p:panel>
+            
+            <!-- Booking Details -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-bottom: 30px;">
+                
+                <!-- Guest Information -->
+                <p:panel header="Guest Information" styleClass="mb-4">
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 6px;">
+                        <h4 style="margin: 0 0 15px 0; color: #495057; display: flex; align-items: center; gap: 8px;">
+                            👤 Guest Details
+                        </h4>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid #e9ecef;">
+                            <span style="font-weight: 500; color: #6c757d;">Name:</span>
+                            <span id="guestName" style="color: #495057;">John Doe</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid #e9ecef;">
+                            <span style="font-weight: 500; color: #6c757d;">Email:</span>
+                            <span id="guestEmail" style="color: #495057;">john.doe@email.com</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0;">
+                            <span style="font-weight: 500; color: #6c757d;">Phone:</span>
+                            <span id="guestPhone" style="color: #495057;">(555) 123-4567</span>
+                        </div>
+                    </div>
+                </p:panel>
+                
+                <!-- Room Information -->
+                <p:panel header="Room Information" styleClass="mb-4">
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 6px;">
+                        <h4 style="margin: 0 0 15px 0; color: #495057; display: flex; align-items: center; gap: 8px;">
+                            🏨 Room Details
+                        </h4>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid #e9ecef;">
+                            <span style="font-weight: 500; color: #6c757d;">Room Number:</span>
+                            <span id="roomNumber" style="color: #495057; font-weight: 700;">401</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid #e9ecef;">
+                            <span style="font-weight: 500; color: #6c757d;">Room Type:</span>
+                            <span id="roomType" style="color: #495057;">Executive</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0;">
+                            <span style="font-weight: 500; color: #6c757d;">Check-in:</span>
+                            <span id="checkInDate" style="color: #495057; font-weight: 600;">01/01/2026</span>
+                        </div>
+                    </div>
+                </p:panel>
+                
+                <!-- Stay Information -->
+                <p:panel header="Stay Information" styleClass="mb-4">
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 6px;">
+                        <h4 style="margin: 0 0 15px 0; color: #495057; display: flex; align-items: center; gap: 8px;">
+                            📅 Stay Details
+                        </h4>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid #e9ecef;">
+                            <span style="font-weight: 500; color: #6c757d;">Check-out:</span>
+                            <span id="checkOutDate" style="color: #495057; font-weight: 600;">01/03/2026</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid #e9ecef;">
+                            <span style="font-weight: 500; color: #6c757d;">Duration:</span>
+                            <span id="stayDuration" style="color: #495057;">2 nights</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0;">
+                            <span style="font-weight: 500; color: #6c757d;">Total Cost:</span>
+                            <span id="totalAmount" style="color: #28a745; font-weight: 700; font-size: 1.2em;">$319.98</span>
+                        </div>
+                    </div>
+                </p:panel>
+            </div>
+            
+            <!-- Important Information -->
+            <p:panel header="Important Information" styleClass="mb-4">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px;">
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 6px;">
+                        <h4 style="margin: 0 0 15px 0; color: #495057; display: flex; align-items: center; gap: 8px;">
+                            🕐 Check-in Information
+                        </h4>
+                        <ul style="margin: 0; padding-left: 20px; color: #6c757d;">
+                            <li>Check-in time: 3:00 PM</li>
+                            <li>Please bring a valid photo ID</li>
+                            <li>Early check-in may be available upon request</li>
+                            <li>Contact hotel for special arrangements</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 6px;">
+                        <h4 style="margin: 0 0 15px 0; color: #495057; display: flex; align-items: center; gap: 8px;">
+                            💳 Payment Information
+                        </h4>
+                        <ul style="margin: 0; padding-left: 20px; color: #6c757d;">
+                            <li>Payment due at check-in</li>
+                            <li>We accept all major credit cards</li>
+                            <li>Cash payments also accepted</li>
+                            <li>Security deposit may be required</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 6px;">
+                        <h4 style="margin: 0 0 15px 0; color: #495057; display: flex; align-items: center; gap: 8px;">
+                            📞 Contact Information
+                        </h4>
+                        <ul style="margin: 0; padding-left: 20px; color: #6c757d;">
+                            <li>Hotel Phone: (555) 987-6543</li>
+                            <li>Email: reservations@hotel.com</li>
+                            <li>24/7 Customer Service Available</li>
+                            <li>Cancellation: Free up to 24hrs before</li>
+                        </ul>
+                    </div>
+                </div>
+            </p:panel>
+            
+            <!-- Action Buttons -->
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; margin-bottom: 30px;">
+                <button onclick="printConfirmation()" class="ui-button" style="background: #17a2b8; border-color: #17a2b8; min-width: 180px; padding: 15px 25px;">
+                    🖨️ Print Confirmation
+                </button>
+                <button onclick="emailConfirmation()" class="ui-button ui-button-secondary" style="min-width: 180px; padding: 15px 25px;">
+                    📧 Email Confirmation
+                </button>
+                <button onclick="newBooking()" class="ui-button" style="background: #007bff; border-color: #007bff; min-width: 180px; padding: 15px 25px;">
+                    🏨 New Booking
+                </button>
+                <h:link outcome="index" styleClass="ui-button ui-button-secondary" style="min-width: 180px; padding: 15px 25px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center;">
+                    🏠 Back to Home
+                </h:link>
+            </div>
+            
+            <!-- Special Requests -->
+            <div id="specialRequestsSection" style="display: none;">
+                <p:panel header="Special Requests" styleClass="mb-4">
+                    <div style="background: #fff3cd; padding: 20px; border-radius: 6px; border: 1px solid #ffeaa7;">
+                        <p style="margin: 0; color: #856404;" id="specialRequestsText">
+                            <!-- Will be populated by JavaScript -->
+                        </p>
+                    </div>
+                </p:panel>
+            </div>
+        </h:form>
+        
+        <script>
+            function copyReference() {
+                var refText = document.getElementById('bookingReference').textContent;
+                navigator.clipboard.writeText(refText).then(function() {
+                    alert('Booking reference copied to clipboard: ' + refText);
+                });
+            }
+            
+            function printConfirmation() {
+                window.print();
+            }
+            
+            function emailConfirmation() {
+                alert('Email confirmation functionality would be implemented here.\n\nIn a real system, this would send the confirmation details to your email address.');
+            }
+            
+            function newBooking() {
+                if (confirm('Start a new booking? This will clear the current confirmation.')) {
+                    sessionStorage.removeItem('bookingData');
+                    window.location.href = 'simple-search.xhtml';
+                }
+            }
+            
+            // Load booking data from sessionStorage
+            window.onload = function() {
+                var bookingData = sessionStorage.getItem('bookingData');
+                if (bookingData) {
+                    var data = JSON.parse(bookingData);
+                    
+                    // Populate confirmation details
+                    document.getElementById('bookingReference').textContent = data.reference;
+                    document.getElementById('guestName').textContent = data.firstName + ' ' + data.lastName;
+                    document.getElementById('guestEmail').textContent = data.email;
+                    document.getElementById('guestPhone').textContent = data.phone;
+                    document.getElementById('roomNumber').textContent = data.roomNumber;
+                    document.getElementById('roomType').textContent = data.roomType;
+                    document.getElementById('checkInDate').textContent = data.checkIn;
+                    document.getElementById('checkOutDate').textContent = data.checkOut;
+                    document.getElementById('stayDuration').textContent = data.nights;
+                    document.getElementById('totalAmount').textContent = data.totalCost;
+                    
+                    // Show special requests if any
+                    if (data.specialRequests && data.specialRequests.trim()) {
+                        document.getElementById('specialRequestsText').textContent = data.specialRequests;
+                        document.getElementById('specialRequestsSection').style.display = 'block';
+                    }
+                } else {
+                    // No booking data found, show default values
+                    console.log('No booking data found, using default values');
+                }
+            };
+        </script>
+        
+        <!-- Print Styles -->
+        <style media="print">
+            .nav-menu, .ui-button, button {
+                display: none !important;
+            }
+            
+            .main-container {
+                box-shadow: none;
+                padding: 0;
+            }
+            
+            .header {
+                background: none !important;
+                color: #333 !important;
+            }
+        </style>
+    </div>
+</h:body>
+</html>

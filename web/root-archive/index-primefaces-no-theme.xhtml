@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+    
+<h:head>
+    <title>Hotel Room Booking System - PrimeFaces</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <h:outputStylesheet library="css" name="hotel-booking.css"/>
+    <h:outputScript library="js" name="hotel-booking.js"/>
+    <h:outputScript library="js" name="session-security.js"/>
+    
+    <!-- PrimeFaces CSS - Based on official PrimeFaces.org styling -->
+    <style>
+        /* Core PrimeFaces Widget Styles */
+        .ui-widget {
+            font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .ui-widget-content {
+            background: #ffffff;
+            border: 1px solid #dee2e6;
+            color: #495057;
+        }
+        
+        .ui-widget-header {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            color: #495057;
+            font-weight: 600;
+        }
+        
+        .ui-state-default {
+            background: #ffffff;
+            border: 1px solid #ced4da;
+            color: #495057;
+        }
+        
+        .ui-state-hover {
+            background: #e9ecef;
+            border-color: #adb5bd;
+            color: #495057;
+        }
+        
+        .ui-state-active {
+            background: #007bff;
+            border-color: #007bff;
+            color: #ffffff;
+        }
+        
+        .ui-state-focus {
+            outline: 0;
+            box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+        }
+        
+        /* Button Styles */
+        .ui-button {
+            background: #007bff;
+            border: 1px solid #007bff;
+            color: #ffffff;
+            padding: 0.5rem 1rem;
+            font-size: 14px;
+            border-radius: 0.25rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.2s;
+            margin-right: 0.5rem;
+        }
+        
+        .ui-button:hover {
+            background: #0056b3;
+            border-color: #0056b3;
+            color: #ffffff;
+        }
+        
+        .ui-button:focus {
+            box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.5);
+        }
+        
+        .ui-button-success {
+            background: #28a745;
+            border-color: #28a745;
+        }
+        
+        .ui-button-success:hover {
+            background: #218838;
+            border-color: #1e7e34;
+        }
+        
+        .ui-button-secondary {
+            background: #6c757d;
+            border-color: #6c757d;
+        }
+        
+        .ui-button-secondary:hover {
+            background: #5a6268;
+            border-color: #545b62;
+        }
+        
+        /* Input Field Styles */
+        .ui-inputfield {
+            background: #ffffff;
+            border: 1px solid #ced4da;
+            padding: 0.5rem 0.75rem;
+            font-size: 14px;
+            border-radius: 0.25rem;
+            transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+        }
+        
+        .ui-inputfield:focus {
+            border-color: #80bdff;
+            outline: 0;
+            box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+        }
+        
+        .ui-inputtext {
+            width: 100%;
+        }
+        
+        /* Panel Styles */
+        .ui-panel {
+            background: #ffffff;
+            border: 1px solid #dee2e6;
+            border-radius: 0.25rem;
+            margin-bottom: 1rem;
+        }
+        
+        .ui-panel-titlebar {
+            background: #f8f9fa;
+            border-bottom: 1px solid #dee2e6;
+            padding: 0.75rem 1rem;
+            font-weight: 600;
+            border-radius: 0.25rem 0.25rem 0 0;
+        }
+        
+        .ui-panel-content {
+            padding: 1rem;
+        }
+        
+        /* DataTable Styles */
+        .ui-datatable {
+            background: #ffffff;
+            border: 1px solid #dee2e6;
+            border-radius: 0.25rem;
+            width: 100%;
+        }
+        
+        .ui-datatable table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .ui-datatable thead th {
+            background: #f8f9fa;
+            border-bottom: 2px solid #dee2e6;
+            padding: 0.75rem;
+            font-weight: 600;
+            text-align: left;
+        }
+        
+        .ui-datatable tbody td {
+            padding: 0.75rem;
+            border-bottom: 1px solid #dee2e6;
+            vertical-align: top;
+        }
+        
+        .ui-datatable tbody tr:hover {
+            background: #f8f9fa;
+        }
+        
+        /* Messages Styles */
+        .ui-messages {
+            margin-bottom: 1rem;
+        }
+        
+        .ui-messages-info {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            color: #0c5460;
+            padding: 0.75rem 1rem;
+            border-radius: 0.25rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .ui-messages-error {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+            padding: 0.75rem 1rem;
+            border-radius: 0.25rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .ui-messages-warn {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            padding: 0.75rem 1rem;
+            border-radius: 0.25rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Dialog Styles */
+        .ui-dialog {
+            background: #ffffff;
+            border: 1px solid #dee2e6;
+            border-radius: 0.25rem;
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+        }
+        
+        .ui-dialog-titlebar {
+            background: #f8f9fa;
+            border-bottom: 1px solid #dee2e6;
+            padding: 1rem;
+            font-weight: 600;
+            border-radius: 0.25rem 0.25rem 0 0;
+        }
+        
+        .ui-dialog-content {
+            padding: 1rem;
+        }
+        
+        /* Select Menu Styles */
+        .ui-selectonemenu {
+            background: #ffffff;
+            border: 1px solid #ced4da;
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.25rem;
+            width: 100%;
+        }
+        
+        /* Calendar Styles */
+        .ui-calendar {
+            display: inline-block;
+        }
+        
+        .ui-calendar .ui-inputfield {
+            width: 150px;
+        }
+        
+        /* Paginator Styles */
+        .ui-paginator {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-top: none;
+            padding: 0.5rem 1rem;
+            text-align: center;
+            border-radius: 0 0 0.25rem 0.25rem;
+        }
+        
+        /* Corner Radius */
+        .ui-corner-all {
+            border-radius: 0.25rem;
+        }
+        
+        /* Icons - Simple text-based icons */
+        .pi {
+            display: inline-block;
+            margin-right: 0.25rem;
+        }
+        
+        .pi-search:before { content: "🔍"; }
+        .pi-check:before { content: "✓"; }
+        .pi-times:before { content: "✕"; }
+        .pi-refresh:before { content: "↻"; }
+        .pi-sign-out:before { content: "→"; }
+        .pi-spinner:before { content: "⟳"; }
+        .pi-exclamation-triangle:before { content: "⚠"; }
+        .pi-info-circle:before { content: "ℹ"; }
+        .pi-check-circle:before { content: "✓"; }
+        .pi-arrow-right:before { content: "→"; }
+        
+        .pi-spin {
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .ui-button {
+                margin-bottom: 0.5rem;
+                width: 100%;
+            }
+            
+            .form-group {
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</h:head>
+
+<h:body>
+    <div class="main-container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Hotel Room Booking System</h1>
+            <p>Find and book your perfect room - PrimeFaces Edition</p>
+        </div>
+        
+        <!-- Messages -->
+        <p:messages id="messages" showDetail="true" closable="true"/>
+        
+        <!-- Search Form -->
+        <div class="search-panel">
+            <h2>Search Available Rooms</h2>
+            
+            <h:form id="searchForm">
+                <p:panel header="Room Search" styleClass="search-form-panel">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <h:outputLabel for="checkInDate" value="Check-in Date:" styleClass="form-label"/>
+                            <p:calendar id="checkInDate" 
+                                       value="#{searchBean.checkInDate}"
+                                       pattern="MM/dd/yyyy"
+                                       mindate="#{searchBean.today}"
+                                       showOn="button"
+                                       required="true"
+                                       requiredMessage="Check-in date is required"
+                                       widgetVar="checkInCalendar"
+                                       styleClass="form-input"
+                                       placeholder="Select check-in date">
+                            </p:calendar>
+                            <p:message for="checkInDate" display="text"/>
+                        </div>
+                        
+                        <div class="form-group">
+                            <h:outputLabel for="checkOutDate" value="Check-out Date:" styleClass="form-label"/>
+                            <p:calendar id="checkOutDate" 
+                                       value="#{searchBean.checkOutDate}"
+                                       pattern="MM/dd/yyyy"
+                                       mindate="#{searchBean.minCheckOutDate}"
+                                       showOn="button"
+                                       required="true"
+                                       requiredMessage="Check-out date is required"
+                                       widgetVar="checkOutCalendar"
+                                       styleClass="form-input"
+                                       placeholder="Select check-out date">
+                            </p:calendar>
+                            <p:message for="checkOutDate" display="text"/>
+                        </div>
+                        
+                        <div class="form-group">
+                            <h:outputLabel for="roomType" value="Room Type:" styleClass="form-label"/>
+                            <p:selectOneMenu id="roomType" 
+                                            value="#{searchBean.roomType}"
+                                            styleClass="form-input">
+                                <f:selectItem itemLabel="All Room Types" itemValue="" noSelectionOption="true"/>
+                                <f:selectItems value="#{searchBean.availableRoomTypes}" 
+                                              var="type" 
+                                              itemLabel="#{type}" 
+                                              itemValue="#{type}"/>
+                            </p:selectOneMenu>
+                        </div>
+                        
+                        <div class="form-group">
+                            <p:commandButton value="Search Available Rooms" 
+                                            action="#{searchBean.searchRooms}"
+                                            update="messages numberOfNights searchResults"
+                                            styleClass="ui-button-primary search-button"
+                                            icon="pi pi-search"
+                                            validateClient="true"
+                                            onclick="PF('searchDialog').show();"
+                                            oncomplete="PF('searchDialog').hide();"/>
+                        </div>
+                    </div>
+                    
+                    <!-- Display number of nights and validation info -->
+                    <div class="form-row nights-display">
+                        <div class="form-group">
+                            <h:outputText id="numberOfNights" 
+                                         value="#{searchBean.numberOfNights > 0 ? 'Duration: ' + searchBean.numberOfNights + (searchBean.numberOfNights > 1 ? ' nights' : ' night') : ''}"
+                                         styleClass="nights-info"
+                                         rendered="#{searchBean.numberOfNights > 0}"/>
+                        </div>
+                    </div>
+                    
+                    <!-- Date validation help text -->
+                    <div class="form-row help-text">
+                        <p:outputPanel styleClass="validation-help">
+                            <i class="pi pi-info-circle"></i>
+                            <span>Select your check-in and check-out dates. Check-in must be today or later, and check-out must be after check-in.</span>
+                        </p:outputPanel>
+                    </div>
+                </p:panel>
+            </h:form>
+        </div>
+        
+        <!-- Search Progress Dialog -->
+        <p:dialog header="Searching..." 
+                  widgetVar="searchDialog" 
+                  modal="true" 
+                  closable="false" 
+                  resizable="false"
+                  width="300"
+                  height="150">
+            <div style="text-align: center; padding: 20px;">
+                <i class="pi pi-spin pi-spinner" style="font-size: 2em; color: #667eea;"></i>
+                <p>Searching for available rooms...</p>
+            </div>
+        </p:dialog>
+        
+        <!-- Search Results Panel -->
+        <h:panelGroup id="searchResults">
+            <div class="results-panel" rendered="#{not empty searchBean.availableRooms}">
+                <h2>Available Rooms (#{searchBean.availableRooms.size()} found)</h2>
+                <p:commandLink value="← Back to Search" 
+                              action="#{searchBean.clearSearch}"
+                              update="searchForm searchResults messages"
+                              styleClass="back-link"/>
+                
+                <p:dataTable value="#{searchBean.availableRooms}" 
+                            var="room"
+                            styleClass="results-table"
+                            emptyMessage="No rooms available for the selected dates."
+                            paginator="true"
+                            rows="10"
+                            paginatorPosition="bottom">
+                    
+                    <p:column headerText="Room Number" sortBy="#{room.roomNumber}">
+                        <h:outputText value="#{room.roomNumber}"/>
+                    </p:column>
+                    
+                    <p:column headerText="Room Type" sortBy="#{room.roomType}">
+                        <h:outputText value="#{room.roomType}"/>
+                    </p:column>
+                    
+                    <p:column headerText="Capacity" sortBy="#{room.capacity}">
+                        <h:outputText value="#{room.capacity} guests"/>
+                    </p:column>
+                    
+                    <p:column headerText="Price per Night" sortBy="#{room.pricePerNight}">
+                        <h:outputText value="$#{room.pricePerNight}">
+                            <f:convertNumber type="currency" currencySymbol="$"/>
+                        </h:outputText>
+                    </p:column>
+                    
+                    <p:column headerText="Total Cost">
+                        <h:outputText value="$#{room.pricePerNight * searchBean.numberOfNights}">
+                            <f:convertNumber type="currency" currencySymbol="$"/>
+                        </h:outputText>
+                    </p:column>
+                    
+                    <p:column headerText="Description">
+                        <h:outputText value="#{room.description}" 
+                                     title="#{room.description}"
+                                     style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;"/>
+                    </p:column>
+                    
+                    <p:column headerText="Action">
+                        <p:commandButton value="Select Room" 
+                                        action="#{searchBean.selectRoom(room)}"
+                                        update="messages searchResults selectedRoomInfo"
+                                        styleClass="ui-button-success"
+                                        icon="pi pi-check"
+                                        title="Select this room for booking"/>
+                    </p:column>
+                </p:dataTable>
+            </div>
+        </h:panelGroup>
+
+        <!-- Selected Room Information -->
+        <h:panelGroup id="selectedRoomInfo">
+            <p:panel header="Selected Room" rendered="#{not empty searchBean.selectedRoom}" 
+                     styleClass="selected-room-panel" style="margin-top: 20px;">
+                <div class="selected-room-content">
+                    <div class="room-details">
+                        <h3><i class="pi pi-check-circle" style="color: #28a745;"></i> Room #{searchBean.selectedRoom.roomNumber} Selected</h3>
+                        <p><strong>Type:</strong> #{searchBean.selectedRoom.roomType}</p>
+                        <p><strong>Capacity:</strong> #{searchBean.selectedRoom.capacity} guests</p>
+                        <p><strong>Description:</strong> #{searchBean.selectedRoom.description}</p>
+                    </div>
+                    <div class="pricing-details">
+                        <p><strong>Price per Night:</strong> 
+                            <h:outputText value="#{searchBean.selectedRoom.pricePerNight}">
+                                <f:convertNumber type="currency" currencySymbol="$"/>
+                            </h:outputText>
+                        </p>
+                        <p><strong>Number of Nights:</strong> #{searchBean.numberOfNights}</p>
+                        <p class="total-cost"><strong>Total Cost:</strong> 
+                            <h:outputText value="#{searchBean.selectedRoom.pricePerNight * searchBean.numberOfNights}">
+                                <f:convertNumber type="currency" currencySymbol="$"/>
+                            </h:outputText>
+                        </p>
+                    </div>
+                </div>
+                
+                <f:facet name="footer">
+                    <div style="text-align: center;">
+                        <p:commandButton value="Proceed to Booking" 
+                                        styleClass="ui-button-primary"
+                                        icon="pi pi-arrow-right"
+                                        disabled="true"
+                                        title="Booking functionality coming soon"/>
+                        <p:commandButton value="Clear Selection" 
+                                        action="#{searchBean.clearSearch}"
+                                        update="messages searchResults selectedRoomInfo"
+                                        styleClass="ui-button-secondary"
+                                        icon="pi pi-times"
+                                        style="margin-left: 10px;"/>
+                    </div>
+                </f:facet>
+            </p:panel>
+        </h:panelGroup>
+        
+        <!-- Footer -->
+        <div style="text-align: center; margin-top: 50px; padding: 20px; color: #666;">
+            <p>Hotel Room Booking System - PrimeFaces 5.3 Edition</p>
+            <p>NetBeans 8.2 | JDK 1.8 | GlassFish 4.1.1 | JSF 2.2 | Official PrimeFaces CSS</p>
+        </div>
+    </div>
+</h:body>
+</html>

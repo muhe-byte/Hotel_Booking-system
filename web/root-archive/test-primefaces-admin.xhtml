@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+    
+<h:head>
+    <title>Test PrimeFaces Admin - Ethiopian Heritage Hotel</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <h:outputStylesheet library="css" name="primefaces-styles.css"/>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
+        .container { max-width: 1000px; margin: 0 auto; background: white; padding: 20px; border-radius: 5px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        .success { background: #d4edda; border-color: #c3e6cb; }
+        .warning { background: #fff3cd; border-color: #ffeaa7; }
+        .info { background: #d1ecf1; border-color: #bee5eb; }
+    </style>
+</h:head>
+
+<h:body>
+    <div class="container">
+        <h1>🇪🇹 PrimeFaces Admin Interface Test</h1>
+        <p>Testing the restored PrimeFaces admin interface with Ethiopian data</p>
+        
+        <!-- Main Test Form -->
+        <h:form id="testForm">
+            <!-- Global Messages Test -->
+            <div class="test-section success">
+                <h3>✅ Global Messages Component Test</h3>
+                <p:messages id="globalMessages" showDetail="true" closable="true" autoUpdate="true"/>
+                <p>The globalMessages component above should display without errors.</p>
+                
+                <p:commandButton value="Test Message Display" 
+                                action="#{adminBean.testDatabaseConnection}"
+                                update=":testForm:globalMessages"
+                                styleClass="ui-button-primary"/>
+            </div>
+            
+            <!-- AdminBean Initialization Test -->
+            <div class="test-section info">
+                <h3>🔧 AdminBean Initialization Test</h3>
+                <p>Total Ethiopian Rooms: <strong>#{adminBean.initialized.totalRooms}</strong></p>
+                <p>Available Rooms: <strong>#{adminBean.initialized.availableRooms}</strong></p>
+                <p>Active Bookings: <strong>#{adminBean.initialized.activeBookings}</strong></p>
+                
+                <p:commandButton value="Force Initialize Ethiopian Data" 
+                                action="#{adminBean.forceInitialization}"
+                                update=":testForm:globalMessages :testForm:roomsPanel"
+                                styleClass="ui-button-warning"
+                                icon="pi pi-refresh"/>
+            </div>
+            
+            <!-- Ethiopian Rooms Display Test -->
+            <div class="test-section">
+                <h3>🏨 Ethiopian Rooms Data Test</h3>
+                <p:outputPanel id="roomsPanel">
+                    <p:dataTable value="#{adminBean.initialized.allRooms}" 
+                                var="room"
+                                emptyMessage="No Ethiopian rooms found. Click 'Force Initialize' above."
+                                paginator="true"
+                                rows="5"
+                                styleClass="ui-table-striped">
+                        
+                        <p:column headerText="Room #">
+                            <h:outputText value="#{room.roomNumber}"/>
+                        </p:column>
+                        
+                        <p:column headerText="Ethiopian Type">
+                            <h:outputText value="#{room.roomType}" 
+                                         style="font-weight: bold; color: #{room.roomType == 'Habesha Standard' ? 'green' : 
+                                                                            room.roomType == 'Sheba Deluxe' ? 'blue' : 
+                                                                            room.roomType == 'Lalibela Suite' ? 'purple' : 'orange'};"/>
+                        </p:column>
+                        
+                        <p:column headerText="Capacity">
+                            <h:outputText value="#{room.capacity} guests"/>
+                        </p:column>
+                        
+                        <p:column headerText="Price (ETB)">
+                            <h:outputText value="#{room.pricePerNight}">
+                                <f:convertNumber type="currency" currencySymbol="ETB "/>
+                            </h:outputText>
+                        </p:column>
+                        
+                        <p:column headerText="Status">
+                            <h:outputText value="#{room.active ? 'Available' : 'Inactive'}" 
+                                         style="color: #{room.active ? 'green' : 'red'};"/>
+                        </p:column>
+                        
+                        <p:column headerText="Test Action">
+                            <p:commandButton value="Test Delete" 
+                                            action="#{adminBean.deleteRoom(room)}"
+                                            update=":testForm:globalMessages :testForm:roomsPanel"
+                                            styleClass="ui-button-danger ui-button-sm"
+                                            onclick="return confirm('Test delete room #{room.roomNumber}?');"/>
+                        </p:column>
+                    </p:dataTable>
+                </p:outputPanel>
+            </div>
+            
+            <!-- Add Room Dialog Test -->
+            <div class="test-section warning">
+                <h3>➕ Add Ethiopian Room Dialog Test</h3>
+                <p>Test the PrimeFaces dialog for adding new Ethiopian rooms.</p>
+                
+                <p:commandButton value="Open Add Room Dialog" 
+                                onclick="PF('testAddRoomDialog').show();"
+                                styleClass="ui-button-success"
+                                icon="pi pi-plus"
+                                type="button"/>
+            </div>
+            
+            <!-- Component Reference Test -->
+            <div class="test-section">
+                <h3>🔗 Component Reference Test</h3>
+                <p>Testing AJAX updates with proper component references.</p>
+                
+                <p:outputPanel id="testPanel">
+                    <p>Last update: #{adminBean.initialized ? 'AdminBean Ready' : 'AdminBean Not Ready'}</p>
+                </p:outputPanel>
+                
+                <p:commandButton value="Test AJAX Update" 
+                                action="#{adminBean.refreshRoomData}"
+                                update=":testForm:globalMessages :testForm:testPanel :testForm:roomsPanel"
+                                styleClass="ui-button-secondary"
+                                icon="pi pi-sync"/>
+            </div>
+        </h:form>
+        
+        <!-- Test Add Room Dialog -->
+        <p:dialog header="Test Add Ethiopian Room" 
+                  widgetVar="testAddRoomDialog" 
+                  modal="true" 
+                  width="500"
+                  height="400">
+            <h:form id="testAddRoomForm">
+                <p:panelGrid columns="2" styleClass="ui-panelgrid-blank">
+                    <p:outputLabel for="testRoomNumber" value="Room Number:"/>
+                    <p:inputText id="testRoomNumber" 
+                                value="#{adminBean.newRoom.roomNumber}"
+                                placeholder="e.g., 501"/>
+                    
+                    <p:outputLabel for="testRoomType" value="Ethiopian Type:"/>
+                    <p:selectOneMenu id="testRoomType" 
+                                    value="#{adminBean.newRoom.roomType}">
+                        <f:selectItem itemLabel="Select Type" itemValue=""/>
+                        <f:selectItem itemLabel="Habesha Standard" itemValue="Habesha Standard"/>
+                        <f:selectItem itemLabel="Sheba Deluxe" itemValue="Sheba Deluxe"/>
+                        <f:selectItem itemLabel="Lalibela Suite" itemValue="Lalibela Suite"/>
+                        <f:selectItem itemLabel="Axum Executive" itemValue="Axum Executive"/>
+                    </p:selectOneMenu>
+                    
+                    <p:outputLabel for="testCapacity" value="Capacity:"/>
+                    <p:inputText id="testCapacity" 
+                                value="#{adminBean.newRoom.capacity}"
+                                placeholder="2"/>
+                    
+                    <p:outputLabel for="testPrice" value="Price (ETB):"/>
+                    <p:inputText id="testPrice" 
+                                value="#{adminBean.newRoom.pricePerNight}"
+                                placeholder="2500.00"/>
+                    
+                    <p:outputLabel for="testDescription" value="Description:"/>
+                    <p:inputTextarea id="testDescription" 
+                                    value="#{adminBean.newRoom.description}"
+                                    rows="2"
+                                    placeholder="Ethiopian cultural description..."/>
+                </p:panelGrid>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <p:commandButton value="Cancel" 
+                                    onclick="PF('testAddRoomDialog').hide();"
+                                    styleClass="ui-button-secondary"
+                                    type="button"/>
+                    <p:commandButton value="Test Add Room" 
+                                    action="#{adminBean.addNewRoom}"
+                                    update=":testForm:globalMessages :testForm:roomsPanel"
+                                    oncomplete="if (!args.validationFailed) PF('testAddRoomDialog').hide();"
+                                    styleClass="ui-button-primary"
+                                    icon="pi pi-plus"/>
+                </div>
+            </h:form>
+        </p:dialog>
+        
+        <!-- Navigation Links -->
+        <div style="text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid #ddd;">
+            <h:form>
+                <p:commandButton value="Go to Full Admin Dashboard" 
+                                action="admin-dashboard?faces-redirect=true" 
+                                styleClass="ui-button-primary"
+                                icon="pi pi-external-link"/>
+                <p:commandButton value="Hotel Website" 
+                                action="index?faces-redirect=true" 
+                                styleClass="ui-button-secondary"
+                                icon="pi pi-home"/>
+            </h:form>
+        </div>
+        
+        <!-- Test Results -->
+        <div style="margin-top: 30px; padding: 15px; background: #f8f9fa; border-radius: 5px;">
+            <h4>Expected Test Results:</h4>
+            <ul>
+                <li>✅ Global messages component displays without errors</li>
+                <li>✅ AdminBean initializes with Ethiopian room data</li>
+                <li>✅ Room table shows Ethiopian room types (Habesha, Sheba, Lalibela, Axum)</li>
+                <li>✅ AJAX updates work without component reference errors</li>
+                <li>✅ Add room dialog opens and functions properly</li>
+                <li>✅ All prices display in Ethiopian Birr (ETB)</li>
+            </ul>
+        </div>
+    </div>
+</h:body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+    
+<h:head>
+    <title>Navigation Test - Ethiopian Heritage Hotel</title>
+</h:head>
+
+<h:body>
+    <h:form id="testForm">
+        <div style="padding: 20px;">
+            <h1>Navigation Test</h1>
+            
+            <p:messages id="messages" showDetail="true" closable="true"/>
+            
+            <h3>Test Navigation Rules</h3>
+            
+            <div style="margin: 10px 0;">
+                <p:commandButton value="Test: Go to Search Results" 
+                                action="search-results"
+                                styleClass="ui-button-primary"
+                                update="messages"/>
+            </div>
+            
+            <div style="margin: 10px 0;">
+                <p:commandButton value="Test: Go to Pages/Search Results" 
+                                action="pages/search-results"
+                                styleClass="ui-button-primary"
+                                update="messages"/>
+            </div>
+            
+            <div style="margin: 10px 0;">
+                <p:commandButton value="Test: Go to Booking Form" 
+                                action="booking-form"
+                                styleClass="ui-button-primary"
+                                update="messages"/>
+            </div>
+            
+            <div style="margin: 10px 0;">
+                <p:commandButton value="Test: Go to Pages/Booking Form" 
+                                action="pages/booking-form"
+                                styleClass="ui-button-primary"
+                                update="messages"/>
+            </div>
+            
+            <div style="margin: 10px 0;">
+                <p:commandButton value="Test: Back to Results" 
+                                action="back-to-results"
+                                styleClass="ui-button-secondary"
+                                update="messages"/>
+            </div>
+            
+            <div style="margin: 10px 0;">
+                <p:commandButton value="Test: Go to Index" 
+                                action="index"
+                                styleClass="ui-button-info"
+                                update="messages"/>
+            </div>
+            
+            <h3>Session Data Test</h3>
+            <p>Test if SearchBean can store and retrieve session data:</p>
+            
+            <div style="margin: 10px 0;">
+                <p:commandButton value="Initialize SearchBean Session" 
+                                action="#{searchBean.loadRoomsFromDatabase}"
+                                styleClass="ui-button-warning"
+                                update="messages"/>
+            </div>
+            
+            <div style="margin: 10px 0;">
+                <p>Available Rooms: #{searchBean.availableRooms.size()}</p>
+                <p>Filtered Rooms: #{searchBean.filteredRooms.size()}</p>
+            </div>
+            
+            <h:panelGroup rendered="#{not empty searchBean.availableRooms}">
+                <h4>First Room Test:</h4>
+                <p>Room: #{searchBean.availableRooms[0].roomNumber} - #{searchBean.availableRooms[0].roomType}</p>
+                <p:commandButton value="Select First Room" 
+                                action="#{searchBean.selectRoom(searchBean.availableRooms[0])}"
+                                styleClass="ui-button-success"
+                                update="messages"/>
+            </h:panelGroup>
+        </div>
+    </h:form>
+</h:body>
+</html>

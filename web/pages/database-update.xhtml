@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+    
+<h:head>
+    <title>Database Update - Ethiopian Heritage Hotel</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <h:outputStylesheet library="css" name="primefaces-styles.css"/>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .header { text-align: center; margin-bottom: 30px; }
+        .update-section { margin: 20px 0; padding: 20px; border: 2px solid #ddd; border-radius: 8px; }
+        .success { border-color: #28a745; background: #d4edda; }
+        .warning { border-color: #ffc107; background: #fff3cd; }
+        .info { border-color: #17a2b8; background: #d1ecf1; }
+        .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin: 20px 0; }
+        .stat-card { text-align: center; padding: 15px; background: #f8f9fa; border-radius: 5px; }
+        .stat-number { font-size: 2em; font-weight: bold; color: #007bff; }
+        .room-preview { margin: 15px 0; padding: 10px; background: #f8f9fa; border-radius: 5px; }
+    </style>
+</h:head>
+
+<h:body>
+    <div class="container">
+        <div class="header">
+            <h1>🇪🇹 Ethiopian Heritage Hotel</h1>
+            <h2>Database Update Center</h2>
+            <p>Update room inventory with new Ethiopian room data</p>
+        </div>
+        
+        <h:form id="updateForm">
+            <!-- Messages -->
+            <p:messages showDetail="true" closable="true" autoUpdate="true"/>
+            
+            <!-- Update Status -->
+            <div class="update-section #{databaseUpdateBean.updateCompleted ? 'success' : 'info'}">
+                <h3>📊 Update Status</h3>
+                <h:panelGroup rendered="#{not databaseUpdateBean.updateCompleted}">
+                    <p>Ready to update Ethiopian room inventory with fresh data.</p>
+                    <p><strong>This update will:</strong></p>
+                    <ul>
+                        <li>🗑️ Remove old rooms (104, 105, 204, 403)</li>
+                        <li>🏨 Add 14 new Ethiopian rooms</li>
+                        <li>💰 Update room prices (+5% adjustment)</li>
+                        <li>🆕 Add new room categories (Tewahedo Presidential, Simien Mountain View)</li>
+                        <li>👥 Add 5 new Ethiopian guests from different regions</li>
+                    </ul>
+                </h:panelGroup>
+                
+                <h:panelGroup rendered="#{databaseUpdateBean.updateCompleted}">
+                    <h4>✅ Update Completed Successfully!</h4>
+                    <div class="stats">
+                        <div class="stat-card">
+                            <div class="stat-number">#{databaseUpdateBean.roomsAdded}</div>
+                            <div>Rooms Added</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">#{databaseUpdateBean.roomsDeleted}</div>
+                            <div>Rooms Deleted</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">#{databaseUpdateBean.guestsAdded}</div>
+                            <div>Guests Added</div>
+                        </div>
+                    </div>
+                </h:panelGroup>
+            </div>
+            
+            <!-- New Room Types Preview -->
+            <div class="update-section warning">
+                <h3>🏨 New Ethiopian Room Types</h3>
+                
+                <div class="room-preview">
+                    <h4>🆕 Tewahedo Presidential Suite</h4>
+                    <p><strong>Rooms:</strong> 501, 502 | <strong>Capacity:</strong> 6-8 guests | <strong>Price:</strong> 7,800-8,500 ETB/night</p>
+                    <p>Luxurious presidential suites celebrating Ethiopian Orthodox heritage with panoramic views and butler service.</p>
+                </div>
+                
+                <div class="room-preview">
+                    <h4>🆕 Simien Mountain View</h4>
+                    <p><strong>Rooms:</strong> 601, 602 | <strong>Capacity:</strong> 2-4 guests | <strong>Price:</strong> 3,200-3,800 ETB/night</p>
+                    <p>Eco-friendly rooms with stunning mountain views and traditional Ethiopian highland cultural experience.</p>
+                </div>
+                
+                <div class="room-preview">
+                    <h4>🔄 Enhanced Existing Types</h4>
+                    <p><strong>Habesha Standard:</strong> New rooms 106, 107, 108 with cultural artifacts and mountain views</p>
+                    <p><strong>Sheba Deluxe:</strong> New rooms 205, 206, 207 with private terraces and spa amenities</p>
+                    <p><strong>Lalibela Suite:</strong> New rooms 304, 305 with dining areas and cultural guides</p>
+                    <p><strong>Axum Executive:</strong> New rooms 404, 405 with private offices and cultural consultation</p>
+                </div>
+            </div>
+            
+            <!-- Execute Update -->
+            <div class="update-section">
+                <h3>🚀 Execute Database Update</h3>
+                <p>Click the button below to update your Ethiopian hotel room inventory.</p>
+                
+                <p:commandButton value="🇪🇹 Update Ethiopian Room Database" 
+                                action="#{databaseUpdateBean.executeEthiopianRoomUpdate}"
+                                update=":updateForm"
+                                styleClass="ui-button-success ui-button-lg"
+                                icon="pi pi-refresh"
+                                disabled="#{databaseUpdateBean.updateCompleted}"
+                                onclick="return confirm('Are you sure you want to update the room database? This will modify your room inventory.');"
+                                style="font-size: 1.2em; padding: 15px 30px;"/>
+                
+                <h:panelGroup rendered="#{databaseUpdateBean.updateCompleted}">
+                    <br/><br/>
+                    <p:commandButton value="Go to Admin Dashboard" 
+                                    action="admin-dashboard?faces-redirect=true"
+                                    styleClass="ui-button-primary"
+                                    icon="pi pi-external-link"/>
+                    
+                    <p:commandButton value="Test PrimeFaces Admin" 
+                                    action="test-primefaces-admin?faces-redirect=true"
+                                    styleClass="ui-button-secondary"
+                                    icon="pi pi-cog"/>
+                </h:panelGroup>
+            </div>
+            
+            <!-- Instructions -->
+            <div class="update-section info">
+                <h3>📋 Instructions</h3>
+                <ol>
+                    <li><strong>Backup:</strong> Ensure you have a database backup before proceeding</li>
+                    <li><strong>Execute:</strong> Click the update button to modify room inventory</li>
+                    <li><strong>Verify:</strong> Check the admin dashboard to see new Ethiopian rooms</li>
+                    <li><strong>Test:</strong> Use the PrimeFaces admin interface to manage rooms</li>
+                </ol>
+                
+                <p><strong>Database Configuration:</strong></p>
+                <ul>
+                    <li>Host: localhost:3306</li>
+                    <li>Database: hotel_booking</li>
+                    <li>User: root (no password)</li>
+                </ul>
+            </div>
+        </h:form>
+        
+        <!-- Footer -->
+        <div style="text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid #ddd; color: #666;">
+            <p>🇪🇹 Ethiopian Heritage Hotel - Database Management System</p>
+            <p>JSF 2.2 | PrimeFaces 5.3 | MySQL Database</p>
+        </div>
+    </div>
+</h:body>
+</html>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+    
+<h:head>
+    <title>Complete Your Booking - Ethiopian Heritage Hotel</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <h:outputStylesheet library="css" name="hotel-booking.css"/>
+    <h:outputStylesheet library="css" name="primefaces-styles.css"/>
+    <h:outputScript library="js" name="hotel-booking.js"/>
+    
+    <!-- Initialize BookingBean when page loads -->
+    <f:metadata>
+        <f:event type="preRenderView" listener="#{bookingBean.init}"/>
+        <f:viewParam name="debug" value="#{bookingBean.debugMode}"/>
+    </f:metadata>
+</h:head>
+
+<h:body>
+    <h:form id="mainForm">
+        <div class="main-container">
+            <!-- Header -->
+            <div class="header">
+                <h1>Complete Your Booking - Ethiopian Heritage Hotel</h1>
+                <p>Experience authentic Ethiopian hospitality - Please provide your information</p>
+            </div>
+            
+            <!-- Messages -->
+            <div class="messages-container">
+                <p:messages id="messages" showDetail="true" closable="true"/>
+            </div>
+            
+            <!-- Booking Progress -->
+            <div class="progress-panel">
+                <div class="progress-steps">
+                    <div class="step completed">
+                        <i class="pi pi-search"></i>
+                        <span>Search</span>
+                    </div>
+                    <div class="step completed">
+                        <i class="pi pi-list"></i>
+                        <span>Select Room</span>
+                    </div>
+                    <div class="step active">
+                        <i class="pi pi-user"></i>
+                        <span>Guest Details</span>
+                    </div>
+                    <div class="step">
+                        <i class="pi pi-check"></i>
+                        <span>Confirmation</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Booking Summary -->
+            <div class="booking-summary-panel">
+                <p:panel header="Booking Summary" styleClass="booking-summary">
+                    <h:panelGroup rendered="#{not empty bookingBean.selectedRoom}">
+                        <div class="summary-grid">
+                            <div class="summary-section">
+                                <h4><i class="pi pi-home"></i> Room Details</h4>
+                                <p><strong>Room Number:</strong> 
+                                    <h:outputText value="#{bookingBean.selectedRoom.roomNumber}" escape="true"/>
+                                </p>
+                                <p><strong>Room Type:</strong> 
+                                    <h:outputText value="#{bookingBean.selectedRoom.roomType}" escape="true"/>
+                                </p>
+                                <p><strong>Capacity:</strong> 
+                                    <h:outputText value="#{bookingBean.selectedRoom.capacity}" escape="true"/> guests
+                                </p>
+                            </div>
+                            
+                            <div class="summary-section">
+                                <h4><i class="pi pi-calendar"></i> Stay Details</h4>
+                                <p><strong>Check-in:</strong> 
+                                    <h:outputText value="#{bookingBean.checkInDate}">
+                                        <f:convertDateTime pattern="MMM dd, yyyy"/>
+                                    </h:outputText>
+                                </p>
+                                <p><strong>Check-out:</strong> 
+                                    <h:outputText value="#{bookingBean.checkOutDate}">
+                                        <f:convertDateTime pattern="MMM dd, yyyy"/>
+                                    </h:outputText>
+                                </p>
+                                <p><strong>Duration:</strong> 
+                                    <h:outputText value="#{bookingBean.numberOfNights}" escape="true"/> 
+                                    <h:outputText value="#{bookingBean.numberOfNights > 1 ? 'nights' : 'night'}" escape="true"/>
+                                </p>
+                            </div>
+                            
+                            <div class="summary-section pricing-section">
+                                <h4><i class="pi pi-calculator"></i> Pricing</h4>
+                                <div class="pricing-breakdown">
+                                    <div class="pricing-row">
+                                        <span>Price per night:</span>
+                                        <span class="price">
+                                            <h:outputText value="#{bookingBean.selectedRoom.pricePerNight}">
+                                                <f:convertNumber type="currency" currencySymbol="ETB "/>
+                                            </h:outputText>
+                                        </span>
+                                    </div>
+                                    <div class="pricing-row">
+                                        <span>Number of nights:</span>
+                                        <span><h:outputText value="#{bookingBean.numberOfNights}"/></span>
+                                    </div>
+                                    <div class="pricing-row total-row">
+                                        <span><strong>Total Cost:</strong></span>
+                                        <span class="total-price">
+                                            <h:outputText value="#{bookingBean.totalPrice}">
+                                                <f:convertNumber type="currency" currencySymbol="ETB "/>
+                                            </h:outputText>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="summary-actions">
+                            <p:commandButton value="← Back to Room Selection" 
+                                            action="back-to-results"
+                                            styleClass="ui-button-secondary"
+                                            icon="pi pi-arrow-left"
+                                            immediate="true"/>
+                            <p:commandButton value="Test Session Data" 
+                                            action="/test-session?faces-redirect=true"
+                                            styleClass="ui-button-info"
+                                            icon="pi pi-cog"
+                                            immediate="true"/>
+                        </div>
+                    </h:panelGroup>
+                    
+                    <h:panelGroup rendered="#{empty bookingBean.selectedRoom}">
+                        <div class="no-selection">
+                            <i class="pi pi-exclamation-triangle" style="font-size: 2em; color: #ffc107;"></i>
+                            <h3>No Room Selected</h3>
+                            <p>Please select a room before proceeding with the booking.</p>
+                            <p><strong>Debug Info:</strong> #{bookingBean.sessionDebugInfo}</p>
+                            <p><strong>Session Valid:</strong> #{bookingBean.sessionDataValid}</p>
+                            <div style="margin-top: 15px;">
+                                <p:commandButton value="Initialize Session" 
+                                                action="#{bookingBean.init}"
+                                                update=":mainForm:messages"
+                                                styleClass="ui-button-warning"
+                                                icon="pi pi-refresh"/>
+                                <p:commandButton value="Go to Search" 
+                                                action="back-to-results"
+                                                styleClass="ui-button-primary"
+                                                icon="pi pi-search"/>
+                                <p:commandButton value="Test Session" 
+                                                action="/test-session?faces-redirect=true"
+                                                styleClass="ui-button-secondary"
+                                                icon="pi pi-cog"/>
+                            </div>
+                        </div>
+                    </h:panelGroup>
+                </p:panel>
+            </div>
+            
+            <!-- Guest Information Form -->
+            <h:panelGroup rendered="#{not empty bookingBean.selectedRoom}">
+                <div class="guest-form-panel">
+                    <p:panel header="Guest Information" styleClass="guest-form">
+                        <div class="form-grid">
+                            <!-- Personal Information Section -->
+                            <div class="form-section">
+                                <h4><i class="pi pi-user"></i> Personal Information</h4>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <h:outputLabel for="firstName" value="First Name:" styleClass="required-field"/>
+                                        <p:inputText id="firstName" 
+                                                    value="#{bookingBean.firstName}"
+                                                    required="true"
+                                                    requiredMessage="First name is required"
+                                                    maxlength="100"
+                                                    styleClass="form-input"
+                                                    placeholder="Enter your first name">
+                                        </p:inputText>
+                                        <p:message for="firstName" display="text"/>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <h:outputLabel for="lastName" value="Last Name:" styleClass="required-field"/>
+                                        <p:inputText id="lastName" 
+                                                    value="#{bookingBean.lastName}"
+                                                    required="true"
+                                                    requiredMessage="Last name is required"
+                                                    maxlength="100"
+                                                    styleClass="form-input"
+                                                    placeholder="Enter your last name">
+                                        </p:inputText>
+                                        <p:message for="lastName" display="text"/>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Contact Information Section -->
+                            <div class="form-section">
+                                <h4><i class="pi pi-envelope"></i> Contact Information</h4>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <h:outputLabel for="email" value="Email Address:" styleClass="required-field"/>
+                                        <p:inputText id="email" 
+                                                    value="#{bookingBean.email}"
+                                                    required="true"
+                                                    requiredMessage="Email address is required"
+                                                    validatorMessage="Please enter a valid email address"
+                                                    maxlength="255"
+                                                    styleClass="form-input"
+                                                    placeholder="Enter your email address">
+                                        </p:inputText>
+                                        <p:message for="email" display="text"/>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <h:outputLabel for="phone" value="Phone Number:" styleClass="required-field"/>
+                                        <p:inputText id="phone" 
+                                                    value="#{bookingBean.phone}"
+                                                    required="true"
+                                                    requiredMessage="Phone number is required"
+                                                    validatorMessage="Please enter a valid phone number"
+                                                    maxlength="20"
+                                                    styleClass="form-input"
+                                                    placeholder="Enter your phone number">
+                                        </p:inputText>
+                                        <p:message for="phone" display="text"/>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Address Information Section -->
+                            <div class="form-section">
+                                <h4><i class="pi pi-map-marker"></i> Address Information</h4>
+                                
+                                <div class="form-row">
+                                    <div class="form-group full-width">
+                                        <h:outputLabel for="address" value="Address:"/>
+                                        <p:inputTextarea id="address" 
+                                                        value="#{bookingBean.address}"
+                                                        rows="3"
+                                                        maxlength="500"
+                                                        styleClass="form-input"
+                                                        placeholder="Enter your address (optional)"
+                                                        autoResize="false"/>
+                                        <p:message for="address" display="text"/>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Special Requests Section -->
+                            <div class="form-section">
+                                <h4><i class="pi pi-comment"></i> Special Requests</h4>
+                                
+                                <div class="form-row">
+                                    <div class="form-group full-width">
+                                        <h:outputLabel for="specialRequests" value="Special Requests or Comments:"/>
+                                        <p:inputTextarea id="specialRequests" 
+                                                        value="#{bookingBean.specialRequests}"
+                                                        rows="4"
+                                                        maxlength="1000"
+                                                        styleClass="form-input"
+                                                        placeholder="Any special requests or comments (optional)"
+                                                        autoResize="false"/>
+                                        <small class="help-text">
+                                            <i class="pi pi-info-circle"></i>
+                                            Special requests are subject to availability and may incur additional charges.
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Terms and Conditions -->
+                        <div class="terms-section">
+                            <p:selectBooleanCheckbox id="agreeTerms" 
+                                                    value="#{bookingBean.agreeToTerms}"
+                                                    required="true"
+                                                    requiredMessage="You must agree to the terms and conditions"/>
+                            <h:outputLabel for="agreeTerms" 
+                                          value="I agree to the terms and conditions and cancellation policy"
+                                          styleClass="terms-label"/>
+                            <p:message for="agreeTerms" display="text"/>
+                        </div>
+                        
+                        <!-- Form Actions -->
+                        <div class="form-actions">
+                            <p:commandButton value="← Back to Room Selection" 
+                                            action="back-to-results"
+                                            styleClass="ui-button-secondary"
+                                            icon="pi pi-arrow-left"
+                                            immediate="true"/>
+                            
+                            <p:commandButton value="Complete Booking" 
+                                            action="#{bookingBean.submitBooking}"
+                                            styleClass="ui-button-primary booking-submit-btn"
+                                            icon="pi pi-check"
+                                            update=":mainForm:messages"
+                                            validateClient="true"/>
+                        </div>
+                    </p:panel>
+                </div>
+            </h:panelGroup>
+            
+            <!-- Footer -->
+            <div style="text-align: center; margin-top: 50px; padding: 20px; color: #666;">
+                <p>Ethiopian Heritage Hotel - Authentic Ethiopian Hospitality &amp; Culture</p>
+                <p>ኢትዮጵያዊ ባህላዊ ሆቴል - የኢትዮጵያ እንግዳ ተቀባይነት እና ባህል</p>
+            </div>
+        </div>
+    </h:form>
+</h:body>
+</html>

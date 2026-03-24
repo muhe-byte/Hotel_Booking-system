@@ -1,0 +1,673 @@
+/* PrimeFaces CSS - Based on official PrimeFaces.org styling */
+/* Shared across all pages in the Hotel Booking System */
+
+/* Core PrimeFaces Widget Styles */
+.ui-widget {
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.ui-widget-content {
+    background: #ffffff;
+    border: 1px solid #dee2e6;
+    color: #495057;
+}
+
+.ui-widget-header {
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    color: #495057;
+    font-weight: 600;
+}
+
+.ui-state-default {
+    background: #ffffff;
+    border: 1px solid #ced4da;
+    color: #495057;
+}
+
+.ui-state-hover {
+    background: #e9ecef;
+    border-color: #adb5bd;
+    color: #495057;
+}
+
+.ui-state-active {
+    background: #007bff;
+    border-color: #007bff;
+    color: #ffffff;
+}
+
+.ui-state-focus {
+    outline: 0;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+/* Button Styles */
+.ui-button {
+    background: #007bff;
+    border: 1px solid #007bff;
+    color: #ffffff;
+    padding: 0.5rem 1rem;
+    font-size: 14px;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: all 0.2s;
+    margin-right: 0.5rem;
+}
+
+.ui-button:hover {
+    background: #0056b3;
+    border-color: #0056b3;
+    color: #ffffff;
+}
+
+.ui-button:focus {
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.5);
+}
+
+.ui-button-success {
+    background: #28a745;
+    border-color: #28a745;
+}
+
+.ui-button-success:hover {
+    background: #218838;
+    border-color: #1e7e34;
+}
+
+.ui-button-secondary {
+    background: #6c757d;
+    border-color: #6c757d;
+}
+
+.ui-button-secondary:hover {
+    background: #5a6268;
+    border-color: #545b62;
+}
+
+.ui-button-danger {
+    background: #dc3545;
+    border-color: #dc3545;
+}
+
+.ui-button-danger:hover {
+    background: #c82333;
+    border-color: #bd2130;
+}
+
+.ui-button-warning {
+    background: #ffc107;
+    border-color: #ffc107;
+    color: #212529;
+}
+
+.ui-button-warning:hover {
+    background: #e0a800;
+    border-color: #d39e00;
+    color: #212529;
+}
+
+/* Input Field Styles */
+.ui-inputfield {
+    background: #ffffff;
+    border: 1px solid #ced4da;
+    padding: 0.5rem 0.75rem;
+    font-size: 14px;
+    border-radius: 0.25rem;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.ui-inputfield:focus {
+    border-color: #80bdff;
+    outline: 0;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.ui-inputtext {
+    width: 100%;
+}
+
+.ui-inputtextarea {
+    width: 100%;
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* Panel Styles */
+.ui-panel {
+    background: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 0.25rem;
+    margin-bottom: 1rem;
+}
+
+.ui-panel-titlebar {
+    background: #f8f9fa;
+    border-bottom: 1px solid #dee2e6;
+    padding: 0.75rem 1rem;
+    font-weight: 600;
+    border-radius: 0.25rem 0.25rem 0 0;
+}
+
+.ui-panel-content {
+    padding: 1rem;
+}
+
+/* DataTable Styles */
+.ui-datatable {
+    background: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 0.25rem;
+    width: 100%;
+}
+
+.ui-datatable table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.ui-datatable thead th {
+    background: #f8f9fa;
+    border-bottom: 2px solid #dee2e6;
+    padding: 0.75rem;
+    font-weight: 600;
+    text-align: left;
+}
+
+.ui-datatable tbody td {
+    padding: 0.75rem;
+    border-bottom: 1px solid #dee2e6;
+    vertical-align: top;
+}
+
+.ui-datatable tbody tr:hover {
+    background: #f8f9fa;
+}
+
+/* Static table styling to match PrimeFaces */
+#staticRoomData table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 0.25rem;
+}
+
+#staticRoomData thead th {
+    background: #f8f9fa;
+    border-bottom: 2px solid #dee2e6;
+    padding: 0.75rem;
+    font-weight: 600;
+    text-align: left;
+    color: #495057;
+}
+
+#staticRoomData tbody td {
+    padding: 0.75rem;
+    border-bottom: 1px solid #dee2e6;
+    vertical-align: top;
+    color: #495057;
+}
+
+#staticRoomData tbody tr:hover {
+    background: #f8f9fa;
+}
+
+#staticRoomData .ui-button {
+    padding: 0.5rem 1rem;
+    font-size: 14px;
+}
+
+/* Messages Styles */
+.ui-messages {
+    margin-bottom: 1rem;
+}
+
+.ui-messages-info {
+    background: #d1ecf1;
+    border: 1px solid #bee5eb;
+    color: #0c5460;
+    padding: 0.75rem 1rem;
+    border-radius: 0.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.ui-messages-error {
+    background: #f8d7da;
+    border: 1px solid #f5c6cb;
+    color: #721c24;
+    padding: 0.75rem 1rem;
+    border-radius: 0.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.ui-messages-warn {
+    background: #fff3cd;
+    border: 1px solid #ffeaa7;
+    color: #856404;
+    padding: 0.75rem 1rem;
+    border-radius: 0.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.ui-messages-success {
+    background: #d4edda;
+    border: 1px solid #c3e6cb;
+    color: #155724;
+    padding: 0.75rem 1rem;
+    border-radius: 0.25rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Dialog Styles */
+.ui-dialog {
+    background: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 0.25rem;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+.ui-dialog-titlebar {
+    background: #f8f9fa;
+    border-bottom: 1px solid #dee2e6;
+    padding: 1rem;
+    font-weight: 600;
+    border-radius: 0.25rem 0.25rem 0 0;
+}
+
+.ui-dialog-content {
+    padding: 1rem;
+}
+
+/* Select Menu Styles */
+.ui-selectonemenu {
+    background: #ffffff;
+    border: 1px solid #ced4da;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.25rem;
+    width: 100%;
+}
+
+/* Calendar Styles */
+.ui-calendar {
+    display: inline-block;
+}
+
+.ui-calendar .ui-inputfield {
+    width: 150px;
+}
+
+/* Fix for calendar button text - Hide text and show icon */
+.ui-calendar .ui-datepicker-trigger {
+    background: #007bff !important;
+    border: 1px solid #007bff !important;
+    color: transparent !important; /* Hide the text */
+    padding: 0.5rem !important;
+    border-radius: 0.25rem !important;
+    cursor: pointer !important;
+    margin-left: 0.25rem !important;
+    font-size: 0 !important; /* Hide font size */
+    min-width: 40px !important;
+    height: 38px !important;
+    position: relative !important;
+}
+
+.ui-calendar .ui-datepicker-trigger:before {
+    content: "📅" !important;
+    font-size: 14px !important;
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    color: white !important;
+}
+
+.ui-calendar .ui-datepicker-trigger:hover {
+    background: #0056b3 !important;
+    border-color: #0056b3 !important;
+}
+
+/* Alternative calendar button styling for different PrimeFaces versions */
+.ui-calendar button.ui-datepicker-trigger {
+    background: #007bff !important;
+    border: 1px solid #007bff !important;
+    color: transparent !important; /* Hide the text */
+    padding: 0.5rem !important;
+    border-radius: 0.25rem !important;
+    cursor: pointer !important;
+    margin-left: 0.25rem !important;
+    font-size: 0 !important; /* Hide font size */
+    min-width: 40px !important;
+    height: 38px !important;
+    position: relative !important;
+    text-indent: -9999px !important; /* Push text out of view */
+    overflow: hidden !important;
+}
+
+.ui-calendar button.ui-datepicker-trigger:before {
+    content: "📅" !important;
+    font-size: 14px !important;
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    color: white !important;
+    text-indent: 0 !important;
+}
+
+.ui-calendar button.ui-datepicker-trigger:hover {
+    background: #0056b3 !important;
+    border-color: #0056b3 !important;
+}
+
+/* Additional fix for button text visibility */
+.ui-calendar .ui-button-text {
+    display: none !important;
+}
+
+.ui-calendar .ui-button .ui-button-text {
+    display: none !important;
+}
+
+/* Paginator Styles */
+.ui-paginator {
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-top: none;
+    padding: 0.5rem 1rem;
+    text-align: center;
+    border-radius: 0 0 0.25rem 0.25rem;
+}
+
+/* Corner Radius */
+.ui-corner-all {
+    border-radius: 0.25rem;
+}
+
+/* Icons - Simple text-based icons */
+.pi {
+    display: inline-block;
+    margin-right: 0.25rem;
+}
+
+.pi-search:before { content: "🔍"; }
+.pi-check:before { content: "✓"; }
+.pi-times:before { content: "✕"; }
+.pi-refresh:before { content: "↻"; }
+.pi-sign-out:before { content: "→"; }
+.pi-spinner:before { content: "⟳"; }
+.pi-exclamation-triangle:before { content: "⚠"; }
+.pi-info-circle:before { content: "ℹ"; }
+.pi-check-circle:before { content: "✓"; }
+.pi-arrow-right:before { content: "→"; }
+.pi-arrow-left:before { content: "←"; }
+.pi-home:before { content: "🏠"; }
+.pi-user:before { content: "👤"; }
+.pi-calendar:before { content: "📅"; }
+.pi-book:before { content: "📖"; }
+.pi-cog:before { content: "⚙"; }
+.pi-plus:before { content: "+"; }
+.pi-minus:before { content: "-"; }
+.pi-edit:before { content: "✏"; }
+.pi-trash:before { content: "🗑"; }
+
+.pi-spin {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Layout Styles */
+.main-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    text-align: center;
+    padding: 2rem;
+    border-radius: 0.5rem;
+    margin-bottom: 2rem;
+}
+
+.header h1 {
+    margin: 0 0 0.5rem 0;
+    font-size: 2.5rem;
+    font-weight: 300;
+}
+
+.header p {
+    margin: 0;
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+/* Form Styles */
+.form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.form-group {
+    flex: 1;
+    min-width: 200px;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #495057;
+}
+
+.form-input {
+    width: 100%;
+}
+
+/* Navigation Styles */
+.nav-menu {
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 0.25rem;
+    padding: 1rem;
+    margin-bottom: 2rem;
+}
+
+.nav-menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 1rem;
+}
+
+.nav-menu li {
+    margin: 0;
+}
+
+.nav-menu a {
+    color: #007bff;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 0.25rem;
+    transition: background-color 0.2s;
+}
+
+.nav-menu a:hover {
+    background: #e9ecef;
+}
+
+.nav-menu a.active {
+    background: #007bff;
+    color: white;
+}
+
+/* Card Styles */
+.card {
+    background: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 0.25rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.card-header {
+    background: #f8f9fa;
+    border-bottom: 1px solid #dee2e6;
+    padding: 0.75rem 1rem;
+    font-weight: 600;
+    border-radius: 0.25rem 0.25rem 0 0;
+}
+
+.card-body {
+    padding: 1rem;
+}
+
+.card-footer {
+    background: #f8f9fa;
+    border-top: 1px solid #dee2e6;
+    padding: 0.75rem 1rem;
+    border-radius: 0 0 0.25rem 0.25rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .ui-button {
+        margin-bottom: 0.5rem;
+        width: 100%;
+    }
+    
+    .form-group {
+        margin-bottom: 1rem;
+    }
+    
+    .form-row {
+        flex-direction: column;
+    }
+    
+    .nav-menu ul {
+        flex-direction: column;
+    }
+    
+    .main-container {
+        padding: 10px;
+    }
+    
+    .header h1 {
+        font-size: 2rem;
+    }
+}
+
+/* Utility Classes */
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+.mb-1 { margin-bottom: 0.25rem; }
+.mb-2 { margin-bottom: 0.5rem; }
+.mb-3 { margin-bottom: 1rem; }
+.mb-4 { margin-bottom: 1.5rem; }
+.mt-1 { margin-top: 0.25rem; }
+.mt-2 { margin-top: 0.5rem; }
+.mt-3 { margin-top: 1rem; }
+.mt-4 { margin-top: 1.5rem; }
+.p-1 { padding: 0.25rem; }
+.p-2 { padding: 0.5rem; }
+.p-3 { padding: 1rem; }
+.p-4 { padding: 1.5rem; }
+
+/* Admin Dashboard Performance Improvements */
+.ui-blockui {
+    background-color: rgba(255, 255, 255, 0.8) !important;
+    border-radius: 8px;
+}
+
+.ui-blockui .ui-blockui-content {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Smooth transitions for admin cards */
+.card {
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Button loading states */
+.ui-button.ui-state-loading {
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+/* Table row hover effects */
+.ui-datatable tbody tr:hover {
+    background-color: #f8f9fa !important;
+    transition: background-color 0.2s ease;
+}
+
+/* Smooth message animations */
+.ui-messages {
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Loading spinner improvements */
+.pi-spinner {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Optimize table performance */
+.ui-datatable .ui-datatable-data {
+    will-change: transform;
+}
+
+/* Button click feedback */
+.ui-button:active {
+    transform: scale(0.98);
+    transition: transform 0.1s ease;
+}
+
+/* Panel smooth expand/collapse */
+.ui-panel .ui-panel-content {
+    transition: max-height 0.3s ease;
+}
+
+/* Form input focus improvements */
+.ui-inputfield:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    transition: all 0.2s ease;
+}

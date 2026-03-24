@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ethiopian Heritage Hotel - Quick Links</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #239B56 0%, #F4D03F 50%, #E74C3C 100%);
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #239B56;
+            text-align: center;
+            border-bottom: 3px solid #F4D03F;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #E74C3C;
+            margin-top: 30px;
+        }
+        .link-section {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-left: 4px solid #239B56;
+        }
+        a {
+            display: block;
+            padding: 10px;
+            margin: 5px 0;
+            background: #239B56;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        a:hover {
+            background: #1D8348;
+        }
+        .note {
+            background: #FFF3CD;
+            border: 1px solid #F4D03F;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .credentials {
+            background: #D5F4E6;
+            border: 1px solid #239B56;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🇪🇹 Ethiopian Heritage Hotel</h1>
+        <h2>Quick Access Links</h2>
+        
+        <div class="note">
+            <strong>⚠️ IMPORTANT:</strong> Make sure the application is deployed in NetBeans first!<br>
+            Right-click "Hotel Website" project → Clean → Build → Run
+        </div>
+
+        <div class="link-section">
+            <h3>🏠 Main Website</h3>
+            <a href="http://localhost:8080/HotelBookingSystem/" target="_blank">
+                Homepage (Root URL)
+            </a>
+            <a href="http://localhost:8080/HotelBookingSystem/pages/index.xhtml" target="_blank">
+                Homepage (Direct)
+            </a>
+        </div>
+
+        <div class="link-section">
+            <h3>🔐 Admin Section</h3>
+            <a href="http://localhost:8080/HotelBookingSystem/pages/admin-login.xhtml" target="_blank">
+                Admin Login Page
+            </a>
+            <a href="http://localhost:8080/HotelBookingSystem/pages/admin-dashboard.xhtml" target="_blank">
+                Admin Dashboard (requires login)
+            </a>
+            <a href="http://localhost:8080/HotelBookingSystem/pages/forgot-password.xhtml" target="_blank">
+                Forgot Password
+            </a>
+        </div>
+
+        <div class="credentials">
+            <h3>🔑 Admin Credentials</h3>
+            <p><strong>Admin Account:</strong></p>
+            <p>Username: <code>admin</code></p>
+            <p>Password: <code>admin123</code></p>
+            <br>
+            <p><strong>Manager Account:</strong></p>
+            <p>Username: <code>manager</code></p>
+            <p>Password: <code>manager123</code></p>
+        </div>
+
+        <div class="link-section">
+            <h3>📋 Booking Pages</h3>
+            <a href="http://localhost:8080/HotelBookingSystem/pages/search-results.xhtml" target="_blank">
+                Search Results
+            </a>
+            <a href="http://localhost:8080/HotelBookingSystem/pages/booking-form.xhtml" target="_blank">
+                Booking Form
+            </a>
+            <a href="http://localhost:8080/HotelBookingSystem/pages/booking-confirmation.xhtml" target="_blank">
+                Booking Confirmation
+            </a>
+        </div>
+
+        <div class="link-section">
+            <h3>🧪 Test Pages</h3>
+            <a href="http://localhost:8080/HotelBookingSystem/test-booking-fix.xhtml" target="_blank">
+                Test Booking System
+            </a>
+            <a href="http://localhost:8080/HotelBookingSystem/test-database.xhtml" target="_blank">
+                Test Database Connection
+            </a>
+        </div>
+
+        <div class="note">
+            <h3>📝 Remember:</h3>
+            <ul>
+                <li>All main pages are in <code>/pages/</code> folder</li>
+                <li>Always include <code>/pages/</code> in the URL</li>
+                <li>Root URL automatically redirects to homepage</li>
+                <li>Admin dashboard requires login first</li>
+            </ul>
+        </div>
+
+        <div class="link-section">
+            <h3>📚 Documentation</h3>
+            <p>See these files in your project folder:</p>
+            <ul>
+                <li><code>PROJECT_DOCUMENTATION.md</code> - Complete documentation</li>
+                <li><code>README.md</code> - Quick start guide</li>
+                <li><code>UNDERSTAND_THE_ISSUE.txt</code> - URL structure explained</li>
+                <li><code>START_HERE.txt</code> - Deployment instructions</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
